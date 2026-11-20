@@ -18,3 +18,5 @@ Agree needed event/data interfaces and asset parameters before dependent integra
 Workers implement their deliverable, perform appropriate checks, and submit artifacts with evidence. Cross-discipline outputs must integrate into a playable result; passing individual checks alone does not establish integration. Independent QA checks functional outcomes, and independent peers check discipline quality. Correct failed criteria and retest affected behavior. Orchestrator records acceptance after all required evidence passes.
 
 Ask the owner for major creative/scope decisions, external spending, destructive actions, public release and reserved milestones. Routine assignment, implementation choices and acceptance remain delegated. Stop only affected branches when a dependency is blocked. Preserve checkpoints and report next action/owner.
+
+Immediately before marking the accepted task Done, the Orchestrator follows the [merge guide](merge-guide.md).

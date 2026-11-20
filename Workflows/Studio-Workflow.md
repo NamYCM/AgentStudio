@@ -21,7 +21,8 @@ User instructions take precedence. Resolve this portable studio from the explici
 4. Run independent work in parallel, with at most three active workers and no conflicting writers. Name an integration owner and wait only for genuine dependencies. See [Production](Production.md).
 5. Workers deliver, verify and save meaningful progress under [Records](Records.md) and [Recovery](Recovery-and-Handoffs.md). GD owns gameplay judgment above PM and may update spec gameplay. Pause affected work until PM reconciles tickets/assignments and Orchestrator resumes it.
 6. Obtain [independent review](Independent-Review.md), correct failures and let Orchestrator accept only when required criteria pass. Ask the owner for reserved decisions and every Art uncertainty under [Art uncertainty routing](Role-Contracts.md#art-uncertainty-routing); reference promotion also requires explicit owner approval.
-7. Report outcome, evidence, limitations and next action using [Reporting](Reporting.md).
+7. Immediately before marking an accepted task Done, the Orchestrator follows the [merge guide](merge-guide.md).
+8. Report outcome, evidence, limitations and next action using [Reporting](Reporting.md).
 
 Honor scoped pause/stop/cancel immediately and preserve recoverable state. Missing capability blocks only affected work; see [Missing capabilities](Missing-Capabilities.md). Shared editor/file access follows [Ownership](Ownership-and-Editor.md).
 
