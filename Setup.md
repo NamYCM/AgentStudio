@@ -1,14 +1,16 @@
 # Set up AgentStudio
 
-Run on explicit request or when an invoked Studio command needs initial setup. Command invocation authorizes required setup and skill installation; reading/editing this file does not execute it.
+Run on explicit request or when an invoked Studio command needs initial setup. Setup invocation authorizes required configuration, skill installation and the final Setup commit in an existing project repository. Ask before initializing Git. Reading or editing this guide does not run Setup.
 
 ## 1. Resolve configuration
 
 1. Resolve studio root from this file, project root from the workspace/request, and document root using [Records](Workflows/Records.md).
 2. Read `<document-root>/Studio/Setup.json`. Preserve approved choices and unrelated records; resolve incompatible values before replacement.
-3. Verify README, workflow, all six command files and bundled links.
-4. Inspect actual host dispatch controls. Retain supported High/Medium/Low model + reasoning-effort mappings; ask only for missing or unsupported choices. Medium is the worker default. Keep the current Orchestrator model unchanged.
-5. If required controls are unavailable, leave setup incomplete and request a supported substitute. Perform bootstrap configuration directly until dispatch is available; then use configured workers and independent verification.
+3. Check for the Git repository containing the project. If there is none, ask whether to use Git. On approval, initialize Git at the project root and stage the existing project files with normal ignore rules. Create and verify a commit with the exact message `Initial commit` before any Setup writes or installs. Use an empty baseline if there are no eligible files. On decline, continue Setup without Git operations.
+4. For a Git project, inspect staged, unstaged and untracked changes before Setup writes. Record which changes Setup owns so a retry can finish without including unrelated work.
+5. Verify README, workflow, all six command files and bundled links.
+6. Inspect actual host dispatch controls. Retain supported High/Medium/Low model + reasoning-effort mappings; ask only for missing or unsupported choices. Medium is the worker default. Keep the current Orchestrator model unchanged.
+7. If required controls are unavailable, leave setup incomplete and request a supported substitute. Perform bootstrap configuration directly until dispatch is available; then use configured workers and independent verification.
 
 ## 2. Install and configure skills
 
@@ -29,12 +31,18 @@ Run on explicit request or when an invoked Studio command needs initial setup. C
    - `skillSetup`: repository, installation method/location, installed revision if exposed, all-skills verification, configuration paths and setup-skill outcome.
    - `status: "complete"` only after verification; otherwise `"incomplete"` with blockers.
 2. Independently verify roots, inventory, mappings, controls and skill configuration. Preserve historical installation metadata; old Studio forwarders do not satisfy the new skill dependency.
-3. Report record path/revision, retained choices and blockers. Setup never resumes paused work.
-
 Existing records without `skillSetup` need one initial migration. Later commands validate core configuration without rechecking installed skills. Root, command or host-control changes refresh only affected configuration; skill maintenance requires explicit Setup.
 
 ## 4. Check for Unity setup
 
-1. Check whether the current project is a Unity project. IF not, finish; ELSE read [Further Setup for Unity](Extensions/UnityProject/FurtherSetupForUnity.md).
-2. Summarize its additional installs and their purposes, then ask whether to run it. IF accepted, run it; ELSE skip it.
+1. For a Unity project, read [Further Setup for Unity](Extensions/UnityProject/FurtherSetupForUnity.md). Summarize the additional installs and ask for any missing consent. If approved, run and verify it.
+2. Continue to finalization when Unity setup completes, is skipped, or does not apply. Carry forward any blockers from an approved Unity setup.
+
+## 5. Finalize project setup
+
+1. Apply steps 2–4 only for Git projects after core setup and any approved Unity setup pass verification. Otherwise retain the setup changes, record any blockers, and go to the report.
+2. Add one anchored, literal directory rule to the project root `.gitignore` for a resolved document root inside the project, such as `/AgentWorkspace/`. Reuse the rule if present and verify it with `git check-ignore -v --no-index` on the setup record. An external document root needs no rule. If files under the document root are already tracked, report them and preserve their index entries.
+3. Select the ignore rule and shared project configuration changes made by Setup, such as Unity package changes and project tooling files needed by another checkout. Keep the document root, machine-local files, and unrelated changes out of the commit. Verify the exact proposed commit contents. If no eligible changes remain, go to the report. If eligible changes cannot be isolated, report the blocker and preserve existing staged work.
+4. Commit with the exact message `Setup agent studio`. Verify its message and paths.
+5. Report the commit ID or why no commit was made, plus the setup record path and revision, retained choices and blockers. Setup never resumes paused work.
 
