@@ -2,7 +2,7 @@
 
 ## Intake
 
-1. For every user request through `studio-implement-task`, Orchestrator resolves setup and dispatches a fresh [PM](../Roles/Project-Manager.md). Standalone status, resume and maintenance commands do not start this pipeline.
+1. For every user request through `studio-implement-task`, Orchestrator resolves setup and dispatches a fresh [PM](../Roles/Project-Manager.md) following the [spawn guide](spawn_sub_agent.md). Standalone status, resume and maintenance commands do not start this pipeline.
 2. Supply only the current request, required instructions, roots/configuration and relevant source references. Use no-history dispatch (for example `fork_turns: "none"`). If isolation is unavailable, follow [Missing capabilities](Missing-Capabilities.md); do not inherit the chat silently.
 3. For existing tasks, supply explicitly referenced current artifacts. Scope the spec to the current request; reuse approved coverage instead of duplicating work. Clarification answers/corrections remain in this PM session.
 4. PM runs `grill-with-docs` to resolve intent and record terminology/decisions, then `to-spec` to synthesize the request, then `to-tickets` to propose and publish dependency-ordered tickets.
@@ -12,6 +12,6 @@
 ## Handoff and delivery
 
 1. PM writes [PM-Handoff](../Templates/PM-Handoff.md) with the spec, tickets and [role assessment](Role-Assignment.md).
-2. Orchestrator checks scope, references, dependencies, role coverage and checkpoint decisions. If incomplete, return corrections to PM; otherwise dispatch ready delivery/review agents under [Production](Production.md).
+2. Orchestrator checks scope, references, dependencies, role coverage and checkpoint decisions. If incomplete, return corrections to PM; otherwise [dispatch ready delivery/review agents](spawn_sub_agent.md) under [Production](Production.md).
 3. Orchestrator selects agent instances, configured tiers and scheduling. Changes to PM's role breakdown return to PM for reconciliation.
 4. If GD finds a gameplay issue, it may update the gameplay spec within approved intent. Consequential decisions go through Orchestrator to the user. Pause affected work until PM reconciles tickets/assignments and required decisions/review are resolved.

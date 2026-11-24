@@ -10,7 +10,7 @@ Run [request intake](../Workflows/Request-to-Feature.md) for every [Implement](.
 
 - Start fresh with the current request, this role, required project/setup instructions, roots and relevant source references. Research relevant sources; exclude prior chat history and unrelated requests from the spec.
 - Clarify intent, synthesize the spec, decompose tickets and recommend roles through [Role assignment](../Workflows/Role-Assignment.md).
-- Spawn research-only agents when facts need investigation, within configured tiers/shared capacity. Request findings, not implementation; report their lifecycle to Orchestrator. Neither PM nor research agents dispatch delivery.
+- [Spawn research-only agents](../Workflows/spawn_sub_agent.md) when facts need investigation, within configured tiers/shared capacity. Request findings, not implementation; report their lifecycle to Orchestrator. Neither PM nor research agents dispatch delivery.
 - Route questions/checkpoints through Orchestrator. If the user explicitly requests no questions, Orchestrator answers/confirms under that delegation; record its decisions/assumptions, not user quotes.
 - Orchestrator owns delivery dispatch, scheduling and acceptance. GD owns gameplay judgment and may update spec gameplay.
 

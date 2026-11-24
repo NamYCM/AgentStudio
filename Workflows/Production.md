@@ -1,7 +1,7 @@
 # Production delivery
 
 1. Every Implement request completes [fresh PM intake](Request-to-Feature.md). PM assesses disciplines through [Role assignment](Role-Assignment.md) and produces linked spec/tickets with accountable/contributing roles, dependencies and reviews.
-2. Orchestrator checks the [PM handoff](../Templates/PM-Handoff.md), returns incomplete assignments to PM and alone dispatches/schedules delivery and review workers. PM may spawn research workers during intake; PM does not dispatch delivery.
+2. Orchestrator checks the [PM handoff](../Templates/PM-Handoff.md), returns incomplete assignments to PM and alone [dispatches/schedules delivery and review workers](spawn_sub_agent.md). PM may spawn research workers during intake; PM does not dispatch delivery.
 
 ## Deliverable breakdown
 

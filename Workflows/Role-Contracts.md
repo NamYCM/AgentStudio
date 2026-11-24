@@ -22,7 +22,7 @@ Any worker with unclear gameplay asks Orchestrator to assign Game Design using t
 
 ## Tier selection
 
-Every spawned worker, including PM, research workers and reviewers, defaults to the configured Medium model and reasoning effort. Setup retains High, Medium and Low mappings. Size or complexity alone does not change the tier. Engineering's [conditional architecture assignment](Engineering-Architecture.md) is an explicit High exception when architectural design is needed; implementation of settled designs stays Medium.
+When spawning a worker for this workflow, follow the [spawn guide](spawn_sub_agent.md). Every spawned worker, including PM, research workers and reviewers, defaults to the configured Medium model and reasoning effort. Setup retains High, Medium and Low mappings. Size or complexity alone does not change the tier. Engineering's [conditional architecture assignment](Engineering-Architecture.md) is an explicit High exception when architectural design is needed; implementation of settled designs stays Medium.
 
 A specific applicable role rule or explicit owner instruction may request High or Low. Record that rule and purpose, validate the configured model/effort against actual host dispatch controls, then dispatch using supported explicit controls. A tier label in a prompt is not model selection. Missing mappings/controls require a configuration or substitute decision; do not silently downgrade. Until such a rule exists, use Medium. Current Orchestrator retains its actual host model.
 
@@ -44,7 +44,7 @@ Global role additions and invocation changes update both the original role card 
 
 ## Task helpers
 
-1. A role agent may spawn helper agents to work within its assigned task. The parent retains responsibility for their outputs; helpers inherit task scope, configured tiers, worker-capacity limits and ownership rules.
+1. A role agent may [spawn helper agents](spawn_sub_agent.md) to work within its assigned task. The parent retains responsibility for their outputs; helpers inherit task scope, configured tiers, worker-capacity limits and ownership rules.
 2. IF delegation supports the current assignment, the role agent may dispatch helpers; ELSE IF it assigns a delivery task to a role agent, route it through Orchestrator. Orchestrator alone dispatches and schedules delivery/review roles and accepts delivery.
 3. Helper work does not replace required independent review. Internal repair rounds remain separate from independent QA rejection counts.
 

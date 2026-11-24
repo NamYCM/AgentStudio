@@ -28,7 +28,7 @@ Verify mode with `Application.isPlaying`, account for domain reloads, create run
 
 ## 4. Dispatch concurrent authors
 
-Spawn test and implementation agents concurrently with identical task, spec, frozen contract, existing context, criteria and coordinator/project rules. Use one shared workspace with separate ownership:
+For an AgentStudio assignment, follow `Workflows/spawn_sub_agent.md` under the resolved Studio root. Spawn test and implementation agents concurrently with identical task, spec, frozen contract, existing context, criteria and coordinator/project rules. Use one shared workspace with separate ownership:
 
 | Owner | Files/responsibility |
 |---|---|
@@ -77,7 +77,7 @@ Never delete, skip, weaken or change a valid assertion merely to pass.
 
 If `repairRound >= 3`, stop with FAILED: unresolved tests/checks, requirement IDs, expected/actual results, logs, attempted repairs and remaining issue.
 
-Otherwise increment once per repair batch. Spawn implementation and/or test repair agents according to defects, supplying spec, contract, relevant failures and ownership. Keep test expectations independent of implementation logic. Contract repairs use the same budget; changing failure category never resets it.
+Otherwise increment once per repair batch. For an AgentStudio assignment, follow `Workflows/spawn_sub_agent.md` under the resolved Studio root. Spawn implementation and/or test repair agents according to defects, supplying spec, contract, relevant failures and ownership. Keep test expectations independent of implementation logic. Contract repairs use the same budget; changing failure category never resets it.
 
 Return to step 6, rerun the complete required feature suite and affected regressions, and repeat applicable acceptance checks.
 

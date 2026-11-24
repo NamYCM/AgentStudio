@@ -10,7 +10,7 @@ Run on explicit request or when an invoked Studio command needs initial setup. S
 4. For a Git project, inspect staged, unstaged and untracked changes before Setup writes. Record which changes Setup owns so a retry can finish without including unrelated work.
 5. Verify README, workflow, all six command files and bundled links.
 6. Inspect actual host dispatch controls. Retain supported High/Medium/Low model + reasoning-effort mappings; ask only for missing or unsupported choices. Medium is the worker default. Keep the current Orchestrator model unchanged.
-7. If required controls are unavailable, leave setup incomplete and request a supported substitute. Perform bootstrap configuration directly until dispatch is available; then use configured workers and independent verification.
+7. If required controls are unavailable, leave setup incomplete and request a supported substitute. Perform bootstrap configuration directly until dispatch is available; then [use configured workers](Workflows/spawn_sub_agent.md) and independent verification.
 
 ## 2. Install and configure skills
 
