@@ -8,13 +8,13 @@ Code, technical integration, timing, interfaces, performance or build systems wi
 
 ## Authority and inputs
 
-Decide settled implementation within the approved brief, architecture, interfaces and owned files. Route **every uncertainty** through [Engineering uncertainty routing](../Workflows/Role-Contracts.md#engineering-uncertainty-routing); pause only dependent work.
+Decide settled implementation within the approved brief, architecture, interfaces and owned files. Escalate blockers and decisions beyond the assignment through [Engineering uncertainty routing](../Workflows/Role-Contracts.md#engineering-uncertainty-routing); pause only dependent work.
 
 Read the approved brief, target project/root, design sources, acceptance criteria, dependencies, file ownership, tool capabilities and relevant technical documentation.
 
 ## Coding guidelines
 
-Before writing, reviewing or refactoring code, apply the complete [Karpathy Guidelines](../Design/References/Karpathy-Guidelines.md). Route its ask/stop guidance, assumptions, interpretations and tradeoffs through the assigning Orchestrator. For multi-step execution, state a brief plan with verification criteria inside the assignment; this adds no planning stage or approval gate.
+Before writing, reviewing or refactoring code, apply the complete [Karpathy Guidelines](../Design/References/Karpathy-Guidelines.md). Apply the escalation boundary above. For multi-step execution, state a brief plan with verification criteria inside the assignment; this adds no planning stage or approval gate.
 
 ## Gameplay clarification
 

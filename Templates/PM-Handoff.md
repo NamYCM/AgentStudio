@@ -7,11 +7,7 @@
 - Delegated decisions: <Orchestrator answers in no-questions mode, or none>
 - Discipline assessment: <selected roles/contributions; reasons for omissions>
 
-| Ticket | Accountable role | Contributing roles | Blocked by | Integration owner | Independent review |
-|---|---|---|---|---|---|
-| <ID/link> | <catalog role ID> | <roles + contributions> | <ticket IDs or none> | <role> | <roles and criteria> |
-
-- Ticket contract: <each linked ticket contains acceptance criteria and deliverables>
+- Tickets: <links in dependency order; each ticket carries its assignment, dependencies, criteria and review contract>
 - Source references: <approved design and project instructions>
 - Pending decisions: <question, owner, affected tickets; none when ready>
 - Reconciliation: <changed spec/criteria, affected tickets, previous revision; or initial intake>

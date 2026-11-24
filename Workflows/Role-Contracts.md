@@ -10,7 +10,7 @@ Implement delivery workers execute approved assignments after the PM handoff. St
 
 ## Engineering uncertainty routing
 
-Engineering sends every uncertainty, including routine uncertainty, to Orchestrator with the concrete question, relevant evidence, alternatives and affected dependencies. That controller assigns the appropriate role using [Role assignment](Role-Assignment.md) and returns the resolved answer to Engineering. Pause only dependent work and continue independent work. Routine settled implementation choices remain Engineering-owned. The controller takes questions to the human only for existing reserved decisions under [Controllers](#controllers) and applicable role contracts; uncertainty alone does not add a human approval gate.
+Engineering resolves technical questions within the assigned scope using source and verification. Route blockers, ownership conflicts and decisions beyond the assignment to Orchestrator with evidence and the affected dependency. Orchestrator routes specialist and owner decisions under [Role assignment](Role-Assignment.md).
 
 ## Art uncertainty routing
 

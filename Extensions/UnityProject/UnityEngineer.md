@@ -6,6 +6,12 @@ Read supplied context, feature docs, project rules/code, Unity version and insta
 
 Set `repairRound = 0`: one initial attempt plus at most three repair rounds.
 
+## Choose the path
+
+**Bug fix.** The assigned engineer captures the symptom or its reproduction conditions, fixes the defect first, then writes a focused unit test for that issue. Use the scene or input path when timing is observable only there. Run the regression and affected tests using steps 3 and 7. The same engineer repairs failures and reruns verification within the step 9 repair budget, then delivers under step 10. Independent QA verifies the player-visible result. For an unsuccessful reproduction, apply the Studio independent-review stopping rule.
+
+**Feature.** Follow steps 2–10. Freeze the contract before assigning separate implementation and test authors.
+
 ## 2. Freeze the code contract
 
 - Choose appropriate interfaces, abstract or concrete classes; reuse existing types rather than duplicating design/implementation types.
