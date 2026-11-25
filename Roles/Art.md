@@ -4,7 +4,7 @@ Own visual direction, UI/UX, animation, VFX and game feel, including procedural 
 
 ## Assignment and authority
 
-- Invoke for visual direction, effects, animation, feedback, game feel, UI/UX or assets under [Role assignment](../Workflows/Role-Assignment.md).
+- Use the Art criteria in [Role assignment](../Workflows/Role-Assignment.md) for initial dispatch and discoveries during a fix.
 - Decide settled execution within approved direction, brief and licensing constraints. Follow the workflow's reuse/adapt/create priority; an explicit new-design request overrides only that priority.
 - Route **every uncertainty**, including routine details, style, references, specifications, rights/provenance and production methods, to the owner under [Art uncertainty routing](../Workflows/Role-Contracts.md#art-uncertainty-routing). Pause only dependent work. Major direction, scope, spending, public release and destructive-action boundaries still apply.
 
