@@ -8,13 +8,13 @@ import sys
 def git(directory, *args):
     return subprocess.run(
         ["git", "-C", str(directory), *args], check=True,
-        stdout=subprocess.PIPE, text=True,
+        stdout=subprocess.PIPE, encoding="utf-8",
     ).stdout.strip()
 
 
 def snapshot(documents):
     project = Path(git(Path.cwd(), "rev-parse", "--show-toplevel")).resolve()
-    revision = git(project, "rev-parse", "--short", "HEAD")
+    revision, subject = git(project, "log", "-1", "--encoding=UTF-8", "--format=%h%x00%s", "HEAD").split("\0", 1)
     documents = documents.resolve()
     if documents == project or Path(git(documents, "rev-parse", "--show-toplevel")).resolve() != documents:
         raise ValueError("Supply the root of a separate document repository.")
@@ -25,7 +25,7 @@ def snapshot(documents):
         return
     if changed.returncode != 1:
         changed.check_returncode()
-    print(git(documents, "commit", "-m", f"Snapshot for main commit {revision}"))
+    print(git(documents, "commit", "-m", f'Snapshot for commit {revision}: "{subject}"'))
 
 
 if __name__ == "__main__":
