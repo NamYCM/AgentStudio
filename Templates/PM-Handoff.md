@@ -3,7 +3,8 @@
 - Current request: <text or durable reference>
 - Revision/status: <revision; pending or ready>
 - Spec: <file or tracker link and revision>
-- Checkpoints: <shared understanding, testing seams, ticket breakdown; answer/approver references>
+- Grilling record: <PM questions, recommendations, answers and shared-understanding confirmation; identify any explicit delegation>
+- Internal decisions: <testing seams and ticket breakdown agreed by PM and Orchestrator>
 - Delegated decisions: <Orchestrator answers in no-questions mode, or none>
 - Discipline assessment: <selected roles/contributions; reasons for omissions>
 
