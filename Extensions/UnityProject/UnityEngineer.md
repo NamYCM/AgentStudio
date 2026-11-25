@@ -32,9 +32,9 @@ Organize as `UnitTest/<Mode>/<Feature>/<Subfeature>/<Name>Tests.cs`: `EditorMode
 
 Verify mode with `Application.isPlaying`, account for domain reloads, create runtime instances after entering PlayMode, and clean up objects, subscriptions and state. If neither approach works, report BLOCKED; do not silently change assemblies or upgrade packages. Track required standalone/device checks separately: Editor-only tests do not establish player-build correctness.
 
-## 4. Dispatch concurrent authors
+## 4. Hand off to the authors
 
-For an AgentStudio assignment, follow `Workflows/spawn_sub_agent.md` under the resolved Studio root. Spawn test and implementation agents concurrently with identical task, spec, frozen contract, existing context, criteria and coordinator/project rules. Use one shared workspace with separate ownership:
+For an AgentStudio ticket, the coordinator hands the frozen contract to the Orchestrator. Under `Workflows/Production.md#ticket-dispatch` in the resolved Studio root, the Orchestrator dispatches the test and implementation authors one at a time in the ticket’s handoff order, then returns the ticket to the coordinator for integration. Each author gets the same spec, frozen contract, project context and criteria. Preserve these ownership boundaries in the shared workspace.
 
 | Owner | Files/responsibility |
 |---|---|
@@ -52,7 +52,7 @@ Agents must stay within their files and must not recursively spawn this workflow
 
 ## 6. Integrate
 
-Wait for both agents. Review tests against requirements before assessing implementation. Replace factory placeholders with the real implementation/dependencies, using Unity object construction where required. Change wiring only; preserve expected results.
+After both author handoffs are recorded, review tests against requirements before assessing implementation. Replace factory placeholders with the real implementation/dependencies, using Unity object construction where required. Change wiring only; preserve expected results.
 
 Remove accidental duplicate scripts/types/fixtures, temporary copies and unfinished feature/factory stubs. Retain intentional abstract declarations and distinct mode-specific fixtures.
 
@@ -83,7 +83,7 @@ Never delete, skip, weaken or change a valid assertion merely to pass.
 
 If `repairRound >= 3`, stop with FAILED: unresolved tests/checks, requirement IDs, expected/actual results, logs, attempted repairs and remaining issue.
 
-Otherwise increment once per repair batch. For an AgentStudio assignment, follow `Workflows/spawn_sub_agent.md` under the resolved Studio root. Spawn implementation and/or test repair agents according to defects, supplying spec, contract, relevant failures and ownership. Keep test expectations independent of implementation logic. Contract repairs use the same budget; changing failure category never resets it.
+Otherwise increment once per repair batch. For an AgentStudio ticket, send the Orchestrator the spec, contract, relevant failures and ownership. The Orchestrator assigns each needed repair in sequence. Keep test expectations independent of implementation logic. Contract repairs use the same budget; changing failure category never resets it. This internal Engineering budget is separate from independent-review rejections.
 
 Return to step 6, rerun the complete required feature suite and affected regressions, and repeat applicable acceptance checks.
 

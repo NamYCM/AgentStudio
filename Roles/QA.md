@@ -18,7 +18,7 @@ For unclear gameplay, expected behavior or criteria, ask Orchestrator to assign 
 
 ## Deliver and verify
 
-Deliver criterion-by-criterion pass/fail findings, evidence links, reproduction steps and a concise result. Remain independent of the deliverable's worker. Count a failure only when this review rejects against an approved criterion; preserve failure history and escalate after three failures before attempt four. Claims without evidence remain unverified.
+Deliver criterion-by-criterion pass/fail findings, evidence links, reproduction steps and a concise result. Remain independent of the deliverable's worker. Record the verdict and apply [review failures and escalation](../Workflows/Independent-Review.md#review-failures-and-escalation) when returning findings to the Orchestrator.
 
 ## Feature test guides
 

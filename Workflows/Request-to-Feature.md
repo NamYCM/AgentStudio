@@ -15,6 +15,6 @@
 ## Handoff and delivery
 
 1. PM writes [PM-Handoff](../Templates/PM-Handoff.md) with the spec, tickets and [role assessment](Role-Assignment.md).
-2. Orchestrator checks scope, references, dependencies, role coverage and checkpoint decisions. If incomplete, return corrections to PM; otherwise [dispatch ready delivery/review agents](spawn_sub_agent.md) under [Production](Production.md).
+2. Orchestrator checks scope, references, dependencies, role coverage and checkpoint decisions. If incomplete, return corrections to PM; otherwise [dispatch the current role on each ready ticket](Production.md#ticket-dispatch).
 3. Orchestrator selects agent instances, configured tiers and scheduling. Changes to PM's role breakdown return to PM for reconciliation.
 4. If GD finds a gameplay issue, it may update the gameplay spec within approved intent. Consequential decisions go through Orchestrator to the user. Pause affected work until PM reconciles tickets/assignments and required decisions/review are resolved.

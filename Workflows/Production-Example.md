@@ -1,7 +1,13 @@
 # Example: board effects and playback speed
 
-1. The Implement request enters fresh PM intake: `grill-with-docs` → `to-spec` → `to-tickets`, preserving checkpoints. PM assigns Art/UX to design the new board effects, Engineering for effects/clock controls and QA for behavior; records whether GD is needed and why Audio, Narrative or Release are omitted.
-2. PM hands Orchestrator linked spec/tickets with accountable/contributing roles, dependencies and reviews. Orchestrator returns incomplete assignments to PM before delivery.
-3. Orchestrator dispatches Medium Art/UX and Engineering concurrently with disjoint ownership. They agree shared event/timing parameters before integration. Art supplies motion, intensity, readability and reduced-motion requirements; Engineering owns code integration.
-4. If gameplay is unclear, Orchestrator assigns GD. GD may update spec gameplay; dependent work pauses until PM reconciles tickets/assignments and Orchestrator resumes it.
-5. QA verifies speed continuity, results, skip/restart and integration. A distinct Art/UX peer reviews visual quality/accessibility. Orchestrator accepts after required reviews pass. Record capacity reasons for sequenced reviews.
+PM records three tickets in the `to-tickets` handoff. A and B use existing event interfaces and have disjoint ownership.
+
+| Ticket | Blocked by | Ordered handoffs |
+|---|---|---|
+| A · Board effect direction | None | Art/UX delivers motion, intensity and reduced-motion requirements → independent Art/UX peer reviews the direction. |
+| B · Playback speed | None | Engineering implements the clock controls → independent QA verifies speed continuity, skip and restart. |
+| C · Render board effects | A | Engineering implements the accepted direction against existing events → independent Art/UX peer reviews the visible result → QA verifies behavior and reduced motion. |
+
+1. Dispatch Art/UX on A and Engineering on B. When A’s author hands off, dispatch A’s reviewer. B keeps its own worker.
+2. When the Orchestrator accepts A, C becomes eligible. If B is still in QA, C’s Engineer can start as soon as the required resources and a worker slot are available.
+3. If A’s review rejects the direction, C stays blocked. Follow [review failures and escalation](Independent-Review.md#review-failures-and-escalation) on A while B continues.

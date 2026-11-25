@@ -11,15 +11,20 @@ Break initiatives into playable milestones and assessable outputs. Each output l
 
 Record the workerâ€™s file or subsystem scope, acceptance check and shared-resource order on the ticket. Dispatch authorizes reproduction, edits, verification, repairs and commits within that scope. The scheduled successor takes the Editor or Git index after checking the previous ownerâ€™s recorded release. Workers report delivery, a blocker, an ownership conflict or a decision beyond their authority. Orchestrator retains dispatch and acceptance.
 
-## Parallel execution
+## Ticket dispatch
 
-Run ready independent deliverables concurrently, up to three active workers including PM, research workers and reviewers. Art/UX direction and Engineering timing investigation can proceed together against provisional shared intent. QA can prepare scenarios early. Record the specific dependency, resource conflict or capacity reason when independent streams run sequentially. Review waits for the artifact it assesses.
+1. At PM handoff or resume, read each ticket’s `Blocked by` issue IDs and ordered role handoffs. Return missing assignments, unresolved blocker references or dependency cycles to PM for correction.
+2. Select unfinished, authorized tickets with no active worker. A ticket is ready when the Orchestrator has accepted every issue in `Blocked by` (or the list is empty) and the next role has its inputs and resources. Dispatch one worker per ready ticket until host capacity or the Studio limit of three active workers is reached. PM, research workers and reviewers count toward that limit. Two ready tickets may each need an Engineer.
+3. On each ticket, dispatch only the current role. At handoff the worker records its output or blocker, releases its resources and ends the assignment. The Orchestrator verifies the handoff before assigning the next role. On rejection, follow [review failures and escalation](Independent-Review.md#review-failures-and-escalation).
+4. Recheck the tickets after each handoff, acceptance or change in blockers, resources or capacity. Start newly eligible work as soon as a slot is available, even while other tickets are running. Record the dependency, conflicting resource or capacity limit for work that must wait.
+
+See the [worked example](Production-Example.md) for two ready tickets and a dependent third.
 
 Agree needed event/data interfaces and asset parameters before dependent integration. Name the integration owner and coordinate shared files/editor leases. Art/UX owns visual judgment even when Engineering writes procedural effects. Audio joins when sound feedback is in scope. GD owns gameplay above PM and may update spec gameplay. Pause affected work until PM reconciles tickets/assignments and Orchestrator resumes it.
 
 ## Delivery and acceptance
 
-Workers implement their deliverable, perform appropriate checks, and submit artifacts with evidence. Cross-discipline outputs must integrate into a playable result; passing individual checks alone does not establish integration. Independent QA checks functional outcomes, and the peers selected under [Role assignment](Role-Assignment.md) check discipline quality. Correct failed criteria and retest affected behavior. Orchestrator records acceptance after all required evidence passes.
+Workers implement their deliverable, perform appropriate checks, and submit artifacts with evidence. Cross-discipline outputs must integrate into a playable result; passing individual checks alone does not establish integration. Independent QA checks functional outcomes, and the peers selected under [Role assignment](Role-Assignment.md) check discipline quality. Orchestrator records acceptance on each ticket when its required handoffs and reviews pass. Acceptance clears this ticket from its dependents’ outstanding blockers.
 
 Ask the owner for major creative/scope decisions, external spending, destructive actions, public release and reserved milestones. Routine assignment, implementation choices and acceptance remain delegated. Stop only affected branches when a dependency is blocked. Preserve checkpoints and report next action/owner.
 

@@ -44,7 +44,7 @@ Global role additions and invocation changes update both the original role card 
 
 ## Task helpers
 
-1. A role agent may [spawn helper agents](spawn_sub_agent.md) to work within its assigned task. The parent retains responsibility for their outputs; helpers inherit task scope, configured tiers, worker-capacity limits and ownership rules.
-2. IF delegation supports the current assignment, the role agent may dispatch helpers; ELSE IF it assigns a delivery task to a role agent, route it through Orchestrator. Orchestrator alone dispatches and schedules delivery/review roles and accepts delivery.
-3. Helper work does not replace required independent review. Internal repair rounds remain separate from independent QA rejection counts.
+For ticket delivery and review, the assigned worker performs its step and hands the ticket back to Orchestrator. Route requests for another author, specialist or reviewer through [ticket dispatch](Production.md#ticket-dispatch).
+
+During intake, PM may dispatch bounded research. For standalone assignments that permit helpers, the parent retains responsibility for their outputs and applies the same scope, tier, capacity and ownership limits. Orchestrator retains delivery dispatch and acceptance.
 

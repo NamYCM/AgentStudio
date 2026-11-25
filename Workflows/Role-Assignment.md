@@ -20,16 +20,18 @@ For every task, briefly assess Game Design, Art/UX, Engineering, Audio, Narrativ
 | engineering | Code, timing, interfaces, performance, build systems, technical integration; conditional High architecture assignment for new systems, substantial redesign or unresolved cross-component architecture; settled designs stay Medium | [Escalate blockers and out-of-scope decisions](Role-Contracts.md#engineering-uncertainty-routing) to the appropriate role; route newly discovered art work under the Art criteria above; GD for unclear gameplay; QA verifies behavior; High architecture requires independent technical review and controller acceptance before Medium resumes, per [architecture handoff](Engineering-Architecture.md) | [Engineering](../Roles/Engineering.md) |
 | audio | Sound, music, audible feedback or synchronization changes | Art/UX and Engineering for audiovisual timing; independent audio peer review | [Audio](../Roles/Audio.md) |
 | narrative | Story, dialogue, world text or localization-sensitive content | Game Design and Art/UX; independent narrative peer review | [Narrative](../Roles/Narrative.md) |
-| qa | Functional, regression, accessibility and integrated acceptance criteria, including documented gameplay cases | Can prepare checks while delivery proceeds; request GD through assigning controller for unclear gameplay, pausing dependent checks; final reviewer must not author the assessed work or invent post-hoc criteria | [QA](../Roles/QA.md) |
+| qa | Functional, regression, accessibility and integrated acceptance criteria, including documented gameplay cases | Verify the handed-off artifact against approved criteria; request GD through assigning controller for unclear gameplay, pausing dependent checks; final reviewer must not author the assessed work or invent post-hoc criteria | [QA](../Roles/QA.md) |
 | release | Packaging, distribution, deployment, platform compliance or support handoff | Engineering, QA and owner for public release; independent release verification | [Release](../Roles/Release.md) |
 
 ## Assign deliverables and parallel work
 
-For Implement intake, PM splits the spec into assessable tickets and dependencies. Other authorized command assignments follow their own scope. Name one accountable role, contributing roles, files/assets, input/output contract, criteria, integration owner and independent reviewer per deliverable. For Implement delivery, Orchestrator returns incomplete assignments to PM. Orchestrator alone dispatches ready delivery/review workers. Workers reason about execution within their approved assignment.
+For Implement intake, PM splits the spec into assessable tickets. Record the following on each ticket.
 
-Run independent ready work concurrently within host capacity and the maximum of three active workers, including PM, research workers and reviewers. Record a concrete dependency, shared-resource conflict or capacity constraint when otherwise independent work is serialized. Separate files alone do not prove independence: shared interface and creative decisions need agreement. Shared files have one writer at a time.
+- `Blocked by` with the prerequisite issue IDs or `None`.
+- One accountable role, the files/assets, input/output contract, acceptance criteria and integration owner.
+- The required roles in handoff order, including independent reviewers. For each role name the output or verdict its successor needs. A bounded defect can use Engineering (fix and verification evidence) → independent QA (verdict against the approved behavior).
 
-Example: Art/UX specifies board effects while Engineering extends playback timing against existing events. They agree on effect timing/parameters before dependent integration. QA prepares scenarios concurrently where capacity permits. Final visual and functional review follow implementation.
+Orchestrator validates the assignments and follows [ticket dispatch](Production.md#ticket-dispatch). Other authorized commands follow their own scope.
 
 ## Maintain this catalog
 

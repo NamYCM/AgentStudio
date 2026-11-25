@@ -14,5 +14,5 @@
 - Overall result: pass | reject | blocked pending evidence
 - Does rejection fail an attempt against an approved criterion? yes | no
 - Failure count before / after:
-- Escalation required after three failures? yes | no
+- [User escalation](../Workflows/Independent-Review.md#review-failures-and-escalation) if due: decision requested / user direction
 - Follow-up owner and action:

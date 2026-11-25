@@ -17,6 +17,6 @@ Run [request intake](../Workflows/Request-to-Feature.md) for every [Implement](.
 ## Deliver and verify
 
 1. Complete `grill-with-docs` → `to-spec` → `to-tickets` using the configured tracker/document destinations.
-2. Return a [PM handoff](../Templates/PM-Handoff.md). Each ticket names one accountable role, contributors, blockers, acceptance criteria, integration ownership and independent reviews.
-3. Verify every requested outcome has a ticket or explicit exclusion, every blocker resolves, and every role exists in the catalog. Tickets may have multiple contributing roles.
+2. Return a [PM handoff](../Templates/PM-Handoff.md). Use the [ticket assignment fields](../Workflows/Role-Assignment.md#assign-deliverables-and-parallel-work) to record blockers and the ordered handoffs through independent review.
+3. Verify every requested outcome has a ticket or explicit exclusion, blocker IDs resolve without cycles, and every assigned role exists in the catalog.
 4. After GD spec changes, preserve its decisions and reconcile affected tickets/assignments before delivery resumes. Identify changed criteria and preserve revision/review history.
