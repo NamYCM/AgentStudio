@@ -8,12 +8,12 @@ At session end, commit the changes you own in the repository containing the deli
 4. Write the subject and body as separate paragraphs using the format below. Verify the branch, commit contents and message with `git log -1 --stat`, then include the branch and commit ID in your handoff.
 
 ```text
-<agent-name> <type>: <short summary>
+<type>: <short summary>
 
 <AgentModelName> <role-name>: <brief description of the work>
 ```
 
-Choose one type from `fix`, `feature`, `chore`, `refactor` or `resolve-conflict`. Use the agent name and role from the assignment. Use the observed model name when available, otherwise the configured model name.
+Choose one type from `fix`, `feature`, `chore`, `refactor`, `resolve-conflict` or `asset`. Use `asset` when the main change creates or updates assets, including VFX. Use the role name from the assignment in the body. Use the observed model name when available, otherwise the configured model name.
 
 ## Task branch lookup
 
