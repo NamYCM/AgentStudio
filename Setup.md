@@ -1,6 +1,6 @@
 # Set up AgentStudio
 
-Run on explicit request or when an invoked Studio command needs initial setup. Setup invocation authorizes required configuration, skill installation and the final Setup commit in an existing project repository. Ask before initializing Git. Reading or editing this guide does not run Setup.
+Run on explicit request or when an invoked Studio command needs initial setup. Setup invocation authorizes required configuration, skill installation and the final Setup commit in an existing project repository. Ask before initializing the main project repository. Setup authorizes local document tracking for Git projects. Reading or editing this guide does not run Setup.
 
 ## 1. Resolve configuration
 
@@ -40,9 +40,13 @@ Existing records without `skillSetup` need one initial migration. Later commands
 
 ## 5. Finalize project setup
 
-1. Apply steps 2–4 only for Git projects after core setup and any approved Unity setup pass verification. Otherwise retain the setup changes, record any blockers, and go to the report.
+1. Apply steps 2–4 only for Git projects after core setup and any approved Unity setup pass verification. Otherwise retain the setup changes, record any blockers, and continue to the final section.
 2. Add one anchored, literal directory rule to the project root `.gitignore` for a resolved document root inside the project, such as `/AgentWorkspace/`. Reuse the rule if present and verify it with `git check-ignore -v --no-index` on the setup record. An external document root needs no rule. If files under the document root are already tracked, report them and preserve their index entries.
-3. Select the ignore rule and shared project configuration changes made by Setup, such as Unity package changes and project tooling files needed by another checkout. Keep the document root, machine-local files, and unrelated changes out of the commit. Verify the exact proposed commit contents. If no eligible changes remain, go to the report. If eligible changes cannot be isolated, report the blocker and preserve existing staged work.
+3. Select the ignore rule and shared project configuration changes made by Setup, such as Unity package changes and project tooling files needed by another checkout. Keep the document root, machine-local files, and unrelated changes out of the commit. Verify the exact proposed commit contents. If no eligible changes remain, continue to the final section. If eligible changes cannot be isolated, report the blocker and preserve existing staged work.
 4. Commit with the exact message `Setup agent studio`. Verify its message and paths.
-5. Report the commit ID or why no commit was made, plus the setup record path and revision, retained choices and blockers. Setup never resumes paused work.
 
+## 6. Document tracking setup
+
+1. After successful Git project finalization (including when no project commit was needed), use the resolved document root. Verify it is distinct from the project root and does not contain the project. Run `git init` there unless it already has its own repository. On failure, report the blocker.
+2. From the verified main project worktree, run `python "<studio-root>/Tools/document_snapshot.py" "<document-root>"` using the bundled [snapshot script](Tools/document_snapshot.py). Use the Setup commit or current HEAD when Setup had no eligible changes. Record the snapshot result or error.
+3. Report the project commit ID or why no commit was made, snapshot outcome, setup record path and revision, retained choices and blockers. Setup never resumes paused work.
