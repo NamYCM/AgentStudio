@@ -6,7 +6,11 @@ When the AgentStudio workflow spawns a sub-agent, name it `<role> <agent_name>`,
 
 Workers own their in-progress file inspection, implementation and tests. Orchestrator handles received actionable events and required acceptance/dispatch work only.
 
-**Planner:** In verified Codex event-driven mode, before fresh PM dispatch, PM follow-ups, delivery/review dispatch or rescheduling, follow [Invoke the dispatch planner](../Tools/Orchestration/Invoke-Plan.md). Apply its result through the entire batch and next action. Other hosts and nested controllers use [ticket dispatch](Production.md#ticket-dispatch) and bounded native waits.
+**Planner:** In verified Codex event-driven mode, before fresh PM dispatch, delivery/review dispatch or rescheduling, follow [Invoke the dispatch planner](../Tools/Orchestration/Invoke-Plan.md). Apply its result through the entire batch and next action. Other hosts and nested controllers use [ticket dispatch](Production.md#ticket-dispatch) and bounded native waits.
+
+## Replies to existing workers
+
+Send answers directly to the assigned PM or other worker using native existing-agent messaging or follow-up. Skip the planner and spawn-slot checks for replies. On delivery failure, reconcile worker and message state before retrying. After delivery, handle any independent actionable events and schedule newly eligible work if needed. Otherwise continue the interrupted delivery step or batch. If woken only to reply, immediately yield again (resume the native wait in bounded mode).
 
 ## After Orchestrator dispatch
 

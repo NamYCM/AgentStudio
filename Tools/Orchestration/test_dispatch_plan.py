@@ -60,6 +60,16 @@ class DispatchPlanTests(unittest.TestCase):
         self.assertEqual(result["dispatch"], ["A", "C"])
         self.assertEqual(result["deferred"], [{"id": "B", "reason": "exclusive resource conflict"}])
 
+    def test_conflicting_active_leases_require_reconciliation(self):
+        for resource in ("editor", "shared-file"):
+            workers = [active("A", resources=[resource]), active("B", resources=[resource])]
+            for candidates in ([], [candidate("C")]):
+                with self.subTest(resource=resource, candidates=candidates):
+                    result = plan(activeWorkers=workers, candidates=candidates)
+                    self.assertEqual(result["action"], "RECONCILE")
+                    self.assertEqual(result["dispatch"], [])
+                    self.assertIn(resource, result["reason"])
+
     def test_resource_held_by_active_worker(self):
         self.assertEqual(plan(activeWorkers=[active("A", resources=["editor"])], candidates=[candidate("B", resources=["editor"])])["action"], "YIELD")
 

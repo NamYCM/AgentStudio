@@ -75,11 +75,18 @@ def plan_dispatch(snapshot):
     if uncertain:
         return {"action": "RECONCILE", "reason": "Explicit unresolved ownership or host failure",
                 "dispatch": [], "slots": slots}
+    occupied_resources = set()
+    for worker in active:
+        conflicts = occupied_resources.intersection(worker["resources"])
+        if conflicts:
+            reason = "Multiple active owners of " + ", ".join(sorted(conflicts))
+            return {"action": "RECONCILE", "reason": reason, "dispatch": [], "slots": slots}
+        occupied_resources.update(worker["resources"])
+
     if events or local_work:
         return {"action": "HANDLE_EVENT", "dispatch": [], "slots": slots, "events": events}
 
     occupied_tickets = {w["ticketId"] for w in active}
-    occupied_resources = {resource for w in active for resource in w["resources"]}
     dispatch, deferred = [], []
     for candidate in candidates:
         ticket = candidate["ticketId"]
