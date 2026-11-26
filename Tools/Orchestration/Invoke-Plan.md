@@ -41,7 +41,7 @@ For stdin, omit the snapshot-path argument and pipe the actual JSON into the sam
 | --- | --- |
 | `RECONCILE` | Resolve the reported ownership/host uncertainty using [Recovery](../../Workflows/Recovery-and-Handoffs.md), then replan. |
 | `HANDLE_EVENT` | Process the actual pending events/controller work, then replan. |
-| `DISPATCH` | Execute the entire ordered `dispatch` batch using the [spawn workflow](../../Workflows/spawn_sub_agent.md), record real worker IDs, and retain `deferred` reasons in existing records when required. Once every selected dispatch succeeds and no relevant state changes, apply `afterBatch` directly. On a failed dispatch or changed event/capacity/resource state, reconcile and replan. |
+| `DISPATCH` | Execute the entire ordered `dispatch` batch with native dispatch tools and [subagent naming](../../Workflows/spawn_sub_agent.md#spawn-a-sub-agent); send follow-ups to the assigned existing agent. Record real worker IDs and retain `deferred` reasons in existing records when required. Once every selected dispatch succeeds and no relevant state changes, apply `afterBatch` directly. Reuse this plan for the whole batch. On a failed dispatch or changed event/capacity/resource state, reconcile and replan. |
 | `YIELD` | Immediately apply [post-dispatch waiting](../../Workflows/spawn_sub_agent.md#after-orchestrator-dispatch), including when no new worker was spawned. |
 | `ASK_OWNER` | Relay the outstanding question and end the turn; preserve the pending decision and resume the same worker when answered. |
 | `STOP` | No eligible dispatch and no active worker. Report an actual blocker or finish only after required acceptance/merge criteria pass. |

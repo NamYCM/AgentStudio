@@ -10,7 +10,7 @@ Workers own their in-progress file inspection, implementation and tests. Orchest
 
 ## After Orchestrator dispatch
 
-On `YIELD` in verified Codex root normal mode, follow [native wake](../Extensions/Codex/README.md#production): end the assistant turn immediately with a brief non-completion status. In other modes, dispatch all eligible work then use native bounded wait. The [planner guide](../Tools/Orchestration/Invoke-Plan.md#3-apply-the-result) owns verified-mode decisions.
+On `YIELD` in verified Codex root normal mode, follow [native wake](../Extensions/Codex/README.md#production): end the assistant turn immediately with a brief non-completion status. In other modes, dispatch all eligible work then use native bounded wait.
 
 - On a **handoff**, review the result and the evidence needed for the decision. Dispatch the next eligible work.
 - For a **worker question or blocker**, resolve the specific dependency or relay the decision to its owner.
