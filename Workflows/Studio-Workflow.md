@@ -11,7 +11,8 @@ User instructions take precedence. Resolve this portable studio from the explici
 1. Before dispatch, validate [Setup](../Setup.md) roots, command inventory, approved High/Medium/Low mappings and actual host controls.
 2. If initial setup or required configuration is missing, the operational command authorizes Setup automatically. Retain approved choices and ask only for missing configuration. Setup installs all declared upstream skills and runs their setup skill; an older setup record receives the one-time skill migration defined there. Setup never resumes paused work.
 3. Else reuse valid setup. Ordinary tasks do not recheck/update skills. If a required skill is unavailable during use, block affected work pending manual Setup; do not skip it or reinstall it in the task.
-4. Routine prose changes with unchanged setup contracts do not require setup refresh. Maintenance/status keep their own scope and do not activate production.
+4. For the actual Codex host only, a missing `codexEventWake` record or pending approved wake setup invokes only the affected [Setup stage](../Setup.md#1a-optional-codex-event-driven-waiting). Preserve other valid configuration. Do not repeat declined/unsupported choices in ordinary commands. Enable native wake only after recorded live verification in compatible root normal-mode host. Known host/version/config changes require affected verification; non-Codex hosts skip this stage.
+5. Routine prose changes with unchanged setup contracts do not require setup refresh. Maintenance/status keep their own scope and do not activate production.
 
 ## Delivery
 

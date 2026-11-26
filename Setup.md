@@ -12,6 +12,10 @@ Run on explicit request or when an invoked Studio command needs initial setup. S
 6. Inspect actual host dispatch controls. Retain supported High/Medium/Low model + reasoning-effort mappings; ask only for missing or unsupported choices. Medium is the worker default. Keep the current Orchestrator model unchanged.
 7. If required controls are unavailable, leave setup incomplete and request a supported substitute. Perform bootstrap configuration directly until dispatch is available; then [use configured workers](Workflows/spawn_sub_agent.md) and independent verification.
 
+## 1a. Optional Codex event-driven waiting
+
+Only when the actual host is Codex, automatically follow [Codex event-driven setup](Extensions/Codex/README.md#setup-only-activation). Explain purpose and obtain explicit owner permission before enabling the experimental flag or running the wake probe. Record choice, scope, restart/probe state and evidence. If pending, stop at the documented boundary; resume Setup after restart or native probe notifications. If declined or unavailable retain bounded native waits. Non-Codex hosts skip this stage. For a one-time migration of an otherwise valid record, run only this affected stage, not unrelated Git/bootstrap/skill installation; preserve prior setup verification and update the record. When initial Setup is incomplete, resume remaining stages after this stage resolves.
+
 ## 2. Install and configure skills
 
 1. Follow current installation instructions at [mattpocock/skills](https://github.com/mattpocock/skills). Discover host-supported installation methods and paths.
@@ -28,6 +32,7 @@ Run on explicit request or when an invoked Studio command needs initial setup. S
    - Resolved `projectRoot`, `studioRoot`, `documentRoot`.
    - Exactly `High`, `Medium`, `Low` in `tiers`, each with approved `model` and `reasoningEffort`.
    - `hostCapabilities`: host, supported controls and verification evidence.
+   - For Codex only, `codexEventWake`: consent, mode, state, actual host version/config scope and verification evidence or blocker under the [Codex extension](Extensions/Codex/README.md). Preserve existing choice unless explicitly revisited or known host controls change.
    - `skillSetup`: repository, installation method/location, installed revision if exposed, all-skills verification, configuration paths and setup-skill outcome.
    - `status: "complete"` only after verification; otherwise `"incomplete"` with blockers.
 2. Independently verify roots, inventory, mappings, controls and skill configuration. Preserve historical installation metadata; old Studio forwarders do not satisfy the new skill dependency.

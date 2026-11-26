@@ -18,6 +18,8 @@ Record the workerâ€™s file or subsystem scope, acceptance check and shared-
 3. On each ticket, dispatch only the current role. At handoff the worker records its output or blocker, releases its resources and ends the assignment. The Orchestrator verifies the handoff before assigning the next role. On rejection, follow [review failures and escalation](Independent-Review.md#review-failures-and-escalation).
 4. Recheck the tickets after each handoff, acceptance or change in blockers, resources or capacity. Start newly eligible work as soon as a slot is available, even while other tickets are running. Record the dependency, conflicting resource or capacity limit for work that must wait.
 
+5. In verified Codex event-driven mode compute the complete eligible batch with the [dispatch planner](../Tools/Orchestration/README.md) from current ticket facts and known active workers. Apply [post-dispatch yield](spawn_sub_agent.md#after-orchestrator-dispatch) after all selected dispatches are recorded. Reconcile new events during dispatch before yielding. Never rerun planner just because time passed; reschedule on actual events only.
+
 See the [worked example](Production-Example.md) for two ready tickets and a dependent third.
 
 Agree needed event/data interfaces and asset parameters before dependent integration. Name the integration owner and coordinate shared files/editor leases. Art/UX owns visual judgment even when Engineering writes procedural effects. Audio joins when sound feedback is in scope. GD owns gameplay above PM and may update spec gameplay. Pause affected work until PM reconciles tickets/assignments and Orchestrator resumes it.
