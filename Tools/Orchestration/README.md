@@ -1,13 +1,13 @@
 # Dispatch planner
 
-Deterministic Node.js (20+), no dependencies, API calls, background process or model inference. Computes a batch and next action from current controller facts. It does not spawn agents or end a model turn itself.
+Deterministic Python 3.10+ (standard library only), no dependencies, API calls, background process or model inference. Computes a batch and next action from current controller facts. It does not spawn agents or end a model turn itself.
 
 From the Studio root:
 
-    node --test Tools/Orchestration/dispatch-plan.test.mjs
-    node Tools/Orchestration/plan.mjs Tools/Orchestration/example.json
+    python -m unittest discover -s Tools/Orchestration -p test_dispatch_plan.py
+    python Tools/Orchestration/plan.py Tools/Orchestration/example.json
 
-Pass a JSON snapshot on stdin (PowerShell: pipe a JSON here-string; POSIX: a quoted heredoc), or use an authorized runtime snapshot path. Derive inputs from existing ticket/PM/ownership records and latest host events. Do not create a second registry or poll during idle time.
+Use the same verified Python executable as the other Studio Python tools (replace `python` with `python3` or the actual executable if necessary). Pass a UTF-8 JSON snapshot on stdin (PowerShell: pipe a JSON here-string; POSIX: a quoted heredoc), or use an authorized runtime snapshot path. Derive inputs from existing ticket/PM/ownership records and latest host events. Do not create a second registry or poll during idle time.
 
 ## Snapshot
 
