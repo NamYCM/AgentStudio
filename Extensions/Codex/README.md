@@ -19,7 +19,7 @@ Fresh root normal/default-mode session, no active goal/auto-continuation or inco
 
 ## Production
 
-After dispatching the entire selected batch and recording IDs, end current assistant turn (final response, not commentary/tool call) with short accurate idle status. Do not invoke wait_agent, shell sleep, poll, inspect files or use /goal to keep turn active. Native worker messages/completion trigger a new turn; no daemon. Process actual events, dispatch newly eligible work and yield again. Ending a turn is not completing the workflow.
+For production scheduling, follow [Invoke the dispatch planner](../../Tools/Orchestration/Invoke-Plan.md). On YIELD, end the current assistant turn (final response, not commentary/tool call) with a short accurate idle status. Do not invoke wait_agent, shell sleep, poll, inspect files or use /goal to keep turn active. Native worker messages/completion trigger a new turn; no daemon. On wake, process actual events and return to the planner guide. Ending a turn is not completing the workflow.
 
 Native wake applies only to verified root controller. PM/research nested agents and other hosts use existing bounded native waits on their children. Workers send actionable questions/blockers and final handoffs using native communication, not routine progress. Owner question is a normal final question; route answer to same PM/worker, not new intake. Messages may arrive during dispatch: process once and reevaluate if state changes. Do not inspect files on routine progress.
 
