@@ -34,6 +34,6 @@ Before coding and implementation handoff, follow [Write Engineer Doc](../Workflo
 
 ## Deliver and verify
 
-At session end, follow the [commit guide](../Workflows/Art.Engineering/commit-guide.md) before handing off your work. For an Orchestrator-assigned merge conflict, follow the [pending merge handoff](../Workflows/Art.Engineering.Orchestrator/merge-guide.md) instead.
+At session end, follow the [commit guide](../Workflows/Art.Engineering/commit-guide.md) before handing off your work. For an Orchestrator-assigned merge conflict, resolve the conflict and send result status back.
 
 Deliver code/configuration in normal source locations, implementation notes, changed files, reproducible verification and handoffs. Record evidence against acceptance criteria and identify regressions and unverified behavior.

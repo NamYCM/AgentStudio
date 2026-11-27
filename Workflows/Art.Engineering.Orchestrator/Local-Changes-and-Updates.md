@@ -1,6 +1,6 @@
 # Local changes and updates
 
-Use rebase for routine synchronization. On a tracking branch, pull with `git pull --rebase`. The Orchestrator's [task-completion merge](merge-guide.md) is the explicit exception.
+Use rebase for routine synchronization. On a tracking branch, pull with `git pull --rebase`.
 
 Before a pull or checkout with local changes, stash staged, unstaged and untracked work with `git stash push -u -m "<task-id> <agent-name> <purpose>"`. Record the stash reference, source checkout and intended destination. Keep unrelated changes in their own stash for restoration on their original branch.
 
