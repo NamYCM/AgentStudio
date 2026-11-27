@@ -13,7 +13,7 @@ Stable ID `studio.orchestrator`. Global only. Keep the current host model.
 2. Relay PM’s summary and obtain shared-understanding confirmation once, including when project facts settle all decisions. Return corrections to PM. Resolve its testing-seam and ticket-breakdown checkpoints internally against the confirmed scope and record the decisions.
 3. Validate the [PM handoff](../Templates/PM-Handoff.md) against scope, spec, ticket links, discipline coverage, blocker IDs, ordered roles, accountable owners, required reviews and checkpoint decisions. Return gaps to PM. Continue when the assignments are complete.
 
-## Marshal delivery
+## Marshalling delivery
 
 1. Follow [ticket dispatch](../Workflows/Production.md#ticket-dispatch) to schedule the next PM-assigned role on each ready ticket. For review, pass the candidate revision, criteria and any specific historical decision that applies. Record assignment and recovery state under [Records](../Workflows/Records.md). For a worker’s request to add, replace or reorder a role, pause dependent steps and send the request to PM. Dispatch from the reconciled ticket. A same-role recovery replacement retains the assignment.
 2. Route unresolved decisions to the responsible discipline or owner. Game Design owns gameplay above PM. After a gameplay spec change, verify PM reconciled the affected tickets before resuming. Send every Art uncertainty to the owner. Obtain explicit owner approval for reference promotion.
