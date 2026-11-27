@@ -34,7 +34,7 @@ Verify mode with `Application.isPlaying`, account for domain reloads, create run
 
 ## 4. Hand off to the authors
 
-For an AgentStudio ticket, the coordinator hands the frozen contract to the Orchestrator. Under `Workflows/Production.md#ticket-dispatch` in the resolved Studio root, the Orchestrator dispatches the test and implementation authors one at a time in the ticket’s handoff order, then returns the ticket to the coordinator for integration. Each author gets the same spec, frozen contract, project context and criteria. Preserve these ownership boundaries in the shared workspace.
+For an AgentStudio ticket, the coordinator hands the frozen contract to the Orchestrator. Under `Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Ticket-Dispatch.md` in the resolved Studio root, the Orchestrator dispatches the test and implementation authors one at a time in the ticket’s handoff order, then returns the ticket to the coordinator for integration. Each author gets the same spec, frozen contract, project context and criteria. Preserve these ownership boundaries in the shared workspace.
 
 | Owner | Files/responsibility |
 |---|---|

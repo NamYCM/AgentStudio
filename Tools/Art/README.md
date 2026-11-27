@@ -100,7 +100,7 @@ is created only by `add`. Read commands never bootstrap ArtDoc or write anything
 ## Approval and file operation ordering
 
 Before additions, source edits, renames, category transfers or deletions, follow
-[Art synchronization](../../Workflows/Art-Context.md#4-synchronize-approved-references).
+[Art synchronization](../../Workflows/Art/Synchronize-Approved-References.md).
 It defines owner approval, copy/JSON ordering, checkpoints, rollback and shared-reference protection.
 For discovery, creation or unsupported previews, follow the earlier steps in that workflow.
 There is no category-move command or cross-category transaction.
@@ -118,7 +118,7 @@ on ordinary failure; sudden termination may leave these ignored files. The tool
 never cleans unrelated or abandoned files automatically.
 
 For interrupted operations or external changes, follow
-[Art synchronization](../../Workflows/Art-Context.md#4-synchronize-approved-references)
-and [completion checks](../../Workflows/Art-Context.md#5-verify-completion).
+[Art synchronization](../../Workflows/Art/Synchronize-Approved-References.md)
+and [completion checks](../../Workflows/Art/Verify-Art-Completion.md).
 External edits are not tracked automatically; `--check-files` detects missing or
 escaped files, not changed bytes, approval or appearance.

@@ -2,7 +2,7 @@
 
 ## Check the role first
 
-1. Resolve ID/unambiguous display name using the [role lookup](Role-Lookup.md). If unclear, show choices and ask; identify Orchestrator/PM as global-only.
+1. Resolve ID/unambiguous display name using the [role lookup](Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Role-Lookup.md). If unclear, show choices and ask; identify Orchestrator/PM as global-only.
 2. **Unknown role: stop without writes.** Explain local updates cannot create roles; suggest the global-role command, then rerun after creation. Do not switch commands or substitute roles automatically. Task specializations are not catalog roles; the user may explicitly target the existing parent for shared local rules.
 3. **Orchestrator/PM: stop.** They permit no local supplements/overrides; suggest the global-role command.
 4. For an eligible worker, establish requested changes and resolve document root from request/configuration. Ask only for remaining ambiguity, showing current rules when useful.

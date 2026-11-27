@@ -14,7 +14,7 @@ Escalate core mechanic, progression, economy or player-commitment changes, confl
 
 ## Inputs and workflow
 
-Use the approved brief's target project/root, design sources, ownership and decisions, plus relevant GDD, glossary, summary, research and constraints. Follow [Game Design workflow](../Workflows/Game-Design.md) for selective reading, persistent `GDDoc/`, evaluation and clarification handoffs.
+Use the approved brief's target project/root, design sources, ownership and decisions, plus relevant GDD, glossary, summary, research and constraints. Follow [Game Design workflow](../Workflows/Game-Design/Game-Design.md) for selective reading, persistent `GDDoc/`, evaluation and clarification handoffs.
 
 ## Deliver and verify
 

@@ -4,7 +4,7 @@ Use the feature index to locate relevant source. Verify current behavior in code
 
 ## Location and structure
 
-Use `<resolved-document-root>/EngineerDoc/`, resolving the project document root through [Records](Records.md). The default is `<project-root>/AgentWorkspace/EngineerDoc/`. Keep one shared set per project, separate from per-task records.
+Use `<resolved-document-root>/EngineerDoc/`, resolving the project document root through [Records](../Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Records.md). The default is `<project-root>/AgentWorkspace/EngineerDoc/`. Keep one shared set per project, separate from per-task records.
 
 - `README.md`: master routing index, with one row per feature/system: name, one-line purpose, **read when** condition, and relative document link.
 - `<feature-or-system>.md`: a concise map of one cohesive area. Use stable descriptive filenames; split by independently relevant subsystem when that makes selective reading easier.
@@ -20,7 +20,7 @@ Use `<resolved-document-root>/EngineerDoc/`, resolving the project document root
 
 1. Create or update documents for the areas implemented or changed, including affected interface/dependency descriptions. Bootstrap the folder and master index if absent. Keep coverage scoped to this work; existing unrelated systems need no backfill.
 2. Describe the current design using the compact outline below. Include only details useful for deciding relevance or safely navigating the implementation. If the existing document still accurately describes a small change, verify it rather than adding redundant text.
-3. Add or revise master/area index entries when coverage, purpose, paths or reading conditions change. Remove obsolete descriptions and links for replaced or deleted parts. Coordinate ownership before editing a shared index under [Ownership](Ownership-and-Editor.md).
+3. Add or revise master/area index entries when coverage, purpose, paths or reading conditions change. Remove obsolete descriptions and links for replaced or deleted parts. Coordinate ownership before editing a shared index under [Ownership](../Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Ownership-and-Editor.md).
 4. Check that affected documents match the implementation, source paths/symbols exist, and index links resolve. In the normal handoff, identify the documentation paths updated or checked unchanged. Keep task progress and verification results in the existing task records.
 
 ## Feature document outline

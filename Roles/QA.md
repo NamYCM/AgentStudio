@@ -18,8 +18,8 @@ For unclear gameplay, expected behavior or criteria, ask Orchestrator to assign 
 
 ## Deliver and verify
 
-Deliver criterion-by-criterion pass/fail findings, evidence links, reproduction steps and a concise result. Remain independent of the deliverable's worker. Record the verdict and apply [review failures and escalation](../Workflows/Independent-Review.md#review-failures-and-escalation) when returning findings to the Orchestrator.
+Deliver criterion-by-criterion pass/fail findings, evidence links, reproduction steps and a concise result. Remain independent of the deliverable's worker. Record the verdict and apply [review failures and escalation](../Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Review-Failures-and-Escalation.md) when returning findings to the Orchestrator.
 
 ## Feature test guides
 
-After testing each feature, follow [Write QA Doc](../Workflows/Write-QA-Doc.md). Maintain reusable procedures under `<resolved-document-root>/QADoc/` with a master index and feature hierarchy; keep results outside guides.
+After testing each feature, follow [Write QA Doc](../Workflows/QA/Write-QA-Doc.md). Maintain reusable procedures under `<resolved-document-root>/QADoc/` with a master index and feature hierarchy; keep results outside guides.

@@ -8,11 +8,11 @@ Implement delivery workers execute approved assignments after the PM handoff. St
 
 ## Engineering uncertainty routing
 
-Engineering resolves technical questions within the assigned scope using source and verification. Route blockers, ownership conflicts and decisions beyond the assignment to Orchestrator with evidence and the affected dependency. Request any additional role through Orchestrator for PM reconciliation.
+Follow [Engineering uncertainty routing](../Engineering/Engineering-Uncertainty.md).
 
 ## Art uncertainty routing
 
-Art raises every uncertainty, including routine details, to the human owner through Orchestrator with the concrete question, relevant references and affected work. Orchestrator may gather evidence from other roles but must not filter this down to major/reserved decisions or substitute an agent answer for the requested owner decision. Pause only dependent work; continue independent work. When Art works directly for the owner without a controller, it asks the owner directly. Record confirmed reusable guidance under the [Art context workflow](Art-Context.md). Owner approval of a specific asset/version or batch is required to promote or replace approved references; independent review and Orchestrator delivery acceptance do not substitute for that approval. Settled execution choices within approved guidance do not require repeated questions.
+Follow [Art uncertainty routing](../Art/Art-Uncertainty.md).
 
 ## Gameplay authority and clarification
 

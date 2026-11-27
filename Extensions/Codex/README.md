@@ -19,4 +19,4 @@ Fresh root normal/default-mode session, no active goal/auto-continuation or inco
 
 ## Production
 
-On a scheduling event in verified native mode, follow [Orchestrator dispatch](../../Roles/Orchestrator.md#orchestrator-dispatch). On a worker message, follow [post-dispatch handling](../../Roles/Orchestrator.md#after-orchestrator-dispatch). For interrupted work after host shutdown, invoke Resume.
+On a scheduling event in verified native mode, follow [Orchestrator dispatch](../../Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Orchestrator-Dispatch.md). On a worker message, follow [post-dispatch handling](../../Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/After-Orchestrator-Dispatch.md). For interrupted work after host shutdown, invoke Resume.

@@ -4,13 +4,13 @@ Run on explicit request or when an invoked Studio command needs initial setup. S
 
 ## 1. Resolve configuration
 
-1. Resolve studio root from this file, project root from the workspace/request, and document root using [Records](Workflows/Records.md).
+1. Resolve studio root from this file, project root from the workspace/request, and document root using [Records](Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Records.md).
 2. Read `<document-root>/Studio/Setup.json`. Preserve approved choices and unrelated records; resolve incompatible values before replacement.
 3. Check for the Git repository containing the project. If there is none, ask whether to use Git. On approval, initialize Git at the project root and stage the existing project files with normal ignore rules. Create and verify a commit with the exact message `Initial commit` before any Setup writes or installs. Use an empty baseline if there are no eligible files. On decline, continue Setup without Git operations.
 4. For a Git project, inspect staged, unstaged and untracked changes before Setup writes. Record which changes Setup owns so a retry can finish without including unrelated work.
 5. Verify README, workflow, all six command files and bundled links.
 6. Inspect actual host dispatch controls. Retain supported High/Medium/Low model + reasoning-effort mappings; ask only for missing or unsupported choices. Medium is the worker default. Keep the current Orchestrator model unchanged.
-7. If required controls are unavailable, leave setup incomplete and request a supported substitute. Perform bootstrap configuration directly until dispatch is available; then [use configured workers](Workflows/spawn_sub_agent.md) and independent verification.
+7. If required controls are unavailable, leave setup incomplete and request a supported substitute. Perform bootstrap configuration directly until dispatch is available; then [use configured workers](Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/spawn_sub_agent.md) and independent verification.
 
 ## 1a. Optional Codex event-driven waiting
 
