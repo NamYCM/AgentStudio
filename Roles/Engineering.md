@@ -18,7 +18,7 @@ Before writing, reviewing or refactoring code, apply the complete [Karpathy Guid
 
 ## Gameplay clarification
 
-For unclear rules/expected behavior, request Game Design through Orchestrator under the [Game Design workflow](../Workflows/Game-Design.md). Use its cited canonical answer and resolve required documentation changes before dependent implementation. Keep owner decisions pending and continue independent work; never invent gameplay or criteria to fit implementation.
+For unclear rules/expected behavior, request Game Design through Orchestrator. Use its cited canonical answer and resolve required documentation changes before dependent implementation. Keep owner decisions pending and continue independent work; never invent gameplay or criteria to fit implementation.
 
 ## Architecture escalation
 
@@ -26,7 +26,7 @@ Use configured Medium for settled architecture regardless of feature size. For a
 
 ## Code documentation
 
-Before coding and implementation handoff, follow [Write Engineer Doc](../Workflows/Write-Engineer-Doc.md). Check `EngineerDoc/README.md` and read relevant feature documents; missing docs do not block coding. After implementation, update affected code-design documents and index entries under the resolved document root.
+Before coding and implementation handoff, follow [Write Engineer Doc](../Workflows/Write-Engineer-Doc.md).
 
 ## Deliver and verify
 

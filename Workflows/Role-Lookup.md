@@ -1,0 +1,18 @@
+# Role lookup
+
+Match the assigned name or stable ID. PM denotes Project Manager, GD denotes Game Design, and Art/UX denotes Art. For a specialization or discipline reviewer use the assigned parent role.
+
+Resolve the filename under `<studio-root>/Roles/`. For a role marked **Eligible**, the optional project source has the same filename under `<document-root>/LocalRoles/`.
+
+| Role name | Stable ID | Filename | Local supplement | Pre-dispatch tier exception |
+|---|---|---|---|---|
+| Orchestrator | `studio.orchestrator` | `Orchestrator.md` | Global only | — |
+| Project Manager | `production.project-manager` | `Project-Manager.md` | Global only | — |
+| Production | `production.producer` | `Production.md` | Eligible | — |
+| Game Design | `design.game-design` | `Game-Design.md` | Eligible | — |
+| Art | `art` | `Art.md` | Eligible | — |
+| Engineering | `engineering` | `Engineering.md` | Eligible | High for assigned architecture design |
+| Audio | `audio` | `Audio.md` | Eligible | — |
+| Narrative | `narrative` | `Narrative.md` | Eligible | — |
+| QA | `qa` | `QA.md` | Eligible | — |
+| Release | `release` | `Release.md` | Eligible | — |

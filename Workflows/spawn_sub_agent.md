@@ -1,28 +1,19 @@
 # Spawn a sub-agent
 
-When the AgentStudio workflow spawns a sub-agent, name it `<role> <agent_name>`, using the assigned role’s display name, one space, and the agent’s individual name. Use the assigned individual name when provided, or choose one at spawn time. Put the full name in the assignment and use it as the host-visible name wherever supported. If the host restricts identifiers, adapt the identifier to its syntax. For example, `Engineering Ada` can use the identifier `engineering_ada`.
+Name the worker `<role display name> <individual name>`. Use the supplied individual name or choose one. Record the full name in the assignment and use it as the host-visible name where supported. Adapt the host identifier to its allowed syntax.
+
+## Prepare the assignment
+
+1. Resolve the assigned name or ID in the [role lookup](Role-Lookup.md) without opening the role files. Pass the resolved paths to the worker. For a specialization, include its parent role, competence, scope and additional source.
+2. Select the configured Medium model and reasoning effort unless an explicit owner instruction or applicable role rule selects another tier. Use the lookup for global exceptions. For a worker-reported exception, reconcile the assignment against its cited condition. Record the exception and purpose. Validate the mapping and actual host controls. If unavailable, obtain a supported configuration or substitute decision under [Missing capabilities](Missing-Capabilities.md).
+3. Use available host capacity up to three active workers across the Studio. Count PM, researchers and reviewers. Record the task, role, agent/session, deliverable, ownership, dependencies, acceptance criteria, reviewer, setup revision and configured model, effort and tier. Record observed settings or their unavailability.
+4. Send the inputs for this assignment:
+   - **Fresh PM intake** — Use no-history dispatch. Supply only the current request, required instructions, roots/configuration and relevant source references. If isolation is unavailable, block affected intake.
+   - **New delivery or review** — Use fresh context. Pass the ticket, roots, candidate or prerequisite handoff, relevant sources and assignment-specific changes.
+   - **Recovery replacement** — Pass the saved assignment and reconciled state.
+5. Include the following instruction for a named role, substituting its paths: “Before substantive work, read your global role file and, if eligible and present, your exact-name local supplement. Record the paths and acknowledge the reads. Report an unreadable required source or conflicting rules. A conflict requires an explicit owner resolution or override.”
+6. Pass a pointer to **Worker communication** below. Nested parents use bounded native waits for their children. A standalone helper’s parent owns the result, maintains independence and routes reserved decisions to the owner. On interrupted ownership follow [Recovery](Recovery-and-Handoffs.md).
 
 ## Worker communication
 
-Include a pointer to this section in every assignment, including fresh-context and nested spawns. Work silently and record progress in the ticket or checkpoint. Send an interim message only when a blocker or required decision forces a pause. State what is blocked and what answer or action will let work resume. On completion, release assigned resources and return one final response with the result, evidence link and release state. The final response is the handoff.
-
-## Orchestrator dispatch
-
-Workers own their in-progress file inspection, implementation and tests. Orchestrator handles received actionable events and required acceptance/dispatch work only.
-
-**Planner:** In verified Codex event-driven mode, before fresh PM dispatch, delivery/review dispatch or rescheduling, follow [Invoke the dispatch planner](../Tools/Orchestration/Invoke-Plan.md). Apply its result through the entire batch and next action. Other hosts and nested controllers use [ticket dispatch](Production.md#ticket-dispatch) and bounded native waits.
-
-## Replies to existing workers
-
-Send answers directly to the assigned PM or other worker using native existing-agent messaging or follow-up. Skip the planner and spawn-slot checks for replies. On delivery failure, reconcile worker and message state before retrying. After delivery, handle any independent actionable events and schedule newly eligible work if needed. Otherwise continue the interrupted delivery step or batch. If woken only to reply, immediately yield again (resume the native wait in bounded mode).
-
-## After Orchestrator dispatch
-
-On `YIELD` in verified Codex root normal mode, follow [native wake](../Extensions/Codex/README.md#production): end the assistant turn immediately with a brief non-completion status. In other modes, dispatch all eligible work then use native bounded wait.
-
-- On a **handoff**, route the reported result through [ticket dispatch](Production.md#ticket-dispatch).
-- For a **worker question or blocker**, resolve the specific dependency or relay the decision to its owner.
-- On a **new user instruction**, act within its scope and notify affected workers only when they need the change.
-- On an **explicit host failure**, follow [Recovery](Recovery-and-Handoffs.md) for the affected assignment.
-- After **routine progress**, ignore it and immediately yield again (or wait again in bounded mode), unless already handling a genuine event. After a bounded wait timeout, wait again. Silence alone never triggers a status request, file listing, diff inspection or liveness check.
-- On native wake use current task/session and process each received event once; do not restart Implement or PM intake. Explicit owner questions remain pending until answered.
+Work silently and record progress in the ticket or checkpoint. Send an interim message only when a blocker or required decision forces a pause. State what is blocked and what answer or action will let work resume. On completion, release assigned resources and return one final response with the result, evidence link and release state. The final response is the handoff.

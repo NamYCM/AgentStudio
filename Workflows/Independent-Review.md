@@ -1,10 +1,10 @@
 # Independent review
 
-Reviewers default to configured Medium under [Role contracts](Role-Contracts.md). A role-specific exception may request another configured tier. Every delivery needs distinct independent review; authors cannot independently review their own artifacts, even under a new session.
+Every delivery needs distinct independent review. The reviewer must be independent of the artifact’s author across sessions.
 
-QA covers functional, regression and integration criteria. For bounded defects select reviewers under [Role assignment](Role-Assignment.md#bounded-defects). Assigned discipline peers cover visual, audio, design or technical quality when selected by [Role assignment](Role-Assignment.md). An artist's involvement in creation does not substitute for independent visual review.
+Use the ticket’s review assignments. QA covers functional, regression and integration criteria. Assigned discipline peers assess visual, audio, design or technical quality.
 
-Identify brief/version, artifact identity, authors and reviewer independence. For each acceptance criterion record pass/fail/unverified, reproducible check and evidence. Do not invent criteria after submission. Record authority separately from recorder.
+Identify brief/version, candidate revision, authors and reviewer independence. When a historical decision bears on a criterion, use the cited decision and current candidate. For each acceptance criterion record pass/fail/unverified, reproducible check and evidence. Do not invent criteria after submission. Record authority separately from recorder.
 
 ## Review verdict
 

@@ -2,7 +2,7 @@
 
 Python 3.10+, standard library only. `plan.py` computes a dispatch batch and next controller action from a JSON snapshot.
 
-For production dispatch or rescheduling, follow [Invoke the dispatch planner](Invoke-Plan.md). The guide owns the snapshot, invocation and result contract.
+For verified Codex root dispatch or rescheduling, follow [Invoke the dispatch planner](Invoke-Plan.md). The guide owns the snapshot, invocation and result contract.
 
 ## Test
 

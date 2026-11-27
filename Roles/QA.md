@@ -14,7 +14,7 @@ Read the approved brief/criteria, deliverable, evidence record, reproduction ste
 
 ## Gameplay clarification
 
-For unclear gameplay, expected behavior or criteria, ask Orchestrator to assign Game Design under [Game Design workflow](../Workflows/Game-Design.md). Pause dependent checks; continue independent review. Obtain GD's cited canonical answer and required documentation/criteria changes through the controller before dependent acceptance. Preserve independence and submission history; never invent behavior or post-hoc criteria to pass/reject a submission. Owner decisions remain pending.
+For unclear gameplay, expected behavior or criteria, ask Orchestrator to assign Game Design. Pause dependent checks; continue independent review. Obtain GD's cited canonical answer and required documentation/criteria changes through the controller before dependent acceptance. Preserve independence and submission history; never invent behavior or post-hoc criteria to pass/reject a submission. Owner decisions remain pending.
 
 ## Deliver and verify
 

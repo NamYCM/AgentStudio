@@ -19,10 +19,4 @@ Fresh root normal/default-mode session, no active goal/auto-continuation or inco
 
 ## Production
 
-For production scheduling, follow [Invoke the dispatch planner](../../Tools/Orchestration/Invoke-Plan.md). On YIELD, end the current assistant turn (final response, not commentary/tool call) with a short accurate idle status. Do not invoke wait_agent, shell sleep, poll, inspect files or use /goal to keep turn active. Native worker messages/completion trigger a new turn; no daemon. On wake, handle [replies to existing workers](../../Workflows/spawn_sub_agent.md#replies-to-existing-workers) directly. Use the planner for scheduling decisions. Ending a turn is not completing the workflow.
-
-Native wake applies only to verified root controller. PM/research nested agents and other hosts use existing bounded native waits on their children. Apply the [worker communication rule](../../Workflows/spawn_sub_agent.md#worker-communication). Owner question is a normal final question; route answer to same PM/worker, not new intake. Messages may arrive during dispatch: process once and reevaluate if state changes. Do not inspect files on routine progress.
-
-If auto-wake is unavailable, mode unverified, Plan mode/goal prevents yield, or explicit host failure occurs, preserve records and use bounded wait or recovery. No automatic restart after shutdown; use studio-resume-task.md. Model must obey yield instruction; no hook denial or custom sleep process is installed.
-
-See https://github.com/openai/codex and actual installed runtime feature list for version-specific support.
+On a scheduling event in verified native mode, follow [Orchestrator dispatch](../../Roles/Orchestrator.md#orchestrator-dispatch). On a worker message, follow [post-dispatch handling](../../Roles/Orchestrator.md#after-orchestrator-dispatch). For interrupted work after host shutdown, invoke Resume.

@@ -1,0 +1,18 @@
+# Update a global studio role
+
+## Identify the change
+
+Resolve the role's ID/unambiguous display name and requested changes using the [role lookup](Role-Lookup.md), [assignment criteria](Role-Assignment.md) and affected rules. If unclear, show existing choices and ask only for missing information.
+
+- **Existing role:** edit its authoritative source in place, retaining stable ID. Open the role source identified by the lookup for the requested role.
+- **New role:** establish invocation conditions before writing, plus responsibilities, decision/escalation boundaries, inputs, outputs and verification. Ask for missing details; a title alone is insufficient.
+
+## Apply the role contract
+
+1. For new workers, create a bundled `Roles/` card following existing structure with explicit **When invoked**, unique stable ID and filename. Register the ID, display name, filename and local eligibility in the role lookup. Record the name, ID, selection criteria, collaborations and required reviews in the assignment catalog. Record any pre-dispatch tier condition in the lookup so it can be applied before the worker starts.
+2. Update affected workflow stages, handoffs, authority boundaries and handbook references. Selection remains conditional. For existing roles, update the affected catalog, lookup and card entries together when invocation, collaboration or review conditions change. Keep detailed rules in authoritative sources, not task records.
+3. Verify actual write paths and existing links stay within the studio package. Preserve unrelated roles/local supplements. Reconcile active assignments under workflow rule-change procedures: identify affected assignments/rereads while preserving provenance and paused state. Test-file edits require explicit request.
+
+## Verify and report
+
+Check unique catalog IDs, lookup paths, invocation, authority and affected callers; verify card/catalog agreement. Report role ID, changed files, selection conditions and unresolved ambiguity. This update installs no project commands. Later skill maintenance requires explicit [Setup](../Setup.md); initial/missing configuration uses the entry gate.

@@ -1,6 +1,6 @@
 # Write Engineer Doc
 
-Engineering uses these documents as a compact map of the current code: enough to decide whether a system relates to the task and where to inspect further. Source code remains authoritative.
+Use the feature index to locate relevant source. Verify current behavior in code.
 
 ## Location and structure
 
@@ -34,4 +34,4 @@ Use short bullets and omit sections that add no useful information:
 - **Constraints / reasons:** important invariants, non-obvious design choices and change hazards.
 - **Verification:** relevant test locations or commands, when useful.
 
-Length follows the system: use the shortest explanation that gives a useful overview, with no fixed word quota. Keep detailed algorithms, exhaustive API listings and code walkthroughs in the source. Link to deeper parts only when they help a distinct task; each document should let an Engineer quickly decide to inspect the code or move on. Maintain current design rather than accumulating task history or duplicating other documents.
+Keep detailed algorithms and API listings in source. Link deeper parts only when a distinct task needs them.

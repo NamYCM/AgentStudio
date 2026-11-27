@@ -1,12 +1,14 @@
 # AgentStudio
 
-1. Activate Studio by explicitly asking to follow a command or workflow; a command tag used as an instruction qualifies. Reading or maintaining files alone does not start production or Setup.
-2. Begin with [Studio Workflow](Workflows/Studio-Workflow.md). Its [Setup gate](Workflows/Studio-Workflow.md#setup-gate) automatically runs initial/missing-configuration [Setup](Setup.md), retaining approved roots and High/Medium/Low tiers. Setup installs declared upstream skills and runs their setup skill. Ordinary tasks do not recheck/update skills; unavailable required skills block affected work pending manual Setup.
-3. Every [Implement](Commands/studio-implement-task.md) request enters fresh [PM](Roles/Project-Manager.md) intake: `grill-with-docs` → `to-spec` → `to-tickets`. Pass only the current request, required instructions and source references. PM may spawn research workers; Orchestrator alone schedules delivery and accepts it after a complete [PM handoff](Templates/PM-Handoff.md).
-4. Use [Role assignment](Workflows/Role-Assignment.md) for routing. Workers default to configured Medium and read their own global/local rules. Ready tickets run in parallel with one active worker per ticket. Art/UX owns visual direction and feedback, including procedural effects. [Game Design](Workflows/Game-Design.md) owns gameplay above PM and maintains scoped `GDDoc/` coverage or link-only stubs; PM reconciles affected tickets before Orchestrator resumes work.
-5. Follow [Production](Workflows/Production.md), [independent review](Workflows/Independent-Review.md), [recovery](Workflows/Recovery-and-Handoffs.md), [reporting](Workflows/Reporting.md) and [records](Workflows/Records.md). [Checkpoint helper](Tools/Recovery/README.md) preserves recoverable state. Standalone status/resume/maintenance do not trigger fresh PM intake unless invoked through Implement.
-6. Copy the whole folder, including `Commands/`, for reuse. Reusable dependencies stay inside it; declared upstream installed skills and runtimes are external prerequisites. Project outputs use the selected document root. Maintenance never resumes game tasks.
+Explicitly invoke a command with your request. Each command enters the [Studio workflow](Workflows/Studio-Workflow.md).
 
-Art context: [Art workflow](Workflows/Art-Context.md) reads project ArtDoc direction and searches existing assets before visual execution. The bundled [registry tool](Tools/Art/README.md) edits JSON only; artists coordinate approved reference copies separately.
+| Command | Use when |
+|---|---|
+| [Implement](Commands/studio-implement-task.md) | Start work on a new request or a change to existing work. |
+| [Resume](Commands/studio-resume-task.md) | Continue an identified task from its recorded stage. |
+| [Status](Commands/studio-check-status.md) | Request a snapshot of task status and evidence. |
+| [Update global role](Commands/studio-update-global-role.md) | Add or revise a reusable Studio role. |
+| [Update local role](Commands/studio-update-local-role.md) | Amend an existing worker role for one project. |
+| [Maintain Studio](Commands/update-studio-workflow.md) | Change the reusable workflow package. |
 
-Unity setup: follow [Setup](Setup.md) for optional [Unity dependencies and local roles](Extensions/UnityProject/FurtherSetupForUnity.md). QA maintains [feature test guides](Workflows/Write-QA-Doc.md).
+Copy the whole Studio folder, including `Commands/`, for reuse. Project outputs use the selected document root. For manual installation or configuration of external skills, runtimes or optional Unity support, follow [Setup](Setup.md).

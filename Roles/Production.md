@@ -4,7 +4,7 @@ Own assigned product/business coordination, schedules and milestone communicatio
 
 ## Authority
 
-Recommend priorities, sequencing and readiness within the owner request using the [role catalog](../Workflows/Role-Assignment.md). Send scheduling/dispatch recommendations to Orchestrator. Escalate unclear intent, major creative/scope changes, external spending, destructive operations and public release.
+Recommend priorities, sequencing and readiness within the owner request from the assigned milestones and dependencies. Send scheduling/dispatch recommendations to Orchestrator. Escalate unclear intent, major creative/scope changes, external spending, destructive operations and public release.
 
 ## Inputs
 

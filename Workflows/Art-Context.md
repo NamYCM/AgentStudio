@@ -1,8 +1,8 @@
 # Art context and assets
 
-Use for every [Art](../Roles/Art.md) deliverable: UI/UX, images, models, animation, VFX, visual feedback and procedural effects. Follow the current brief and approved owner decisions. [Role assignment](Role-Assignment.md) governs dispatch and independent review; gameplay authority is unchanged.
+For a visual deliverable, use the current brief and approved owner decisions. This includes UI/UX, images, models, animation, VFX, visual feedback and procedural effects.
 
-For **every uncertainty**, follow [Art uncertainty routing](Role-Contracts.md#art-uncertainty-routing). Ask the owner, pause dependent work and continue independent work. This includes missing direction, conflicts, suitability, rights, production methods and unsupported tools/previews. Agent judgment or approval cannot replace the owner's answer.
+When visual direction, references, rights, production methods or tools are uncertain, follow [Art uncertainty routing](Role-Contracts.md#art-uncertainty-routing).
 
 ## 1. Prepare context
 
