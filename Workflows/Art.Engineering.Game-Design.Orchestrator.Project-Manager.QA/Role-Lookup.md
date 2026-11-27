@@ -11,7 +11,7 @@ Resolve the filename under `<studio-root>/Roles/`. For a role marked **Eligible*
 | Production | `production.producer` | `Production.md` | Eligible | — |
 | Game Design | `design.game-design` | `Game-Design.md` | Eligible | — |
 | Art | `art` | `Art.md` | Eligible | — |
-| Engineering | `engineering` | `Engineering.md` | Eligible | High for assigned architecture design |
+| Engineering | `engineering` | `Engineering.md` | Eligible | — |
 | Audio | `audio` | `Audio.md` | Eligible | — |
 | Narrative | `narrative` | `Narrative.md` | Eligible | — |
 | QA | `qa` | `QA.md` | Eligible | — |
