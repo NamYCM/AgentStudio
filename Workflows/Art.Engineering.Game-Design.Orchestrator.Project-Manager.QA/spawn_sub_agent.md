@@ -8,4 +8,4 @@ Follow [Prepare the assignment](Prepare-the-Assignment.md).
 
 ## Worker communication
 
-Work silently and record progress in the ticket or checkpoint. Send an interim message only when a blocker or required decision forces a pause. State what is blocked and what answer or action will let work resume. On completion, release assigned resources and return one final response with the result, evidence link and release state. The final response is the handoff.
+Work silently and record progress in the ticket or checkpoint. Send an interim message only when a blocker or required decision forces a pause. State what is blocked and what answer or action will let work resume. On completion, return one final response with the result and evidence link. The final response is the handoff.

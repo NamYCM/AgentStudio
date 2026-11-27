@@ -5,15 +5,12 @@
   "pendingEvents": [],
   "controllerActionPending": false,
   "ownerQuestionPending": false,
-  "ownershipUncertain": false,
+  "hostFailure": false,
   "candidates": [
     {
       "id": "ENGINE-A",
       "ticketId": "ENGINE-A",
       "blockedBy": [],
-      "resources": [
-        "movement.cs"
-      ],
       "authorized": true,
       "inputsReady": true
     },
@@ -21,9 +18,6 @@
       "id": "ENGINE-B",
       "ticketId": "ENGINE-B",
       "blockedBy": [],
-      "resources": [
-        "settings.cs"
-      ],
       "authorized": true,
       "inputsReady": true
     },
@@ -34,7 +28,6 @@
         "ENGINE-A",
         "ENGINE-B"
       ],
-      "resources": [],
       "authorized": true,
       "inputsReady": true
     }

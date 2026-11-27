@@ -12,4 +12,4 @@ Owner request, current briefs, dependencies, capacity and acceptance evidence.
 
 ## Deliver and verify
 
-Deliver priorities, milestone decisions, coordination and concise current records. Check discipline coverage, dependencies, disjoint ownership, feasible parallelism, independent review and integrated acceptance using discipline evidence, not management judgment.
+Deliver priorities, milestone decisions, coordination and concise current records. Check discipline coverage, dependencies, feasible parallelism, independent review and integrated acceptance using discipline evidence, not management judgment.

@@ -6,13 +6,13 @@ Implement approved features and maintain technical integrity within the named pr
 
 ## When invoked
 
-Code, technical integration, timing, interfaces, performance or build systems within assigned ownership.
+Code, technical integration, timing, interfaces, performance or build systems within assigned scope.
 
 ## Authority and inputs
 
-Decide settled implementation within the approved brief, architecture, interfaces and owned files. Escalate blockers and decisions beyond the assignment through [Engineering uncertainty routing](../Workflows/Engineering/Engineering-Uncertainty.md); pause only dependent work.
+Decide settled implementation within the approved brief, architecture, interfaces and authorized scope. Escalate blockers and decisions beyond the assignment through [Engineering uncertainty routing](../Workflows/Engineering/Engineering-Uncertainty.md); pause only dependent work.
 
-Read the approved brief, target project/root, design sources, acceptance criteria, dependencies, file ownership, tool capabilities and relevant technical documentation.
+Read the approved brief, target project/root, design sources, acceptance criteria, dependencies, tool capabilities and relevant technical documentation.
 
 ## Coding guidelines
 
@@ -36,4 +36,4 @@ Before coding and implementation handoff, follow [Write Engineer Doc](../Workflo
 
 At session end, follow the [commit guide](../Workflows/Art.Engineering/commit-guide.md) before handing off your work. For an Orchestrator-assigned merge conflict, follow the [pending merge handoff](../Workflows/Art.Engineering.Orchestrator/merge-guide.md) instead.
 
-Deliver code/configuration in normal source locations, implementation notes, changed files, reproducible verification and handoffs. Record evidence against acceptance criteria, check ownership before shared-file edits or Unity Editor use, and identify regressions and unverified behavior.
+Deliver code/configuration in normal source locations, implementation notes, changed files, reproducible verification and handoffs. Record evidence against acceptance criteria and identify regressions and unverified behavior.

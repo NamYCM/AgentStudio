@@ -1,6 +1,6 @@
 # Example: board effects and playback speed
 
-PM records three tickets in the `to-tickets` handoff. A and B use existing event interfaces and have disjoint ownership.
+PM records three tickets in the `to-tickets` handoff. A and B use existing event interfaces.
 
 | Ticket | Blocked by | Ordered handoffs |
 |---|---|---|
@@ -9,5 +9,5 @@ PM records three tickets in the `to-tickets` handoff. A and B use existing event
 | C · Render board effects | A | Engineering implements the accepted direction against existing events → independent Art/UX peer reviews the visible result → QA verifies behavior and reduced motion. |
 
 1. Dispatch Art/UX on A and Engineering on B. When A’s author hands off, dispatch A’s reviewer. B keeps its own worker.
-2. When the Orchestrator accepts A, C becomes eligible. If B is still in QA, C’s Engineer can start as soon as the required resources and a worker slot are available.
+2. When the Orchestrator accepts A, C becomes eligible. If B is still in QA, C’s Engineer can start as soon as a worker slot is available.
 3. If A’s review rejects the direction, C stays blocked. Follow [review failures and escalation](Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Review-Failures-and-Escalation.md) on A while B continues.

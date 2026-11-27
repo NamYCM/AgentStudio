@@ -21,7 +21,7 @@ For supported Unity versions:
 1. Check `uloop -v` and installation locations; install host CLI only if absent.
 2. Check project package compatibility; if absent, run `uloop package install` from the selected project.
 3. Reuse agent skills or install missing ones with the documented host option (`uloop skills install --agents` for Codex).
-4. Acquire the project's Editor lease under Studio ownership rules, open the project and verify connection.
+4. Open the project and verify connection.
 
 ## 3. Synchronize local roles
 

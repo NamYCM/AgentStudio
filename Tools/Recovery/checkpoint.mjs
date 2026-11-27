@@ -7,7 +7,7 @@ const help = `Checkpoint helper (Node.js, no model/API calls)
 write --document-root PATH --task-dir PATH --assignment ID   Read checkpoint JSON from stdin.
 show  --document-root PATH --task-dir PATH --assignment ID   Read one checkpoint.
 Writes Checkpoints/ID.json atomically. Expected revision is required in stdin (0 for new).
-See the bundled README for fields and ownership rules. Never executes checkpoint text.
+See the bundled README for fields and checkpoint rules. Never executes checkpoint text.
 `;
 const text = (v, name) => { if (typeof v !== 'string' || !v.trim()) throw Error(`${name} must be a nonempty string`); };
 const list = (v, name) => { if (!Array.isArray(v) || v.some(x => typeof x !== 'string' || !x.trim())) throw Error(`${name} must be an array of nonempty strings`); };

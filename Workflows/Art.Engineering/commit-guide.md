@@ -1,11 +1,11 @@
 # Engineer and Artist session commits
 
-At session end, commit the changes you own in the repository containing the deliverable. Take turns with other workers on the same task branch so each commit contains one agent's work. A session with no changes needs no commit.
+At session end, commit your session's changes in the repository containing the deliverable. Each commit must contain only the session's intended changes. A session with no changes needs no commit.
 
 1. Read the **Task ID** from the Studio brief. Engineer and Artist sessions for every PM ticket under that brief share the same task branch.
-2. Find the branch using [task branch lookup](../Art.Engineering.Orchestrator/Task-Branch-Lookup.md). Check out the existing match. If it is already checked out in another worktree, coordinate with its worker and commit there. If there is no match, create and check out `<task-id>-<short-title>` from the session's working base. Use a short hyphenated title. Recheck the branch list under exclusive access before creating it.
+2. Find the branch using [task branch lookup](../Art.Engineering.Orchestrator/Task-Branch-Lookup.md). Check out the existing match. If it is already checked out in another worktree, commit in that worktree. If there is no match, create and check out `<task-id>-<short-title>` from the session's working base. Use a short hyphenated title. Recheck the branch list before creating it.
 3. Follow [local changes and updates](../Art.Engineering.Orchestrator/Local-Changes-and-Updates.md) for any checkout or pull. On the task branch, stage your session's files or hunks and inspect the entire staged diff. Commit when the diff contains exactly your intended changes.
-4. Write the subject and body as separate paragraphs using the format below. Verify the branch, commit contents and message with `git log -1 --stat`, then keep exclusive use of this worktree through the document snapshot.
+4. Write the subject and body as separate paragraphs using the format below. Verify the branch, commit contents and message with `git log -1 --stat`.
 5. From the worktree containing the verified project commit, run the [document snapshot script](../../Tools/document_snapshot.py) with `python "<studio-root>/Tools/document_snapshot.py" "<document-root>"`. Supply the [resolved document root](../AllRole/Get-Document-Root.md) initialized by Setup. Include the branch, project commit ID and snapshot outcome in your handoff. Report snapshot failures with the successful project commit ID.
 
 ```text

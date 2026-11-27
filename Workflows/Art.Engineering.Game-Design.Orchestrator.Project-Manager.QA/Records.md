@@ -2,7 +2,7 @@
 
 Resolve and use one document root under [Get document root](../AllRole/Get-Document-Root.md).
 
-The approved spec owns shared requirements. Each ticket owns its scope, blocker IDs, ordered role handoffs, criteria and resource order. Record the current state, worker and step, handoff evidence, review verdicts, failure count and next action on that ticket. Give each entry one writer at a time. Record decision authority, author, setup revision, configured/observed tier when available and reviewer independence once, then reference the entry.
+The approved spec owns shared requirements. Each ticket owns its scope, blocker IDs, ordered role handoffs and criteria. Record the current state, accountable task owner, worker and step, handoff evidence, review verdicts, failure count and next action on that ticket. Record decision authority, author, setup revision, configured/observed tier when available and reviewer independence once, then reference the entry.
 
 ## Intake checkpoint
 

@@ -1,6 +1,6 @@
 # Codex event-driven orchestration
 
-Applies only to the live Codex root Orchestrator in normal/default mode with verified native agent-message wake support. PM intake, roles, ownership and independent review remain unchanged. Experimental opt-in, not OS sleep or hard enforcement.
+Applies only to the live Codex root Orchestrator in normal/default mode with verified native agent-message wake support. PM intake, roles, task assignments and independent review remain unchanged. Experimental opt-in, not OS sleep or hard enforcement.
 
 ## Setup-only activation
 

@@ -2,7 +2,7 @@
 
 ## Dispatch authority
 
-Record the worker’s file or subsystem scope, acceptance check and shared-resource order on the ticket. Dispatch authorizes reproduction, edits, verification, repairs and commits within that scope. The scheduled successor takes the Editor or Git index after checking the previous owner’s recorded release. Workers report delivery, a blocker, an ownership conflict or a decision beyond their authority. Orchestrator retains dispatch and acceptance.
+Record the worker’s file or subsystem scope and acceptance check on the ticket. Dispatch authorizes reproduction, edits, verification, repairs and commits within that scope. Workers report delivery, a blocker or a decision beyond their authority. Orchestrator retains dispatch and acceptance.
 
 ## Ticket dispatch
 

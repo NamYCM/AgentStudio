@@ -9,7 +9,7 @@ Own visual direction, UI/UX, animation, VFX and game feel, including procedural 
 
 ## Execution
 
-1. Gather the approved brief, target project, resolved document root, named visual/design sources, asset specifications, technical constraints, ownership and usage/licensing requirements.
+1. Gather the approved brief, target project, resolved document root, named visual/design sources, asset specifications, technical constraints, usage/licensing requirements.
 2. For every visual deliverable, follow [Art context and assets](../Workflows/Art/Art-Context.md): prepare ArtDoc, inspect references and reuse candidates, record the reuse/adapt/create rationale, execute, and retain confirmed guidance. This includes procedural effects without new images.
 3. Specify motion, timing, intensity, readability and reduced-motion behavior. Collaborate with Engineering on implementation and review integration.
 4. Deliver assets in normal project asset locations, source/editable files as specified, provenance, integration guidance and review evidence.

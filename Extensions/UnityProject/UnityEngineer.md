@@ -34,15 +34,15 @@ Verify mode with `Application.isPlaying`, account for domain reloads, create run
 
 ## 4. Hand off to the authors
 
-For an AgentStudio ticket, the coordinator hands the frozen contract to the Orchestrator. Under `Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Ticket-Dispatch.md` in the resolved Studio root, the Orchestrator dispatches the test and implementation authors one at a time in the ticket’s handoff order, then returns the ticket to the coordinator for integration. Each author gets the same spec, frozen contract, project context and criteria. Preserve these ownership boundaries in the shared workspace.
+For an AgentStudio ticket, the coordinator hands the frozen contract to the Orchestrator. Under `Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Ticket-Dispatch.md` in the resolved Studio root, the Orchestrator dispatches the test and implementation authors one at a time in the ticket’s handoff order, then returns the ticket to the coordinator for integration. Each author gets the same spec, frozen contract, project context and criteria.
 
-| Owner | Files/responsibility |
+| Agent | Responsibility |
 |---|---|
 | Test agent | Test scripts |
 | Implementation agent | Production implementation |
 | Coordinator | Assembly configuration, contract changes, final factory wiring |
 
-Agents must stay within their files and must not recursively spawn this workflow. The test agent must not inspect new implementation, implementation-agent messages or diffs. During initial development, the implementation agent must not read new tests. If subagents are unavailable, report BLOCKED; do not claim independent authorship.
+Agents must stay within their assigned responsibilities and must not recursively spawn this workflow. The test agent must not inspect new implementation, implementation-agent messages or diffs. During initial development, the implementation agent must not read new tests. If subagents are unavailable, report BLOCKED; do not claim independent authorship.
 
 ## 5. Require independent outputs
 
@@ -83,7 +83,7 @@ Never delete, skip, weaken or change a valid assertion merely to pass.
 
 If `repairRound >= 3`, stop with FAILED: unresolved tests/checks, requirement IDs, expected/actual results, logs, attempted repairs and remaining issue.
 
-Otherwise increment once per repair batch. For an AgentStudio ticket, send the Orchestrator the spec, contract, relevant failures and ownership. The Orchestrator assigns each needed repair in sequence. Keep test expectations independent of implementation logic. Contract repairs use the same budget; changing failure category never resets it. This internal Engineering budget is separate from independent-review rejections.
+Otherwise increment once per repair batch. For an AgentStudio ticket, send the Orchestrator the spec, contract, relevant failures and task assignment. The Orchestrator assigns each needed repair in sequence. Keep test expectations independent of implementation logic. Contract repairs use the same budget; changing failure category never resets it. This internal Engineering budget is separate from independent-review rejections.
 
 Return to step 6, rerun the complete required feature suite and affected regressions, and repeat applicable acceptance checks.
 

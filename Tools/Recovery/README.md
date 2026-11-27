@@ -1,6 +1,6 @@
 # Lightweight checkpoints
 
-Use bundled `checkpoint.mjs` with Node.js; resolve it from this directory and select the authorized document root and existing task directory explicitly. No API calls or external dependencies. Each assignment owns `<task-dir>/Checkpoints/<assignment-id>.json`; the designated worker record writer registers that path in Assignments/Status. A successor owns a new checkpoint and links the old one.
+Use bundled `checkpoint.mjs` with Node.js; resolve it from this directory and select the authorized document root and existing task directory explicitly. No API calls or external dependencies. Each assignment uses `<task-dir>/Checkpoints/<assignment-id>.json`; record that path in Assignments/Status. A successor uses a new checkpoint and links the old one.
 
 ## Write with normal work
 
@@ -14,7 +14,7 @@ $checkpointTool = (Resolve-Path 'Tools/Recovery/checkpoint.mjs').Path
   "taskId": "TASK-A", "assignmentId": "A-ENGINE-1",
   "role": "engineering", "agentId": "engineer-1", "sessionId": "actual-session-id",
   "revision": 0, "state": "working",
-  "references": ["Brief.md v1; scope/budget", "Assignments.md#A-ENGINE-1; ownership, sources, prior failures"],
+  "references": ["Brief.md v1; scope/budget", "Assignments.md#A-ENGINE-1; task owner, sources, prior failures"],
   "verified": [],
   "savedUnverified": ["engine.js: movement saved; artifact hash in Engine-Report.md; not yet tested"],
   "remaining": ["Run movement checks", "Implement combat", "Submit for independent review"],

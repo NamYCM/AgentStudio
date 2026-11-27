@@ -107,7 +107,7 @@ There is no category-move command or cross-category transaction.
 
 ## Integrity and interrupted work
 
-One coordinated writer at a time is a workflow precondition. This tool offers
+This tool offers
 no locking or concurrent-writer guarantee. Every mutation validates inputs and
 existing data, writes complete UTF-8 JSON to a temporary file in Registry,
 flushes/fsyncs it, then uses `os.replace` for one-file atomic replacement. Registry

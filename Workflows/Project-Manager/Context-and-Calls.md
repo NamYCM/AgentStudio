@@ -4,4 +4,4 @@ Start with the current assignment and the source needed for the next decision. U
 
 Reuse unchanged source text already in context. Load changed or missing sections from the original. A remembered hash alone does not supply the text. Batch independent reads, bound the output and keep diagnostics in the authorized document root.
 
-Send existing workers the changed inputs or decision by assignment ID. Save progress at meaningful boundaries. On interruption, unreliable context or a change in ownership, follow [Recovery](../Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Recovery-and-Handoffs.md). Preserve owner authorization for spending and external services.
+Send existing workers the changed inputs or decision by assignment ID. Save progress at meaningful boundaries. On interruption, unreliable context or a change in task assignment, follow [Recovery](../Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Recovery-and-Handoffs.md). Preserve owner authorization for spending and external services.
