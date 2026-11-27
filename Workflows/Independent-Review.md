@@ -4,7 +4,11 @@ Reviewers default to configured Medium under [Role contracts](Role-Contracts.md)
 
 QA covers functional, regression and integration criteria. For bounded defects select reviewers under [Role assignment](Role-Assignment.md#bounded-defects). Assigned discipline peers cover visual, audio, design or technical quality when selected by [Role assignment](Role-Assignment.md). An artist's involvement in creation does not substitute for independent visual review.
 
-Identify brief/version, artifact identity, authors and reviewer independence. For each acceptance criterion record pass/fail/unverified, reproducible check and evidence. Do not invent criteria after submission. Return findings to Orchestrator, who accepts only when all required checks pass. Record authority separately from recorder.
+Identify brief/version, artifact identity, authors and reviewer independence. For each acceptance criterion record pass/fail/unverified, reproducible check and evidence. Do not invent criteria after submission. Record authority separately from recorder.
+
+## Review verdict
+
+Lead the final handoff with PASS or FAIL, the ticket ID and reviewed revision. PASS means every assigned criterion passed. On FAIL, name the failed criteria so the Orchestrator can route corrections to the responsible role in the PM handoff and apply the escalation rules below. If a required check cannot be completed, report BLOCKED with the unverified criterion and missing prerequisite. Resume review once it is available.
 
 ## Review failures and escalation
 

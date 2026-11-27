@@ -1,0 +1,42 @@
+{
+  "hostFreeSlots": 3,
+  "activeWorkers": [],
+  "acceptedTickets": [],
+  "pendingEvents": [],
+  "controllerActionPending": false,
+  "ownerQuestionPending": false,
+  "ownershipUncertain": false,
+  "candidates": [
+    {
+      "id": "ENGINE-A",
+      "ticketId": "ENGINE-A",
+      "blockedBy": [],
+      "resources": [
+        "movement.cs"
+      ],
+      "authorized": true,
+      "inputsReady": true
+    },
+    {
+      "id": "ENGINE-B",
+      "ticketId": "ENGINE-B",
+      "blockedBy": [],
+      "resources": [
+        "settings.cs"
+      ],
+      "authorized": true,
+      "inputsReady": true
+    },
+    {
+      "id": "INTEGRATE",
+      "ticketId": "INTEGRATE",
+      "blockedBy": [
+        "ENGINE-A",
+        "ENGINE-B"
+      ],
+      "resources": [],
+      "authorized": true,
+      "inputsReady": true
+    }
+  ]
+}
