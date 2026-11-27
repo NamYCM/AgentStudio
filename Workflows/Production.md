@@ -6,7 +6,7 @@ Record the worker’s file or subsystem scope and acceptance check on the ticket
 
 ## Ticket dispatch
 
-Follow [Ticket dispatch](../Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Ticket-Dispatch.md).
+Follow [Ticket dispatch](Orchestrator/Ticket-Dispatch.md).
 
 ## Delivery and acceptance
 

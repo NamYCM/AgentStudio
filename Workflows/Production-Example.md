@@ -10,4 +10,4 @@ PM records three tickets in the `to-tickets` handoff. A and B use existing event
 
 1. Dispatch Art/UX on A and Engineering on B. When A’s author hands off, dispatch A’s reviewer. B keeps its own worker.
 2. When the Orchestrator accepts A, C becomes eligible. If B is still in QA, C’s Engineer can start as soon as a worker slot is available.
-3. If A’s review rejects the direction, C stays blocked. Follow [review failures and escalation](Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Review-Failures-and-Escalation.md) on A while B continues.
+3. If A’s review rejects the direction, C stays blocked. Follow [review failures and escalation](Art.Orchestrator.QA/Review-Failures-and-Escalation.md) on A while B continues.

@@ -8,11 +8,11 @@ Implement delivery workers execute approved assignments after the PM handoff. St
 
 ## Engineering uncertainty routing
 
-Follow [Engineering uncertainty routing](../Engineering/Engineering-Uncertainty.md).
+Follow [Engineering uncertainty routing](Engineering/Engineering-Uncertainty.md).
 
 ## Art uncertainty routing
 
-Follow [Art uncertainty routing](../Art/Art-Uncertainty.md).
+Follow [Art uncertainty routing](Art/Art-Uncertainty.md).
 
 ## Gameplay authority and clarification
 

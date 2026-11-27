@@ -18,7 +18,7 @@ For unclear gameplay, expected behavior or criteria, ask Orchestrator to assign 
 
 ## Deliver and verify
 
-Deliver criterion-by-criterion pass/fail findings, evidence links, reproduction steps and a concise result. Remain independent of the deliverable's worker. Record the verdict and apply [review failures and escalation](../Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Review-Failures-and-Escalation.md) when returning findings to the Orchestrator.
+Deliver criterion-by-criterion pass/fail findings, evidence links, reproduction steps and a concise result. Remain independent of the deliverable's worker. Record the verdict and apply [review failures and escalation](../Workflows/Art.Orchestrator.QA/Review-Failures-and-Escalation.md) when returning findings to the Orchestrator.
 
 ## Feature test guides
 

@@ -14,5 +14,5 @@
 - Overall result: pass | reject | blocked pending evidence
 - Does rejection fail an attempt against an approved criterion? yes | no
 - Failure count before / after:
-- [User escalation](../Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Review-Failures-and-Escalation.md) if due: decision requested / user direction
+- [User escalation](../Workflows/Art.Orchestrator.QA/Review-Failures-and-Escalation.md) if due: decision requested / user direction
 - Follow-up owner and action:

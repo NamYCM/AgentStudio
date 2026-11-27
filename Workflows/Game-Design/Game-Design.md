@@ -4,7 +4,7 @@ Use for feature evaluation, gameplay changes and clarification.
 
 ## Source map and reading
 
-Maintain one persistent `<resolved-document-root>/GDDoc/` per project using [Get document root](../AllRole/Get-Document-Root.md) root precedence: explicit authorized override, configured root, then `<project-root>/AgentWorkspace/`. Keep it separate from task records; a new task reuses it.
+Maintain one persistent `<resolved-document-root>/GDDoc/` per project using [Get document root](../Art.Engineering.Game-Design.Orchestrator.QA/Get-Document-Root.md) root precedence: explicit authorized override, configured root, then `<project-root>/AgentWorkspace/`. Keep it separate from task records; a new task reuses it.
 
 - `README.md` is the master routing index: feature/area, purpose, **read when**, document link and relevant dependencies with reading conditions. Small area indexes may route larger topics; every part remains reachable from the master.
 - Use modular feature, mechanic, balance or other cohesive documents only as the assigned task needs them. Bootstrap the folder/index and affected coverage during GD work if absent; avoid exhaustive upfront backfill of unrelated areas.

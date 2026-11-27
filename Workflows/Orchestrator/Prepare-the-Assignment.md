@@ -6,4 +6,4 @@
    - **Fresh PM intake** — Use no-history dispatch. Supply only the current request, required instructions, roots/configuration and relevant source references. If isolation is unavailable, block affected intake.
    - **New delivery or review** — Use fresh context. Pass the ticket, roots, candidate or prerequisite handoff, relevant sources and assignment-specific changes.
    - **Recovery replacement** — Pass the saved assignment and reconciled state.
-4. Pass a pointer to **Worker communication** in `Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/spawn_sub_agent.md`. Nested parents use bounded native waits for their children. A standalone helper’s parent owns the result, maintains independence and routes reserved decisions to the owner. On interrupted work follow [Recovery](Recovery-and-Handoffs.md).
+4. Pass a pointer to **Worker communication** in `Workflows/Orchestrator/spawn_sub_agent.md`. Nested parents use bounded native waits for their children. A standalone helper’s parent owns the result, maintains independence and routes reserved decisions to the owner. On interrupted work follow [Recovery](Recovery-and-Handoffs.md).

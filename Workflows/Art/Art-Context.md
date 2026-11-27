@@ -6,7 +6,7 @@ When visual direction, references, rights, production methods or tools are uncer
 
 ## 1. Prepare context
 
-1. Resolve the target project and single document root through [Get document root](../AllRole/Get-Document-Root.md): authorized explicit override, configured root, otherwise `<project-root>/AgentWorkspace/`. Use `<resolved-document-root>/ArtDoc/`, not a nearby project or task-local collection.
+1. Resolve the target project and single document root through [Get document root](../Art.Engineering.Game-Design.Orchestrator.QA/Get-Document-Root.md): authorized explicit override, configured root, otherwise `<project-root>/AgentWorkspace/`. Use `<resolved-document-root>/ArtDoc/`, not a nearby project or task-local collection.
 2. Read `ArtDoc/ReadMe.md`, `ArtStyle.md` and indexed guidance relevant to the task; reuse unchanged content already in context.
 3. Bootstrap only missing `ReadMe.md`, `ArtStyle.md`, `Registry/` and `References/` using the [index](../../Templates/ArtDoc/ReadMe.md) and [style](../../Templates/ArtDoc/ArtStyle.md) templates. Preserve existing guidance. Create category JSON through the [registry tool](../../Tools/Art/README.md) when adding an approved entry; the [empty category template](../../Templates/ArtDoc/Registry-Category.json) documents the schema, not a category to copy.
 4. Discover existing approved direction and relevant assets. Mark inferred style as proposed and resolve it with the owner before dependent final creation. Bootstrap only task-relevant context; do not invent style or backfill unrelated assets.
@@ -26,7 +26,7 @@ Asset presence, filenames such as `final`, technical validation and peer approva
 - Follow approved `ArtStyle.md` guidance and technical requirements. Pass selected actual reference images to generation/editing tools when supported. If a required reference cannot be read or passed, report the limitation and ask the owner before dependent creation. A plausible image does not verify animation, model, shader or integration correctness.
 - Keep candidates in authorized task/project working locations outside `ArtDoc/References/`; production assets belong in authorized project asset locations. Preserve specified source/editable files, provenance and applicable engine asset identity/import metadata.
 - Save confirmed reusable direction in `ArtStyle.md`, category routing/links in `ReadMe.md`, and asset-specific purpose/reference guidance in registry entries. Keep proposals separate. Store task-only choices, exact approval evidence, uncertainty answers and verification in the task record; link approval sources from reusable guidance when needed. Replace conflicting superseded guidance consistently.
-- Obtain independent Art/UX review and technical/integration checks under [Independent review](../Art.Engineering/Independent-Review.md). Orchestrator accepts delivery. Only explicit human approval of an exact asset version or batch permits reference promotion/replacement; subsequent content changes require new approval.
+- Obtain independent Art/UX review and technical/integration checks under [Independent review](Independent-Review.md). Orchestrator accepts delivery. Only explicit human approval of an exact asset version or batch permits reference promotion/replacement; subsequent content changes require new approval.
 
 ## Registry contract
 

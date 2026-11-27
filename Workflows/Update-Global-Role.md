@@ -2,7 +2,7 @@
 
 ## Identify the change
 
-Resolve the role's ID/unambiguous display name and requested changes using the [role lookup](Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Role-Lookup.md), [assignment criteria](Project-Manager/Role-Assignment.md) and affected rules. If unclear, show existing choices and ask only for missing information.
+Resolve the role's ID/unambiguous display name and requested changes using the [role lookup](Orchestrator/Role-Lookup.md), [assignment criteria](Project-Manager/Role-Assignment.md) and affected rules. If unclear, show existing choices and ask only for missing information.
 
 - **Existing role:** edit its authoritative source in place, retaining stable ID. Open the role source identified by the lookup for the requested role.
 - **New role:** establish invocation conditions before writing, plus responsibilities, decision/escalation boundaries, inputs, outputs and verification. Ask for missing details; a title alone is insufficient.

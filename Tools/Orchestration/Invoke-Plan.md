@@ -1,6 +1,6 @@
 # Invoke the dispatch planner
 
-For the root Orchestrator in verified Codex event-driven mode: run `plan.py` before the first PM dispatch, each delivery/review batch, and rescheduling when an event or recovery requires a scheduling decision. Handle [replies to existing workers](../../Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Replies-to-Existing-Workers.md) directly. One invocation per scheduling boundary; reuse its result until facts change.
+For the root Orchestrator in verified Codex event-driven mode: run `plan.py` before the first PM dispatch, each delivery/review batch, and rescheduling when an event or recovery requires a scheduling decision. Handle [replies to existing workers](../../Workflows/Orchestrator/Replies-to-Existing-Workers.md) directly. One invocation per scheduling boundary; reuse its result until facts change.
 
 ## 1. Build the snapshot
 
@@ -42,16 +42,16 @@ For stdin, omit the snapshot-path argument and pipe the actual JSON into the sam
 
 On POSIX, use a quoted UTF-8 heredoc. Substitute actual paths and the verified interpreter before execution. Use `example.json` only for a smoke test, never for a production decision.
 
-**Complete when:** the process exits 0 and stdout parses as one JSON object with a recognized `action`. On nonzero exit or invalid output, use stderr to correct the actual input or invocation error. If the tool remains unavailable, follow [Missing capabilities](../../Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Missing-Capabilities.md); do not invent a successful plan.
+**Complete when:** the process exits 0 and stdout parses as one JSON object with a recognized `action`. On nonzero exit or invalid output, use stderr to correct the actual input or invocation error. If the tool remains unavailable, follow [Missing capabilities](../../Workflows/Orchestrator/Missing-Capabilities.md); do not invent a successful plan.
 
 ## 3. Apply the result
 
 | `action` | Required action |
 | --- | --- |
-| `RECONCILE` | Resolve the reported host failure using [Recovery](../../Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/Recovery-and-Handoffs.md), then replan. |
+| `RECONCILE` | Resolve the reported host failure using [Recovery](../../Workflows/Orchestrator/Recovery-and-Handoffs.md), then replan. |
 | `HANDLE_EVENT` | Process the actual pending events/controller work, then replan. |
-| `DISPATCH` | Execute the entire ordered `dispatch` batch with native dispatch tools and the [assignment and naming instructions](../../Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/spawn_sub_agent.md#spawn-a-sub-agent). Record real worker IDs and retain `deferred` reasons in existing records when required. Once every selected dispatch succeeds and no relevant state changes, apply `afterBatch` directly. Reuse this plan for the whole batch. On a failed dispatch or changed event/capacity state, reconcile and replan. |
-| `YIELD` | Immediately apply [post-dispatch waiting](../../Workflows/Art.Engineering.Game-Design.Orchestrator.Project-Manager.QA/After-Orchestrator-Dispatch.md), including when no new worker was spawned. |
+| `DISPATCH` | Execute the entire ordered `dispatch` batch with native dispatch tools and the [assignment and naming instructions](../../Workflows/Orchestrator/spawn_sub_agent.md#spawn-a-sub-agent). Record real worker IDs and retain `deferred` reasons in existing records when required. Once every selected dispatch succeeds and no relevant state changes, apply `afterBatch` directly. Reuse this plan for the whole batch. On a failed dispatch or changed event/capacity state, reconcile and replan. |
+| `YIELD` | Immediately apply [post-dispatch waiting](../../Workflows/Orchestrator/After-Orchestrator-Dispatch.md), including when no new worker was spawned. |
 | `ASK_OWNER` | Relay the outstanding question and end the turn; preserve the pending decision and resume the same worker when answered. |
 | `STOP` | No eligible dispatch and no active worker. Report an actual blocker or finish only after required acceptance/merge criteria pass. |
 
