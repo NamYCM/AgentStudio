@@ -1,6 +1,6 @@
 # AgentStudio
 
-Explicitly invoke a command with your request. Each command enters the [Studio workflow](Workflows/Studio-Workflow.md).
+Explicitly invoke a command with your request. Commands enter the [Studio workflow](Workflows/Studio-Workflow.md), except the standalone relocation command.
 
 | Command | Use when |
 |---|---|
@@ -10,5 +10,6 @@ Explicitly invoke a command with your request. Each command enters the [Studio w
 | [Update global role](Commands/studio-update-global-role.md) | Add or revise a reusable Studio role. |
 | [Update local role](Commands/studio-update-local-role.md) | Amend an existing worker role for one project. |
 | [Maintain Studio](Commands/update-studio-workflow.md) | Change the reusable workflow package. |
+| [Relocate workflow documents](Commands/relocate-workflow-documents.md) | Consolidate and relocate workflow documents by usage; runs directly without Setup or production routing. |
 
 Copy the whole Studio folder, including `Commands/`, for reuse. Project outputs use the selected document root. For manual installation or configuration of external skills, runtimes or optional Unity support, follow [Setup](Setup.md).
