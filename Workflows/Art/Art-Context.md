@@ -28,26 +28,6 @@ Asset presence, filenames such as `final`, technical validation and peer approva
 - Save confirmed reusable direction in `ArtStyle.md`, category routing/links in `ReadMe.md`, and asset-specific purpose/reference guidance in registry entries. Keep proposals separate. Store task-only choices, exact approval evidence, uncertainty answers and verification in the task record; link approval sources from reusable guidance when needed. Replace conflicting superseded guidance consistently.
 - Obtain independent Art/UX review and technical/integration checks under [Independent review](#independent-review). Orchestrator accepts delivery. Only explicit human approval of an exact asset version or batch permits reference promotion/replacement; subsequent content changes require new approval.
 
-## Independent review
-
-Every delivery needs distinct independent review. The reviewer must be independent of the artifact’s author across sessions.
-
-Use the ticket’s review assignments. QA covers functional, regression and integration criteria. Assigned discipline peers assess visual, audio, design or technical quality.
-
-Identify brief/version, candidate revision, authors and reviewer independence. When a historical decision bears on a criterion, use the cited decision and current candidate. For each acceptance criterion record pass/fail/unverified, reproducible check and evidence. Do not invent criteria after submission. Record authority separately from recorder.
-
-### Review verdict
-
-Follow [Review verdict](Review-Verdict.md).
-
-### Review failures and escalation
-
-Follow [Review failures and escalation](../Art.QA/Review-Failures-and-Escalation.md).
-
-### Could not reproduce
-
-Engineering exercises the reported conditions with an observation capable of detecting the symptom. Independent QA confirms the outcome through the affected entry point. If both checks pass, Orchestrator may close the investigation as **could not reproduce**. Record environment, steps, observations and reopening evidence on the ticket. A failed setup or missing observation leaves verification open. Continue when a distinct evidence-backed hypothesis or new reproduction warrants another run.
-
 ## Registry contract
 
 Before searching or mutating registries, read the [registry CLI](../../Tools/Art/README.md) for schema, commands and failure behavior. Use it for **every JSON mutation**; copying and integration are separate coordinated actions. If execution is unavailable or validation fails, investigate, escalate and leave registration pending; never hand-edit or reset malformed JSON.
