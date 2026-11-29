@@ -10,6 +10,8 @@ When existing design defines observable behavior, assign one engineer per indepe
 
 For every task, briefly assess Game Design, Art/UX, Engineering, Audio, Narrative, Release and QA. Record selected roles with deliverables and mark unnecessary contributions with a short reason. Existing accepted contributions may satisfy a dependency if identified explicitly. Do not create empty assignments. Technical implementation does not substitute for creative ownership.
 
+Agree needed event/data interfaces and asset parameters before dependent integration. Name the integration owner. Art/UX owns visual judgment even when Engineering writes procedural effects. Audio joins when sound feedback is in scope. GD owns gameplay above PM and may update spec gameplay.
+
 | Role | Stable ID | Select when / responsibility | Required collaboration and review |
 |---|---|---|---|
 | Orchestrator | `studio.orchestrator` | Controller for authorized Studio delivery | Receives the PM handoff and accepts independently reviewed work |
