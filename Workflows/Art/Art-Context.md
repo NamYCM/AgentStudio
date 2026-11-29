@@ -26,7 +26,7 @@ Asset presence, filenames such as `final`, technical validation and peer approva
 - Follow approved `ArtStyle.md` guidance and technical requirements. Pass selected actual reference images to generation/editing tools when supported. If a required reference cannot be read or passed, report the limitation and ask the owner before dependent creation. A plausible image does not verify animation, model, shader or integration correctness.
 - Keep candidates in authorized task/project working locations outside `ArtDoc/References/`; production assets belong in authorized project asset locations. Preserve specified source/editable files, provenance and applicable engine asset identity/import metadata.
 - Save confirmed reusable direction in `ArtStyle.md`, category routing/links in `ReadMe.md`, and asset-specific purpose/reference guidance in registry entries. Keep proposals separate. Store task-only choices, exact approval evidence, uncertainty answers and verification in the task record; link approval sources from reusable guidance when needed. Replace conflicting superseded guidance consistently.
-- Obtain independent Art/UX review and technical/integration checks under [Independent review](#independent-review). Orchestrator accepts delivery. Only explicit human approval of an exact asset version or batch permits reference promotion/replacement; subsequent content changes require new approval.
+- Obtain independent Art/UX review and technical/integration checks. Orchestrator accepts delivery. Only explicit human approval of an exact asset version or batch permits reference promotion/replacement; subsequent content changes require new approval.
 
 ## Registry contract
 

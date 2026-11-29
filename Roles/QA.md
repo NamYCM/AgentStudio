@@ -18,7 +18,11 @@ For unclear gameplay, expected behavior or criteria, ask Orchestrator to assign 
 
 ## Deliver and verify
 
-Deliver criterion-by-criterion pass/fail findings, evidence links, reproduction steps and a concise result. Remain independent of the deliverable's worker. Record the verdict and apply [review failures and escalation](../Workflows/Art.QA/Review-Failures-and-Escalation.md) when returning findings to the Orchestrator.
+Deliver criterion-by-criterion pass/fail findings, evidence links, reproduction steps and a concise result. Remain independent of the deliverable's worker. Record the verdict when returning findings to the Orchestrator.
+
+### Review failures and escalation
+
+Record one failure on the ticket when independent review rejects a submitted attempt against an approved criterion. Record the failed criteria and [review evidence](../Templates/Evidence.md). An unverified result, host interruption or Engineering self-check uses none of this budget. Carry the count across fixes, reassignment and resume.
 
 ## Feature test guides
 
