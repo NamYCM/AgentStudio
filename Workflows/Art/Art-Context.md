@@ -38,11 +38,11 @@ Identify brief/version, candidate revision, authors and reviewer independence. W
 
 ### Review verdict
 
-Follow [Review verdict](../Art.Orchestrator/Review-Verdict.md).
+Follow [Review verdict](Review-Verdict.md).
 
 ### Review failures and escalation
 
-Follow [Review failures and escalation](../Art.Orchestrator.QA/Review-Failures-and-Escalation.md).
+Follow [Review failures and escalation](../Art.QA/Review-Failures-and-Escalation.md).
 
 ### Could not reproduce
 
