@@ -1,6 +1,6 @@
 # After Orchestrator dispatch
 
-On `YIELD` in verified Codex root normal mode, end the assistant turn immediately with a brief non-completion status. Native worker messages wake the root. Keep the host running. In Plan mode, under an active goal that prevents yielding, or when wake support is unavailable, preserve state and use bounded waiting or recovery. In other modes, dispatch all eligible work then use native bounded wait.
+On `YIELD` in verified Codex root normal mode, end your turn immediately with a brief non-completion status after dispatch (don't just use wait_agent, but turn off, the sub agent worker will wake you up later when necessary).
 
 - On a **handoff** during delivery, route the reported result through [ticket dispatch](Ticket-Dispatch.md).
 - For a **worker question or blocker**, resolve the specific dependency or relay the decision to its owner. For a requested change to PM’s assigned roles, follow **Marshalling delivery** in `Roles/Orchestrator.md`.

@@ -4,6 +4,8 @@ Match the assigned name or stable ID. PM denotes Project Manager, GD denotes Gam
 
 Resolve the filename under `<studio-root>/Roles/`. For a role marked **Eligible**, the optional project source has the same filename under `<document-root>/LocalRoles/`.
 
+Must follow: Don't read role file rule when you just want to know its path to tell sub agent to follow.
+
 | Role name | Stable ID | Filename | Local supplement | Pre-dispatch tier exception |
 |---|---|---|---|---|
 | Orchestrator | `studio.orchestrator` | `Orchestrator.md` | Global only | — |
