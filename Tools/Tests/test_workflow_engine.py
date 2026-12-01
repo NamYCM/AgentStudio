@@ -1,0 +1,221 @@
+"""Workflow simulations use no model calls or actual host operations."""
+import concurrent.futures
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+STUDIO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(STUDIO / "Tools/Core"))
+sys.path.insert(0, str(STUDIO / "Tools"))
+from json_store import Store, atomic_write, read
+from workflow_engine import Engine
+from relocate_tools import preview, apply
+
+
+class EngineTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name) / "AgentWorkspace"
+        self.project = Path(self.temp.name)
+        self.engine = Engine(self.root)
+        self.store = self.engine.store
+        self.request = "REQ-1"
+        atomic_write(self.store.root / "Setup.json", {
+            "status": "complete", "schemaVersion": 1, "policyVersion": "agent-tiers-skills-v2",
+            "revision": "setup-1", "projectRoot": str(self.project), "documentRoot": str(self.root),
+            "studioRoot": str(STUDIO), "tiers": {x: {"model": "test-model", "reasoningEffort": "medium"}
+                for x in ("High", "Medium", "Low")}, "skillSetup": {"verified": True},
+            "hostCapabilities": {"host": "test"}
+        })
+
+    def call(self, op, **data):
+        return self.engine.run(op, {"requestId": self.request, **data})
+
+    def start(self):
+        self.call("start_request", request="Implement feature", projectRoot=str(self.project))
+
+    def action(self, slots=3, **kwargs):
+        return self.call("get_next_action", hostFreeSlots=slots, **kwargs)
+
+    def dispatch(self, aid):
+        payload = self.call("get_spawn_sub_agent_message", assignmentId=aid)
+        self.assertTrue(payload["freshContext"])
+        self.assertIn("Read and follow your global role:", payload["message"])
+        self.call("register_agent", assignmentId=aid, workerId="worker-" + aid)
+        return payload
+
+    def plan(self, second=False):
+        self.start()
+        self.assertEqual(self.action()["dispatch"], ["PM-INITIAL"])
+        self.dispatch("PM-INITIAL")
+        self.call("record_intake", confirmed=True, testingSeams="Approved", ticketBreakdown="Approved")
+        tickets = [{"id": "T1", "title": "Implement", "blockedBy": [], "accountableRole": "engineering",
+                    "criteria": ["Behavior"], "documentPath": "T1.md",
+                    "assignments": [{"id": "E1", "role": "Engineer", "task": "Implement"},
+                                    {"id": "Q1", "role": "QA", "task": "Verify"}]}]
+        if second:
+            tickets.append({"id": "T2", "title": "Integrate", "blockedBy": ["T1"],
+                            "accountableRole": "engineering", "criteria": ["Integration"],
+                            "documentPath": "T2.md", "assignments": [
+                                {"id": "E2", "role": "engineering", "task": "Integrate"},
+                                {"id": "Q2", "role": "qa", "task": "Verify integration"}]})
+        self.call("submit_work_plan", tickets=tickets, specPath="Spec.md",
+                  handoffPath="Handoff.md", disciplineAssessment={"engineering": "required", "qa": "required"})
+        self.assertEqual(self.action()["action"], "ACCEPT_PLAN")
+        self.call("accept_work_plan")
+
+    def complete(self, aid):
+        self.call("submit_result", assignmentId=aid, result={"summary": "Implemented", "evidence": ["test.xml"]})
+
+    def review(self, aid, verdict):
+        self.call("submit_review", assignmentId=aid, verdict=verdict,
+                  findings=["Observed behavior"], evidence=["review.md"], candidateRevision="revision-1")
+
+    def test_setup_ready_and_missing(self):
+        self.assertEqual(self.call("get_setup_guide_if_necessary", projectRoot=str(self.project))["action"], "READY")
+        self.assertEqual(self.call("get_setup_guide_if_necessary", projectRoot=str(self.project),
+                                   hostControlsChanged=True)["action"], "SETUP_REQUIRED")
+        (self.store.root / "Setup.json").unlink()
+        self.assertEqual(self.call("get_setup_guide_if_necessary", projectRoot=str(self.project))["action"], "SETUP_REQUIRED")
+
+    def test_dependency_review_merge(self):
+        self.plan(second=True)
+        self.assertEqual(self.action()["dispatch"], ["E1"])
+        payload = self.dispatch("E1")
+        self.assertIn("Engineering.md", payload["message"])
+        self.assertIn("LocalRoles", payload["message"])
+        self.assertIn("GetAssignment.md", payload["message"])
+        self.complete("E1")
+        self.assertEqual(self.action()["dispatch"], ["Q1"])
+        self.dispatch("Q1")
+        self.review("Q1", "PASS")
+        self.assertEqual(self.action()["action"], "ACCEPT_TICKET")
+        self.call("accept_ticket", ticketId="T1", evidence="review.md")
+        self.assertEqual(self.action()["dispatch"], ["E2"])
+        self.dispatch("E2")
+        self.complete("E2")
+        self.dispatch("Q2")
+        self.review("Q2", "PASS")
+        self.call("accept_ticket", ticketId="T2", evidence="review.md")
+        self.assertEqual(self.action()["action"], "MERGE")
+        self.call("record_merge", evidence={"nonGit": True})
+        self.assertEqual(self.action()["action"], "COMPLETE")
+        self.assertTrue(self.store.assignment(self.request, "T1", "E1").exists())
+
+    def test_third_rejection_and_recovery(self):
+        self.plan()
+        self.dispatch("E1")
+        self.complete("E1")
+        reviewer = "Q1"
+        for failure in range(1, 4):
+            self.dispatch(reviewer)
+            self.review(reviewer, "REJECT")
+            t = read(self.store.ticket(self.request, "T1"))
+            self.assertEqual(t["reviewFailureCount"], failure)
+            if failure < 3:
+                self.assertEqual(self.action()["action"], "SCHEDULE_REVISION")
+                fix, reviewer = self.call("schedule_revision", ticketId="T1", responsibleRole="engineering",
+                                          task="Correct observed failure")["assignmentIds"]
+                self.dispatch(fix)
+                self.complete(fix)
+            else:
+                self.assertEqual(t["state"], "paused")
+                with self.assertRaises(ValueError):
+                    self.call("schedule_revision", ticketId="T1", responsibleRole="engineering", task="Fix")
+                self.call("schedule_revision", ticketId="T1", responsibleRole="engineering",
+                          task="Owner authorized fix", ownerAuthorization="owner decision 3")
+
+    def test_messages_and_checkpoint(self):
+        self.start()
+        self.dispatch("PM-INITIAL")
+        m = self.call("create_message", assignmentId="PM-INITIAL", messageType="QUESTION",
+                      content="Should inventory be limited?", recommendation="Yes", blocking=True)
+        self.assertEqual(self.action()["messageIds"], [m["messageId"]])
+        self.assertEqual(self.call("get_message", messageId=m["messageId"])["message"]["content"],
+                         "Should inventory be limited?")
+        reply = self.call("get_reply_message", messageId=m["messageId"], content="Yes")
+        self.assertEqual(reply["recipient"], "worker-PM-INITIAL")
+        self.call("get_message", messageId=m["messageId"], handled=True)
+        self.call("get_message", messageId=reply["messageId"], handled=True)
+        self.call("save_checkpoint", assignmentId="PM-INITIAL", checkpoint={"nextAction": "Continue planning"})
+        self.call("recover_assignment", assignmentId="PM-INITIAL", mode="replace", verifiedStopped=True)
+        self.assertEqual(self.action()["dispatch"], ["PM-INITIAL"])
+        p = self.call("get_assignment", assignmentId="PM-INITIAL")["assignment"]
+        self.assertEqual(p["checkpoint"]["nextAction"], "Continue planning")
+        self.assertEqual(len(p["attempts"]), 1)
+
+    def test_assignment_insert_and_dependency_cycle(self):
+        self.plan(second=True)
+        self.call("insert_assignment", ticketId="T1", role="art", task="Prepare icons",
+                  assignmentId="ART1", before="E1")
+        self.assertEqual(self.action()["dispatch"], ["ART1"])
+        with self.assertRaises(ValueError):
+            self.call("update_ticket_dependencies", ticketId="T1", blockedBy=["T2"])
+        self.call("remove_assignment", assignmentId="ART1")
+        self.assertEqual(self.action()["dispatch"], ["E1"])
+
+    def test_global_capacity(self):
+        for index in range(3):
+            rid = "OTHER-" + str(index)
+            self.engine.run("start_request", {"requestId": rid, "request": "Task", "projectRoot": str(self.project)})
+            self.engine.run("get_spawn_sub_agent_message", {"requestId": rid, "assignmentId": "PM-INITIAL"})
+        self.start()
+        self.assertFalse(self.action()["dispatch"])
+        with self.assertRaises(ValueError):
+            self.call("get_spawn_sub_agent_message", assignmentId="PM-INITIAL")
+
+    def test_concurrent_writes_and_visible_locks(self):
+        self.start()
+        def write(i):
+            return Engine(self.root).run("record_intake", {"requestId": self.request, "decision": {"number": i}})
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+            list(pool.map(write, range(20)))
+        self.assertEqual({d["number"] for d in read(self.store.intake(self.request))["decisions"]}, set(range(20)))
+        with self.store.lock(self.store.intake(self.request), "test", timeout=0.1):
+            locks = self.call("list_locks")["locks"]
+            self.assertTrue(any(x.get("file", "").endswith("Intake.json") for x in locks))
+            with self.assertRaises(TimeoutError):
+                with self.store.lock(self.store.intake(self.request), "test2", timeout=0.1):
+                    pass
+        self.assertEqual(self.call("list_locks")["locks"], [])
+
+    def test_cli_contract(self):
+        catalog = read(STUDIO / "Tools/Core/tool_catalog.json")
+        for entry in catalog.values():
+            self.assertTrue((STUDIO / entry["script"]).is_file())
+            self.assertTrue((STUDIO / entry["guide"]).is_file())
+        script = STUDIO / catalog["get_status"]["script"]
+        result = subprocess.run([sys.executable, "-B", str(script), "--document-root", str(self.root)],
+                                input=b"{}", capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["requests"], [])
+
+
+class RelocationTests(unittest.TestCase):
+    def test_preview_apply_and_second_preview(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def write(path, text):
+                p = root / path
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            write("Roles/Engineering.md", "# Engineering\n[Tool](../Tools/Orchestrator/Example.md)\n")
+            write("Roles/QA.md", "# QA\n")
+            write("Tools/Orchestrator/Example.md", "# Example\nRun Tools/Orchestrator/example.py\n")
+            write("Tools/Orchestrator/example.py", "from cli import main\n")
+            atomic_write(root / "Tools/Core/tool_catalog.json", {"example": {
+                "guide": "Tools/Orchestrator/Example.md", "script": "Tools/Orchestrator/example.py"}})
+            plan = preview(root)
+            self.assertEqual(plan["usage"]["example"], ["Engineering"])
+            apply(root, plan)
+            self.assertTrue((root / "Tools/Engineering/Example.md").exists())
+            self.assertIn("Tools/Engineering/Example.md", (root / "Roles/Engineering.md").read_text())
+            self.assertEqual(preview(root)["moves"], {})
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -52,3 +52,7 @@ Any worker sends Orchestrator the case, unclear rule, source links and dependent
 - Clarifications cite authoritative rules and explain expected case behavior, rationale, dependencies and criteria.
 - Check consistency, goals, system interactions, exploits, balance, feedback and pacing. Cite useful comparable-game research; distinguish inspiration/proposals from approved rules.
 - Provide observable checks and expected playtest evidence. Fun/balance remain unvalidated without evidence; obtain independent design-quality review.
+
+## Recorded assignment handoff
+
+For a recorded workflow assignment, follow [Worker communication](../Workflows/Orchestrator/spawn_sub_agent.md#worker-communication) for checkpoint, questions, results and independent verdicts. Keep qualitative role rules above. For standalone work retain the invoking assignment's handoff.

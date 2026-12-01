@@ -8,10 +8,9 @@ User instructions take precedence. Resolve the Studio root as the parent of the 
 
 ## Setup gate
 
-1. Check the setup record at `<document-root>/Studio/Setup.json` against the resolved roots, command inventory, approved High/Medium/Low mappings and actual host controls.
-2. If initial setup or required configuration is missing, run [Setup](../Setup.md) under the command’s existing authorization. Retain approved choices and ask only for missing configuration. Apply the one-time skill migration there to older records that require it.
-3. Else reuse valid setup. Ordinary tasks do not recheck/update skills. If a required skill is unavailable during use, block affected work pending manual Setup; do not skip it or reinstall it in the task.
-4. Routine prose changes with unchanged setup contracts do not require setup refresh. Maintenance/status keep their own scope and do not activate production.
+1. Run [Get Setup Guide If Necessary](../Tools/GetSetupGuideIfNecessary.md) using resolved roots and actual host facts. If SETUP_REQUIRED, read the returned Setup guide and resolve the indicated issue under the existing authorization; preserve consent and verification. If READY, reuse setup without reading Setup.md.
+2. Ordinary tasks do not recheck/update skills. Missing required skills block affected work pending manual Setup.
+3. Routine prose changes with unchanged setup contracts do not require setup refresh. Maintenance/status keep their own scope and do not activate production.
 
 ## Route the request
 

@@ -1,0 +1,9 @@
+# Relocate Tools
+
+Standalone package maintenance; run only on explicit invocation. No Setup, PM or Studio production workflow.
+
+1. Resolve Studio root, inspect current tree/unrelated changes and run [Relocate Tools](../Tools/RelocateTools.md) in preview mode.
+2. Review actual role reachability using the [workflow document path rule](relocate-workflow-documents.md#workflow-document-path-rule). Follow only instructions a role reads, including conditional reads; stop at delegated worker boundaries. Resolve ambiguous or missed links with explicit usage overrides. Keep each executable and its independent usage guide together; never inline a tool guide. Internal modules stay in Tools/Core.
+3. Apply the reviewed preview using the same guide. Fix all affected references/imports across the package; preserve standalone and conditional semantics. Legacy tools with nonportable contracts remain pinned until verified safe to move.
+4. Verify file inventory, links, imports, tests and second preview (no-op with same overrides). Preserve unrelated changes and report exceptions.
+5. Report changes, tests, limitations and ask whether to commit/push to the identified branch; publish only on approval.

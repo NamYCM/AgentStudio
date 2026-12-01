@@ -1,3 +1,3 @@
 # Intake checkpoint
 
-Before tickets exist, the Orchestrator keeps the task's [request record](../../Templates/Request.md) under the resolved document root and links it from the compact task index. Record the request and intake stage at dispatch, then the actual PM ID when assigned. Before every intake yield, bounded wait or owner question, update the stage, numbered outstanding question, prior decisions and any answer awaiting delivery. Save an owner answer before forwarding it and record successful delivery afterward. At accepted PM handoff, link the handoff and tickets and mark intake complete.
+Use [Record Intake](../../Tools/Orchestrator.Project-Manager/RecordIntake.md) at dispatch, before each yield/owner question, on confirmation and internal decisions. Save owner answers before forwarding and record actual delivery afterward. Link the PM handoff to the request record. Do not manually maintain duplicate checkpoint state.

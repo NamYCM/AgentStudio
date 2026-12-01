@@ -27,3 +27,7 @@ Record one failure on the ticket when independent review rejects a submitted att
 ## Feature test guides
 
 After testing each feature, follow [Write QA Doc](../Workflows/QA/Write-QA-Doc.md). Maintain reusable procedures under `<resolved-document-root>/QADoc/` with a master index and feature hierarchy; keep results outside guides.
+
+## Recorded assignment handoff
+
+For a recorded workflow assignment, follow [Worker communication](../Workflows/Orchestrator/spawn_sub_agent.md#worker-communication) for checkpoint, questions, results and independent verdicts. Keep qualitative role rules above. For standalone work retain the invoking assignment's handoff.

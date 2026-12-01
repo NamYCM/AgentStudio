@@ -1,0 +1,9 @@
+# Document Snapshot
+
+From the verified project worktree, run:
+
+```powershell
+python -B "<studio-root>/Tools/document_snapshot.py" "<document-root>"
+```
+
+The positional parameter is the absolute resolved document root with its separate document Git repository. Preserve project worktree identity and existing snapshot policy. Check exit status and actual output; record outcome or error. Never infer a successful snapshot from invocation alone.

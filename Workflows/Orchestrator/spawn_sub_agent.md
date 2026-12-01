@@ -1,8 +1,10 @@
 # Spawn a sub-agent
 
-Name the worker `<role display name> <individual name>`. Use the supplied individual name or choose one. Record the full name in the assignment and use it as the host-visible name where supported. Adapt the host identifier to its allowed syntax.
+For a recorded workflow assignment, use [Orchestrator dispatch](Orchestrator-Dispatch.md). For setup/bootstrap, standalone maintenance and nested helpers without a recorded workflow assignment, use the standalone instructions below.
 
-## Prepare the assignment
+## Standalone helpers
+
+
 
 1. Select the configured Medium model and reasoning effort unless an explicit owner instruction or applicable role rule selects another tier. For a worker-reported exception, reconcile the assignment against its cited condition. Record the exception and purpose. Validate the mapping and actual host controls. If unavailable, obtain a supported configuration or substitute decision under [Missing capabilities](Missing-Capabilities.md).
 2. Use available host capacity up to three active workers across the Studio. Count PM, researchers and reviewers. Record the task, role, agent/session, deliverable, accountable task owner, dependencies, acceptance criteria, reviewer, setup revision and configured model, effort and tier. Record observed settings or their unavailability.
@@ -10,8 +12,15 @@ Name the worker `<role display name> <individual name>`. Use the supplied indivi
    - **Fresh PM intake** — Use no-history dispatch. Supply only the current request, required instructions, roots/configuration and relevant source references. If isolation is unavailable, block affected intake.
    - **New delivery or review** — Use fresh context. Pass the ticket, roots, candidate or prerequisite handoff, relevant sources and assignment-specific changes.
    - **Recovery replacement** — Pass the saved assignment and reconciled state.
-4. Pass a pointer to **Worker communication** in `Workflows/Orchestrator/spawn_sub_agent.md`. Nested parents use bounded native waits for their children. A standalone helper’s parent owns the result, maintains independence and routes reserved decisions to the owner. On interrupted work follow [Recovery](Recovery-and-Handoffs.md).
+4. Pass a pointer to **Standalone worker communication** in this document. Nested parents use bounded native waits for their children. A standalone helper’s parent owns the result, maintains independence and routes reserved decisions to the owner. On interrupted work follow [Recovery](Recovery-and-Handoffs.md).
 
 ## Worker communication
 
-Work silently and record progress in the ticket or checkpoint. Send an interim message only when a blocker or required decision forces a pause. State what is blocked and what answer or action will let work resume. On completion, return one final response with the result and evidence link. The final response is the handoff.
+1. If the spawn message includes a recorded request and assignment ID, run [Get Assignment](../../Tools/AllRole/GetAssignment.md) to obtain relevant ticket, prior results and references. Read only applicable sources. Record paths actually read in the checkpoint or result. Missing or conflicting required rules block affected work.
+2. Perform the assigned role workflow. At meaningful saved boundaries run [Save Checkpoint](../../Tools/AllRole/SaveCheckpoint.md); do not spend separate turns on routine progress.
+3. If a blocker/decision forces a pause, run [Report Blocker](../../Tools/AllRole/ReportBlocker.md) or [Create Message](../../Tools/AllRole/CreateMessage.md) with meaningful content and evidence. For role change use [Request Assignment Change](../../Tools/AllRole/RequestAssignmentChange.md). Send the returned notification to the parent using native messaging. Pause only dependent work. When a reply arrives run [Get Message](../../Tools/AllRole/GetMessage.md), apply the answer and mark handled.
+4. On completion run [Submit Result](../../Tools/AllRole/SubmitResult.md), or [Submit Review](../../Tools/AllRole/SubmitReview.md) for an independent reviewer. PM initial plan uses [Submit Work Plan](../../Tools/Project-Manager/SubmitWorkPlan.md) instead. Return the generated notification as the native final response. Do not reproduce detailed records in chat.
+
+## Standalone worker communication
+
+Work silently and record progress in the authorized ticket or evidence. Send an interim message only when a blocker or decision forces a pause. Return one final response with result and evidence link. Nested parents use bounded native waits and own their results; preserve independence and route reserved decisions to the owner.

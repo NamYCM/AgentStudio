@@ -1,0 +1,23 @@
+# Workflow records
+
+All state lives at the resolved document root, never inside the Studio package:
+
+```text
+Studio/
+  Setup.json
+  Locks/<path-hash>.json
+  Requests/<request-id>/
+    Request.json
+    Intake.json
+    Messages/<message-id>.json
+    Assignments/<assignment-id>.json
+    Tickets/<ticket-id>/
+      Ticket.json
+      Assignments/<assignment-id>.json
+```
+
+Request-level assignments are PM intake and authorized helpers. Ticket assignments own state, worker identity, results and checkpoints. Ticket owns dependency IDs, ordered assignment IDs, acceptance and review count. Intake owns PM/owner decisions. Messages own AI-authored content, routing and handling state. Use stable IDs; Markdown links to the file plus JSON Pointer (e.g. `/assignmentOrder`); do not depend on editor-specific line anchors.
+
+Tools use bounded exclusive path locks and atomic replacement. Lock records expose path, owner, host, process, operation, timestamp. Use [List Locks](ListLocks.md) or inspect Locks/ for troubleshooting. Never clear a potentially active lock based on age alone; verify owning process stopped. Request-level locks serialize related record operations; dispatch reservation uses a global lock. Multiple files are not a transaction: a crash between writes requires reconciliation against observed state. Do not delete historical or pending evidence.
+
+JSON is pretty-printed for humans. Agents should invoke the individual tool guides for mutation and read relevant records only. Native host dispatch, messages, wake/wait, approvals, qualitative decisions and Git integration remain native/AI actions. No background process is installed.

@@ -2,7 +2,7 @@
 
 ## Assemble an evidenced snapshot
 
-1. Start with the selected scope's task index and current Status/Handoff snapshots. Under [Run checkpoint](#run-checkpoint), fetch linked brief, assignment, work-log and evidence sections only for missing, stale, contradictory or requested facts. Follow recorded paths rather than assuming a task layout.
+1. Run [Get Status](../Tools/GetStatus.md) for the selected scope; use returned JSON record paths and current Status/Handoff references. Fetch linked brief, assignment, checkpoint, work-log and evidence sections only for missing, stale, contradictory or requested facts. Follow recorded paths rather than assuming a task layout.
 2. Include checkpoint revision/freshness and unresolved interruption reasons when relevant. Inspect host execution status for recorded agents without starting/resuming production; [dispatch only bounded report preparation/review](Orchestrator/Orchestrator-Dispatch.md) authorized by this request. Checkpoints and terminal events do not establish acceptance.
 3. Follow [status reporting](Orchestrator/Status-Board-Reporting.md). Account for every in-scope task, including review/pending states. Separate recorded lifecycle from observed execution; completed means accepted. Derive next work from dependencies/readiness and report evidence gaps or contradictions without changing states.
 

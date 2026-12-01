@@ -1,9 +1,3 @@
 # Records and provenance
 
-Resolve and use one document root under [Get document root](../Art.Engineering.Game-Design.Orchestrator.QA/Get-Document-Root.md).
-
-The approved spec owns shared requirements. Each ticket owns its scope, blocker IDs, ordered role handoffs and criteria. Record the current state, accountable task owner, worker and step, handoff evidence, review verdicts, failure count and next action on that ticket. Record decision authority, author, setup revision, configured/observed tier when available and reviewer independence once, then reference the entry.
-
-## Delivery records
-
-PM handoff links approved tickets and intake decisions. Shared status indexes tickets and records task-wide integration decisions. On interruption, the current owner records pending operations, changes and the next safe action on the ticket. Link a separate checkpoint only when recovery needs additional detail.
+Resolve one document root using [Get document root](../Art.Engineering.Game-Design.Orchestrator.QA/Get-Document-Root.md). The [JSON record layout](../../Tools/WorkflowRecords.md) is authoritative for execution state. Use tool guides to write records. Approved specs/ticket documents retain canonical scope, design and evidence; link to corresponding JSON files and stable record IDs or JSON pointers rather than duplicating operational state. Record decision authority, setup revision, configured/observed settings and reviewer independence with actual evidence. Use [Save Checkpoint](../../Tools/AllRole/SaveCheckpoint.md) at meaningful boundaries.

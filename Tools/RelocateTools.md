@@ -1,0 +1,17 @@
+# Relocate Tools
+
+Preview tool/guide relocation before writing. Run from any directory with Python 3.10+.
+
+```powershell
+python -B "<studio-root>/Tools/relocate_tools.py" --studio-root "<studio-root>"
+```
+
+The JSON result contains `moves`, `usage` (actual role stems inferred from links), and `overrides`. Review conditional reads, delegation boundaries, role extensions and non-link references against the current repository. If inference misses/overcounts actual role use, create a UTF-8 JSON object mapping tool IDs to exact role stems (empty array for no roles) and supply `--overrides "<path>"`. Pinned legacy tools retain their location until their imports/test contracts are made portable. Internal modules are not exposed tools.
+
+Save the complete reviewed preview JSON outside the package or in the authorized document root. Apply it with:
+
+```powershell
+python -B "<studio-root>/Tools/relocate_tools.py" --studio-root "<studio-root>" --apply "<preview-json-path>"
+```
+
+Apply recomputes the plan, rejects collisions/stale mappings and updates linked paths, root-relative references, the catalog and portable CLI wrapper imports. It does not commit/push or guarantee semantic discovery of arbitrary dynamic references. Verify all references, run tests, check the diff, and rerun preview with the same overrides for a no-op. Report pinned/ambiguous tools and unresolved references.

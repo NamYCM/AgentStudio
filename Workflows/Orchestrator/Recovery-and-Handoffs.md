@@ -1,14 +1,3 @@
 # Recovery and handoffs
 
-## Save before interruption
-
-Record unfinished work under [Records](Records.md).
-
-
-## Recover
-
-Resolve the task and latest owner authority. Explicit scoped resume lifts that task's pause; a generic invocation does not. Accepted/cancelled work needs a requested change. Read the ticket, its latest unfinished action and linked evidence, not full history unless contradictory or missing facts require it.
-
-Check old worker/process liveness before replacing a worker. Reuse a suitable available worker, or [dispatch a fresh same-role successor](Orchestrator-Dispatch.md). Preserve authored artifacts, review failures and pending decisions. Reconstruct missing handoffs from actual files; label unknowns. Verify pending operations before replaying them. Each successor records the accountable task owner and worker on the ticket after the prior worker stops.
-
-Continue remaining authorized work directly, with no new planning gate. Reverify changed or uncertain behavior and obtain independent acceptance. Host failures are interruptions, not failed product reviews. If calls remain unavailable, save state and stop retries; never claim success without evidence.
+Use [Get Status](../../Tools/GetStatus.md) and the relevant [Get Assignment](../../Tools/AllRole/GetAssignment.md) record/checkpoint. Verify old worker/process liveness and pending operations before replay or replacement. Preserve approved sources, authored artifacts, accountable owner, review failures and pending decisions. Reconstruct missing handoffs from actual evidence; label unknowns. Reuse an available worker; otherwise run [Recover Assignment](../../Tools/Orchestrator/RecoverAssignment.md) with verified stopped/unavailable evidence and dispatch the same assignment. Do not infer stopped from silence. Host failures are interruptions, not product review failures. If controls remain unavailable, record blocker and stop retries; never claim success without evidence.

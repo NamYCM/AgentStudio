@@ -53,5 +53,5 @@ Existing records without `skillSetup` need one initial migration. Later commands
 ## 6. Document tracking setup
 
 1. After successful Git project finalization (including when no project commit was needed), use the resolved document root. Verify it is distinct from the project root and does not contain the project. Run `git init` there unless it already has its own repository. On failure, report the blocker.
-2. From the verified main project worktree, run `python "<studio-root>/Tools/document_snapshot.py" "<document-root>"` using the bundled [snapshot script](Tools/document_snapshot.py). Use the Setup commit or current HEAD when Setup had no eligible changes. Record the snapshot result or error.
+2. From the verified main project worktree, run the snapshot tool using the [Document Snapshot guide](Tools/DocumentSnapshot.md). Use the Setup commit or current HEAD when Setup had no eligible changes. Record the snapshot result or error.
 3. Report the project commit ID or why no commit was made, snapshot outcome, setup record path and revision, retained choices and blockers. Setup never resumes paused work.

@@ -2,8 +2,8 @@
 
 On `YIELD` in verified Codex root normal mode, end your turn immediately with a brief non-completion status after dispatch (don't just use wait_agent, but turn off, the sub agent worker will wake you up later when necessary).
 
-- On a **handoff** during delivery, route the reported result through [ticket dispatch](Ticket-Dispatch.md).
-- For a **worker question or blocker**, resolve the specific dependency or relay the decision to its owner. For a requested change to PM’s assigned roles, follow **Marshalling delivery** in `Roles/Orchestrator.md`.
+- On a **handoff** during delivery, run [Get Next Action](../../Tools/Orchestrator/GetNextAction.md) and apply its action. A native notification is not itself acceptance.
+- For a **worker question or blocker**, resolve the specific dependency or relay the decision to its owner. For a requested change to PM’s assigned roles, follow HANDLE_EVENT in [Orchestrator](../../Roles/Orchestrator.md).
 - On a **new user instruction**, act within its scope and notify affected workers only when they need the change.
 - On a standalone assignment handoff, return to the invoking command’s requested output.
 - On an **explicit host failure**, follow [Recovery](Recovery-and-Handoffs.md) for the affected assignment.
