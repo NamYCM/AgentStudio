@@ -7,7 +7,7 @@ Persist intake decisions at the actual stage boundary.
 1. Use Python 3.10+ and the resolved absolute Studio and document roots. Do not read Python source.
 2. Supply the parameters below as UTF-8 JSON through stdin or a JSON input file under the authorized document root. The flags `--request-id`, `--ticket-id`, `--assignment-id`, `--message-id` may supply matching scalar IDs instead. Use actual values; no placeholder IDs in production.
 
-**Parameters:** requestId; optional stage, confirmed (owner confirmation), testingSeams, ticketBreakdown, outstandingQuestion, answerAwaitingDelivery, summary, delegatedAuthority, decision (one record).
+**Parameters:** requestId; optional stage, planReady (controller may clear after returning plan gaps), confirmed (owner confirmation), testingSeams, ticketBreakdown, outstandingQuestion, answerAwaitingDelivery, summary, delegatedAuthority, decision (one record).
 
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator.Project-Manager/record_intake.py" --document-root "<document-root>" --input "<input-json-path>"

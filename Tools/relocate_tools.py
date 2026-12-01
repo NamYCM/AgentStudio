@@ -95,6 +95,7 @@ def reachability(root, texts):
 
 
 def preview(root, overrides=None):
+    root = Path(root).resolve()
     texts = files(root)
     tools = catalog(root)
     reached, roles = reachability(root, texts)
@@ -125,6 +126,7 @@ def preview(root, overrides=None):
 
 
 def apply(root, plan):
+    root = Path(root).resolve()
     current = preview(root, plan.get("overrides"))
     if current["moves"] != plan["moves"] or current["usage"] != plan["usage"]:
         raise ValueError("Stale preview; recompute before applying")

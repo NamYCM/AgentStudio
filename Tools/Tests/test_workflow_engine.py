@@ -148,6 +148,17 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(p["checkpoint"]["nextAction"], "Continue planning")
         self.assertEqual(len(p["attempts"]), 1)
 
+    def test_routed_message_and_compact_assignment(self):
+        self.plan()
+        self.dispatch("E1")
+        m = self.call("create_message", assignmentId="E1", messageType="CLARIFICATION",
+                      content="Clarify design", targetRole="design.game-design")
+        self.assertEqual(self.action(eventMessageIds=[m["messageId"]])["messageIds"], [m["messageId"]])
+        self.complete("E1")
+        assignment = self.call("get_assignment", assignmentId="Q1")
+        self.assertNotIn("request", assignment)
+        self.assertTrue(assignment["priorResults"][0]["recordPath"].endswith("E1.json"))
+
     def test_assignment_insert_and_dependency_cycle(self):
         self.plan(second=True)
         self.call("insert_assignment", ticketId="T1", role="art", task="Prepare icons",

@@ -17,4 +17,4 @@ For stdin omit `--input` and pipe one JSON object (UTF-8; in Windows PowerShell 
 
 3. Parse one JSON object on stdout. Exit 0 and `status: ok` means success; nonzero / `status: error` means stop and correct or reconcile the reported problem. Do not assume a failed multi-record operation did not write any records.
 
-**Result:** Returns message and recordPath. Send the generated PLAN_SUBMITTED notification. Markdown ticket documents link to Ticket.json and handoff links Request.json. Owner confirmation and internal decisions must already be recorded.
+**Result:** Returns message, recordPath and ticketRecords (ID to exact JSON path). Send the generated PLAN_SUBMITTED notification. Insert actual relative Markdown links to the returned ticketRecords and request recordPath; use stable JSON pointers such as /assignmentOrder for specific fields. For external tracker tickets, keep links in the local handoff. Owner confirmation and internal decisions must already be recorded.

@@ -17,4 +17,4 @@ For stdin omit `--input` and pipe one JSON object (UTF-8; in Windows PowerShell 
 
 3. Parse one JSON object on stdout. Exit 0 and `status: ok` means success; nonzero / `status: error` means stop and correct or reconcile the reported problem. Do not assume a failed multi-record operation did not write any records.
 
-**Result:** Returns assignment, ticket, priorResults, specPath, request and recordPath. Read only relevant linked documents.
+**Result:** Returns assignment, ticket, priorResults (compact prior summaries/verdicts and record paths), specPath and recordPath. Request-level workers also receive request and references. Read only relevant linked records/documents.

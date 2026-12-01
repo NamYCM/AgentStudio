@@ -108,7 +108,7 @@ class Engine:
         p = self.store.intake(d["requestId"])
         v = read(p)
         for field in ("stage", "confirmed", "testingSeams", "ticketBreakdown", "outstandingQuestion",
-                      "answerAwaitingDelivery", "summary", "delegatedAuthority"):
+                      "answerAwaitingDelivery", "summary", "delegatedAuthority", "planReady"):
             if field in d:
                 v[field] = d[field]
         if "decision" in d:
@@ -189,7 +189,8 @@ class Engine:
         self.save(self.store.request(r), request)
         intake["planReady"] = True
         self.save(self.store.intake(r), intake)
-        return result(message=notification("PLAN_SUBMITTED", r), recordPath=str(self.store.request(r)))
+        return result(message=notification("PLAN_SUBMITTED", r), recordPath=str(self.store.request(r)),
+                      ticketRecords={t["id"]: str(self.store.ticket(r, t["id"])) for t, _ in prepared})
 
     def accept_work_plan(self, d):
         r = d["requestId"]
@@ -231,8 +232,9 @@ class Engine:
             return result(action="COMPLETE" if req["state"] == "done" else "STOP")
         if req["state"] == "paused":
             return result(action="STOP", reason="Owner pause")
-        pending = [read(p) for p in sorted((self.store.request_dir(r) / "Messages").glob("*.json"))
-                   if read(p).get("state") == "pending" and read(p).get("targetRole") == "studio.orchestrator"]
+        received = set(d.get("eventMessageIds", []))
+        pending = [m for p in sorted((self.store.request_dir(r) / "Messages").glob("*.json"))
+                   if (m := read(p)).get("state") == "pending" and (m.get("targetRole") == "studio.orchestrator" or m["id"] in received)]
         if pending:
             return result(action="HANDLE_EVENT", messageIds=[m["id"] for m in pending])
         if intake.get("planReady") and req["state"] == "intake":
@@ -372,12 +374,16 @@ class Engine:
             for aid in ticket["assignmentOrder"]:
                 if aid == a["id"]:
                     break
-                previous = read(self.store.assignment(r, ticket["id"], aid))
+                previous_path = self.store.assignment(r, ticket["id"], aid)
+                previous = read(previous_path)
                 if previous.get("result"):
-                    prior.append({"id": aid, "result": previous["result"]})
+                    prior.append({"id": aid, "role": previous["role"], "recordPath": str(previous_path),
+                                  "summary": previous["result"].get("summary"), "verdict": previous["result"].get("verdict")})
         req = read(self.store.request(r))
-        return result(assignment=a, ticket=ticket, priorResults=prior, specPath=req.get("specPath"),
-                      request=req["request"], recordPath=str(p))
+        output = result(assignment=a, ticket=ticket, priorResults=prior, specPath=req.get("specPath"), recordPath=str(p))
+        if ticket is None:
+            output.update(request=req["request"], references=req["references"])
+        return output
 
     def submit_result(self, d):
         r = d["requestId"]
