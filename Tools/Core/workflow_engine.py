@@ -10,10 +10,6 @@ from setup_record import TIERS, save_setup, setup_errors
 STUDIO = Path(__file__).resolve().parents[2]
 
 
-def tool_guide(name):
-    return STUDIO / read(STUDIO / "Tools/Core/tool_catalog.json")[name]["guide"]
-
-
 sys.path.insert(0, str(STUDIO / "Tools" / "Orchestration"))
 from dispatch_plan import plan_dispatch
 
@@ -343,7 +339,7 @@ class Engine:
             "Document root: " + str(self.store.root.parent),
             "Request ID: " + r + "; assignment ID: " + a["id"],
             "Follow the worker steps in " + str(next(iter(sorted((STUDIO / "Workflows").rglob("spawn_sub_agent.md"))))) + "#worker-communication",
-            "Retrieve your assignment using " + str(tool_guide("get_assignment")) + ". Task: " + a["task"],
+            "Task: " + a["task"],
         ]
         if a["ticketId"] is None:
             parts.extend(["Request: " + req["request"], "References: " + json.dumps(req["references"], ensure_ascii=False)])
