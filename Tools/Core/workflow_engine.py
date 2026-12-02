@@ -5,6 +5,7 @@ import sys
 from json_store import Store, identifier, new_id, now, read
 from role_registry import ROLES, role_id
 from history_recorder import HistoryRecorder
+from output_projection import public_output
 from setup_record import TIERS, save_setup, setup_errors
 
 STUDIO = Path(__file__).resolve().parents[2]
@@ -58,7 +59,7 @@ class Engine:
                     self.history.record(action, data, error=exc)
                     raise
                 self.history.record(action, data, output=output)
-                return output
+                return public_output(action, data, output)
         except Exception as exc:
             if not entered:
                 self.history.record(action, data, error=exc)
@@ -232,9 +233,11 @@ class Engine:
         req = read(self.store.request(r))
         intake = read(self.store.intake(r))
         if d.get("hostFailure"):
-            return result(action="RECONCILE")
-        if req["state"] in ("done", "cancelled"):
-            return result(action="COMPLETE" if req["state"] == "done" else "STOP")
+            return result(action="RECONCILE", reason="Explicit unresolved host failure")
+        if req["state"] == "done":
+            return result(action="COMPLETE")
+        if req["state"] == "cancelled":
+            return result(action="STOP", reason="Request cancelled")
         if req["state"] == "paused":
             return result(action="STOP", reason="Owner pause")
         received = set(d.get("eventMessageIds", []))
@@ -763,6 +766,9 @@ class Engine:
     def build_final_report(self, d):
         r = d["requestId"]
         req = read(self.store.request(r))
-        return result(request=req, tickets=self.ticket_rows(r), results=[
-            {"id": a["id"], "role": a["role"], "state": a["state"], "result": a.get("result")}
+        return result(request=req, recordPath=str(self.store.request(r)), tickets=self.ticket_rows(r), results=[
+            {"id": a["id"], "role": a["role"], "task": a["task"], "ticketId": a["ticketId"],
+             "state": a["state"], "review": a["review"], "inputs": a.get("inputs", []),
+             "result": a.get("result"),
+             "recordPath": str(self.store.assignment(r, a["ticketId"], a["id"]))}
             for a in self.local_assignments(r)])

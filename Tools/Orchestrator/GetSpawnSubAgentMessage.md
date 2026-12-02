@@ -17,4 +17,4 @@ For stdin omit `--input` and pipe one JSON object (UTF-8; in Windows PowerShell 
 
 3. Parse one JSON object on stdout. Exit 0 and `status: ok` means success; nonzero / `status: error` means stop and correct or reconcile the reported problem. Do not assume a failed multi-record operation did not write any records.
 
-**Result:** Returns name, role, model, reasoningEffort, freshContext and message. The message supplies role paths, roots, IDs and worker guide, not task/request/reference content. Invoke native isolated spawn once using those values; then Register Agent. If dispatch fails, reconcile before releasing the reservation.
+**Result:** Returns name, model, reasoningEffort, freshContext and message. The message supplies role paths, roots, IDs and worker guide, not task/request/reference content. Invoke native isolated spawn once using those values; then Register Agent with the selected assignment ID and actual worker ID. If dispatch fails, reconcile before releasing the reservation.

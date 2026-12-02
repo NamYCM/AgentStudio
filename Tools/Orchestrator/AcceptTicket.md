@@ -17,4 +17,4 @@ For stdin omit `--input` and pipe one JSON object (UTF-8; in Windows PowerShell 
 
 3. Parse one JSON object on stdout. Exit 0 and `status: ok` means success; nonzero / `status: error` means stop and correct or reconcile the reported problem. Do not assume a failed multi-record operation did not write any records.
 
-**Result:** Returns ticketId. Only after required independent PASS and all assigned handoffs.
+**Result:** Returns status only. Only after required independent PASS and all assigned handoffs.

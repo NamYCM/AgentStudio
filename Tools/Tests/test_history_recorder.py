@@ -40,14 +40,14 @@ class HistoryTests(unittest.TestCase):
         msg = self.call("create_message", assignmentId="PM-INITIAL", messageType="QUESTION",
                         content=question, recommendation="Yes", blocking=True)
         before = self.path.read_bytes()
-        self.call("get_message", messageId=msg["messageId"])
+        self.call("get_message", messageId=msg["message"].split(" | ", 1)[1])
         self.call("get_assignment", assignmentId="PM-INITIAL")
         self.call("get_assignment_recovery", assignmentId="PM-INITIAL")
         self.call("get_status")
         self.assertEqual(self.path.read_bytes(), before)
-        reply = self.call("get_reply_message", messageId=msg["messageId"], content="Yes: 30 slots.")
-        self.call("get_message", messageId=msg["messageId"], handled=True)
-        self.call("get_message", messageId=reply["messageId"], handled=True)
+        reply = self.call("get_reply_message", messageId=msg["message"].split(" | ", 1)[1], content="Yes: 30 slots.")
+        self.call("get_message", messageId=msg["message"].split(" | ", 1)[1], handled=True)
+        self.call("get_message", messageId=reply["message"].split(" | ", 1)[1], handled=True)
         rows = self.events()
         self.assertEqual([r["event"] for r in rows],
                          ["REQUEST_RECEIVED", "NEXT_ACTION", "SPAWN_MESSAGE_GENERATED",
@@ -66,6 +66,12 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(rows[5]["message"], "Yes: 30 slots.")
         self.assertEqual(rows[5]["data"]["delivery"], "prepared")
         self.assertEqual(rows[7]["data"]["delivery"], "marked-handled")
+        self.assertEqual(rows[1]["data"]["output"]["slots"], 3)
+        self.assertEqual(rows[2]["data"]["output"]["assignmentId"], "PM-INITIAL")
+        self.assertEqual(rows[3]["data"]["output"]["workerId"], "worker123")
+        self.assertEqual(rows[4]["data"]["output"]["messageId"], msg["message"].split(" | ", 1)[1])
+        self.assertEqual(rows[6]["data"]["output"]["message"]["content"], question)
+        self.assertEqual(rows[7]["data"]["output"]["message"]["content"], "Yes: 30 slots.")
         self.assertEqual([r["sequence"] for r in rows], list(range(1, len(rows) + 1)))
         for r in rows:
             self.assertEqual(r["requestId"], self.request)

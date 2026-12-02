@@ -48,7 +48,8 @@ class EngineTests(unittest.TestCase):
         payload = self.call("get_spawn_sub_agent_message", assignmentId=aid)
         self.assertTrue(payload["freshContext"])
         self.assertIn("Read and follow your global role:", payload["message"])
-        self.call("register_agent", assignmentId=aid, workerId="worker-" + aid)
+        self.assertEqual(set(payload), {"status", "name", "model", "reasoningEffort", "freshContext", "message"})
+        self.assertEqual(self.call("register_agent", assignmentId=aid, workerId="worker-" + aid), {"status": "ok"})
         return payload
 
     def plan(self, second=False):
@@ -139,13 +140,13 @@ class EngineTests(unittest.TestCase):
         self.dispatch("PM-INITIAL")
         m = self.call("create_message", assignmentId="PM-INITIAL", messageType="QUESTION",
                       content="Should inventory be limited?", recommendation="Yes", blocking=True)
-        self.assertEqual(self.action()["messageIds"], [m["messageId"]])
-        self.assertEqual(self.call("get_message", messageId=m["messageId"])["message"]["content"],
+        self.assertEqual(self.action()["messageIds"], [m["message"].split(" | ", 1)[1]])
+        self.assertEqual(self.call("get_message", messageId=m["message"].split(" | ", 1)[1])["message"]["content"],
                          "Should inventory be limited?")
-        reply = self.call("get_reply_message", messageId=m["messageId"], content="Yes")
+        reply = self.call("get_reply_message", messageId=m["message"].split(" | ", 1)[1], content="Yes")
         self.assertEqual(reply["recipient"], "worker-PM-INITIAL")
-        self.call("get_message", messageId=m["messageId"], handled=True)
-        self.call("get_message", messageId=reply["messageId"], handled=True)
+        self.call("get_message", messageId=m["message"].split(" | ", 1)[1], handled=True)
+        self.call("get_message", messageId=reply["message"].split(" | ", 1)[1], handled=True)
         self.call("save_checkpoint", assignmentId="PM-INITIAL", checkpoint={"nextAction": "Continue planning"})
         self.call("recover_assignment", assignmentId="PM-INITIAL", mode="replace", verifiedStopped=True)
         self.assertEqual(self.action()["dispatch"], ["PM-INITIAL"])
@@ -162,7 +163,7 @@ class EngineTests(unittest.TestCase):
         self.dispatch("E1")
         m = self.call("create_message", assignmentId="E1", messageType="CLARIFICATION",
                       content="Clarify design", targetRole="design.game-design")
-        self.assertEqual(self.action(eventMessageIds=[m["messageId"]])["messageIds"], [m["messageId"]])
+        self.assertEqual(self.action(eventMessageIds=[m["message"].split(" | ", 1)[1]])["messageIds"], [m["message"].split(" | ", 1)[1]])
         self.complete("E1")
         assignment = self.call("get_assignment", assignmentId="Q1")
         self.assertNotIn("request", assignment)
@@ -282,7 +283,12 @@ class EngineTests(unittest.TestCase):
             self.engine.run("start_request", {"requestId": rid, "request": "Task", "projectRoot": str(self.project)})
             self.engine.run("get_spawn_sub_agent_message", {"requestId": rid, "assignmentId": "PM-INITIAL"})
         self.start()
-        self.assertFalse(self.action()["dispatch"])
+        stopped = self.action()
+        self.assertEqual(stopped["action"], "STOP")
+        self.assertNotIn("dispatch", stopped)
+        self.assertNotIn("slots", stopped)
+        self.assertTrue(stopped["reason"])
+        self.assertEqual(stopped["deferred"][0]["reason"], "capacity")
         with self.assertRaises(ValueError):
             self.call("get_spawn_sub_agent_message", assignmentId="PM-INITIAL")
 

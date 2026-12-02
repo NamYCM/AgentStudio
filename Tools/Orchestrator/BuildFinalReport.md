@@ -17,4 +17,4 @@ For stdin omit `--input` and pipe one JSON object (UTF-8; in Windows PowerShell 
 
 3. Parse one JSON object on stdout. Exit 0 and `status: ok` means success; nonzero / `status: error` means stop and correct or reconcile the reported problem. Do not assume a failed multi-record operation did not write any records.
 
-**Result:** Returns request, tickets and results. Report acceptance separately from authored work; identify limitations and blockers.
+**Result:** Returns requestId, state, recordPath and available spec/merge/state reason. Tickets contain identity, title, state, document/evidence links, authored deliverables, review verdicts and unresolved assignments; nonaccepted tickets may include blockers and review count. Request-level helper outcomes are separate. Each result has a record path for role-specific details. Resolved rejected reviews and superseded assignments are omitted from the summary but preserved in records. Do not equate authored deliverables with acceptance; identify limitations and blockers.

@@ -17,4 +17,4 @@ For stdin omit `--input` and pipe one JSON object (UTF-8; in Windows PowerShell 
 
 3. Parse one JSON object on stdout. Exit 0 and `status: ok` means success; nonzero / `status: error` means stop and correct or reconcile the reported problem. Do not assume a failed multi-record operation did not write any records.
 
-**Result:** DISPATCH: ordered dispatch assignment IDs, afterBatch; HANDLE_EVENT: messageIds; ACCEPT_PLAN; ACCEPT_TICKET: ticketId; SCHEDULE_REVISION: ticketId; MERGE; ASK_OWNER; YIELD; STOP; RECONCILE; COMPLETE. Never infer host capacity from silence. Apply the controller steps.
+**Result:** DISPATCH: ordered dispatch assignment IDs, afterBatch; HANDLE_EVENT: messageIds; ACCEPT_TICKET and SCHEDULE_REVISION: ticketId; STOP: reason and deferred candidates when available; RECONCILE: reason when available; ACCEPT_PLAN, MERGE, ASK_OWNER, YIELD, COMPLETE: action only. Never infer host capacity from silence. Apply the controller steps.
