@@ -1,6 +1,6 @@
 # GetAssignment
 
-Retrieve only the assignment and its ticket inputs.
+Retrieve the compact context necessary to perform a recorded assignment.
 
 ## Execute
 
@@ -17,4 +17,4 @@ For stdin omit `--input` and pipe one JSON object (UTF-8; in Windows PowerShell 
 
 3. Parse one JSON object on stdout. Exit 0 and `status: ok` means success; nonzero / `status: error` means stop and correct or reconcile the reported problem. Do not assume a failed multi-record operation did not write any records.
 
-**Result:** Returns assignment, ticket, priorResults (compact prior summaries/verdicts and record paths), specPath and recordPath. Request-level workers also receive request and references. Read only relevant linked records/documents.
+**Result:** Returns assignment (id, task; optional ticketId, inputs, expectedOutput, purpose, checkpoint and recovery), recordPath and available specPath. Ticket assignments also receive assignment.review (true means independent review; false means delivery), ticket title, criteria, documentPath, any blockers/integration owner, and priorResults with compact preceding summaries/verdicts and record paths. Relevant rejection findings, evidence and candidate revision are included for correction/re-review; reviewers receive available previous candidate revisions. Request-level assignments receive the original request and any references instead of ticket context. Absent or empty optional fields are omitted. Read only relevant linked records/documents; use the saved checkpoint to reconcile interrupted work. Operational identity, model and scheduling metadata are not part of worker output.

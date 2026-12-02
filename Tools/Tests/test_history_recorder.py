@@ -42,6 +42,7 @@ class HistoryTests(unittest.TestCase):
         before = self.path.read_bytes()
         self.call("get_message", messageId=msg["messageId"])
         self.call("get_assignment", assignmentId="PM-INITIAL")
+        self.call("get_assignment_recovery", assignmentId="PM-INITIAL")
         self.call("get_status")
         self.assertEqual(self.path.read_bytes(), before)
         reply = self.call("get_reply_message", messageId=msg["messageId"], content="Yes: 30 slots.")

@@ -146,5 +146,9 @@
   "save_setup": {
     "guide": "Tools/SaveSetup.md",
     "script": "Tools/save_setup.py"
+  },
+  "get_assignment_recovery": {
+    "guide": "Tools/Orchestrator/GetAssignmentRecovery.md",
+    "script": "Tools/Orchestrator/get_assignment_recovery.py"
   }
 }

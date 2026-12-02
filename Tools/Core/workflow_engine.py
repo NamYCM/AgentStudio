@@ -339,10 +339,7 @@ class Engine:
             "Document root: " + str(self.store.root.parent),
             "Request ID: " + r + "; assignment ID: " + a["id"],
             "Follow the worker steps in " + str(next(iter(sorted((STUDIO / "Workflows").rglob("spawn_sub_agent.md"))))) + "#worker-communication",
-            "Task: " + a["task"],
         ]
-        if a["ticketId"] is None:
-            parts.extend(["Request: " + req["request"], "References: " + json.dumps(req["references"], ensure_ascii=False)])
         if a.get("checkpoint"):
             parts.append("Recovery: use the saved checkpoint in your assignment; reconcile unverified operations.")
         self.save(p, a)
@@ -374,20 +371,84 @@ class Engine:
         p = self.store.find_assignment(r, need(d, "assignmentId"))
         a = read(p)
         ticket = read(self.store.ticket(r, a["ticketId"])) if a["ticketId"] else None
-        prior = []
-        if ticket:
-            for aid in ticket["assignmentOrder"]:
-                if aid == a["id"]:
-                    break
-                previous_path = self.store.assignment(r, ticket["id"], aid)
-                previous = read(previous_path)
-                if previous.get("result"):
-                    prior.append({"id": aid, "role": previous["role"], "recordPath": str(previous_path),
-                                  "summary": previous["result"].get("summary"), "verdict": previous["result"].get("verdict")})
+        assignment = {"id": a["id"], "task": a["task"]}
+        for key in ("ticketId", "inputs", "expectedOutput", "purpose", "checkpoint"):
+            if a.get(key):
+                assignment[key] = a[key]
+        if ticket is not None:
+            assignment["review"] = a["review"]
+        if a.get("attempts"):
+            last = a["attempts"][-1]
+            assignment["recovery"] = {key: last[key] for key in ("state", "reason")
+                                      if last.get(key) is not None and last[key] != ""}
         req = read(self.store.request(r))
-        output = result(assignment=a, ticket=ticket, priorResults=prior, specPath=req.get("specPath"), recordPath=str(p))
+        output = result(assignment=assignment, recordPath=str(p))
+        if req.get("specPath"):
+            output["specPath"] = req["specPath"]
         if ticket is None:
-            output.update(request=req["request"], references=req["references"])
+            output["request"] = req["request"]
+            if req.get("references"):
+                output["references"] = req["references"]
+            return output
+
+        output["ticket"] = {key: ticket[key] for key in ("title", "criteria", "documentPath")}
+        for key in ("blockedBy", "integrationOwner"):
+            if ticket.get(key):
+                output["ticket"][key] = ticket[key]
+        preceding = []
+        for aid in ticket["assignmentOrder"]:
+            if aid == a["id"]:
+                break
+            previous_path = self.store.assignment(r, ticket["id"], aid)
+            preceding.append((read(previous_path), previous_path))
+        # A correction follows its rejected reviewer; re-review follows the correction.
+        relevant_rejection = None
+        if preceding:
+            previous, _ = preceding[-1]
+            if previous.get("result", {}).get("verdict") == "REJECT":
+                relevant_rejection = previous["id"]
+            elif a["review"]:
+                for previous, _ in reversed(preceding):
+                    verdict = previous.get("result", {}).get("verdict")
+                    if verdict in {"PASS", "REJECT"}:
+                        if verdict == "REJECT":
+                            relevant_rejection = previous["id"]
+                        break
+        prior = []
+        for previous, previous_path in preceding:
+            if not previous.get("result"):
+                continue
+            saved = previous["result"]
+            item = {"id": previous["id"], "role": previous["role"], "recordPath": str(previous_path)}
+            for key in ("summary", "verdict"):
+                if saved.get(key) is not None and saved[key] != "":
+                    item[key] = saved[key]
+            if previous["id"] == relevant_rejection:
+                for key in ("findings", "evidence", "candidateRevision"):
+                    if saved.get(key):
+                        item[key] = saved[key]
+            elif a["review"] and saved.get("candidateRevision"):
+                item["candidateRevision"] = saved["candidateRevision"]
+            prior.append(item)
+        if prior:
+            output["priorResults"] = prior
+        return output
+
+    def get_assignment_recovery(self, d):
+        p = self.store.find_assignment(d["requestId"], need(d, "assignmentId"))
+        a = read(p)
+        output = result(assignmentId=a["id"], state=a["state"], workerId=a.get("workerId"))
+        # A replacement can retain the old sessionId until registration.
+        if a.get("workerId") and a.get("sessionId"):
+            output["sessionId"] = a["sessionId"]
+        if a.get("checkpoint"):
+            output["checkpoint"] = a["checkpoint"]
+        if a.get("attempts"):
+            output["attempts"] = [
+                {key: attempt[key] for key in ("workerId", "state", "reason", "at")
+                 if key in attempt and attempt[key] is not None}
+                for attempt in a["attempts"]
+            ]
         return output
 
     def submit_result(self, d):

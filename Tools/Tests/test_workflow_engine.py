@@ -93,7 +93,7 @@ class EngineTests(unittest.TestCase):
         self.assertIn("LocalRoles", payload["message"])
         self.assertNotIn("GetAssignment.md", payload["message"])
         self.assertIn("spawn_sub_agent.md#worker-communication", payload["message"])
-        self.assertIn("Task: Implement", payload["message"])
+        self.assertNotIn("Task:", payload["message"])
         self.complete("E1")
         self.assertEqual(self.action()["dispatch"], ["Q1"])
         self.dispatch("Q1")
@@ -151,7 +151,11 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(self.action()["dispatch"], ["PM-INITIAL"])
         p = self.call("get_assignment", assignmentId="PM-INITIAL")["assignment"]
         self.assertEqual(p["checkpoint"]["nextAction"], "Continue planning")
-        self.assertEqual(len(p["attempts"]), 1)
+        self.assertNotIn("attempts", p)
+        self.assertEqual(p["recovery"]["state"], "working")
+        recovery = self.call("get_assignment_recovery", assignmentId="PM-INITIAL")
+        self.assertEqual(len(recovery["attempts"]), 1)
+        self.assertEqual(recovery["checkpoint"], p["checkpoint"])
 
     def test_routed_message_and_compact_assignment(self):
         self.plan()
@@ -163,6 +167,104 @@ class EngineTests(unittest.TestCase):
         assignment = self.call("get_assignment", assignmentId="Q1")
         self.assertNotIn("request", assignment)
         self.assertTrue(assignment["priorResults"][0]["recordPath"].endswith("E1.json"))
+
+    def test_pm_spawn_and_compact_request(self):
+        self.call("start_request", request="Build inventory", projectRoot=str(self.project),
+                  references=["Design.md"])
+        payload = self.dispatch("PM-INITIAL")
+        for fragment in ("Task:", "Request:", "References:", "Build inventory", "Design.md"):
+            self.assertNotIn(fragment, payload["message"])
+        output = self.call("get_assignment", assignmentId="PM-INITIAL")
+        self.assertEqual(output["request"], "Build inventory")
+        self.assertEqual(output["references"], ["Design.md"])
+        self.assertEqual(output["assignment"], {"id": "PM-INITIAL", "task": "Perform PM intake"})
+        self.assertEqual(set(output), {"status", "assignment", "recordPath", "request", "references"})
+        self.assertEqual(read(self.store.find_assignment(self.request, "PM-INITIAL"))["role"],
+                         "production.project-manager")
+
+    def test_compact_ticket_and_helper_context(self):
+        self.plan(second=True)
+        self.call("update_assignment", assignmentId="E1", inputs=["Design.md"],
+                  expectedOutput="Code")
+        self.dispatch("E1")
+        output = self.call("get_assignment", assignmentId="E1")
+        self.assertEqual(output["assignment"], {"id": "E1", "task": "Implement",
+                         "ticketId": "T1", "review": False, "inputs": ["Design.md"],
+                         "expectedOutput": "Code"})
+        self.assertEqual(output["ticket"], {"title": "Implement", "criteria": ["Behavior"],
+                         "documentPath": "T1.md"})
+        self.assertEqual(output["specPath"], "Spec.md")
+        self.assertEqual(set(output), {"status", "assignment", "ticket", "recordPath", "specPath"})
+        other = self.call("get_assignment", assignmentId="E2")
+        self.assertEqual(other["ticket"]["blockedBy"], ["T1"])
+        helper_id = self.call("create_helper_assignment", role="design.game-design",
+                              task="Clarify behavior", purpose="clarification",
+                              inputs=["Design.md"])["assignmentId"]
+        helper = self.call("get_assignment", assignmentId=helper_id)
+        self.assertEqual(helper["assignment"]["purpose"], "clarification")
+        self.assertEqual(helper["assignment"]["inputs"], ["Design.md"])
+        self.assertEqual(helper["request"], "Implement feature")
+        self.assertNotIn("ticket", helper)
+        self.assertNotIn("references", helper)
+
+    def test_revision_context_and_non_qa_review(self):
+        self.plan()
+        self.call("update_assignment", assignmentId="Q1", role="engineering", review=True)
+        self.dispatch("E1")
+        self.complete("E1")
+        self.dispatch("Q1")
+        reviewer = self.call("get_assignment", assignmentId="Q1")
+        self.assertTrue(reviewer["assignment"]["review"])
+        self.assertNotIn("role", reviewer["assignment"])
+        self.assertEqual(reviewer["priorResults"][0]["summary"], "Implemented")
+        self.assertNotIn("evidence", reviewer["priorResults"][0])
+        self.review("Q1", "REJECT")
+        fix, rereview = self.call("schedule_revision", ticketId="T1", responsibleRole="engineering",
+                                  task="Correct failure")["assignmentIds"]
+        self.dispatch(fix)
+        context = self.call("get_assignment", assignmentId=fix)
+        self.assertFalse(context["assignment"]["review"])
+        rejected = context["priorResults"][-1]
+        self.assertEqual(rejected["findings"], ["Observed behavior"])
+        self.assertEqual(rejected["evidence"], ["review.md"])
+        self.assertEqual(rejected["candidateRevision"], "revision-1")
+        self.complete(fix)
+        self.dispatch(rereview)
+        context = self.call("get_assignment", assignmentId=rereview)
+        self.assertTrue(context["assignment"]["review"])
+        self.assertIn(fix, context["assignment"]["inputs"])
+        self.assertEqual(context["priorResults"][-2]["findings"], ["Observed behavior"])
+        self.assertEqual(context["priorResults"][-1]["id"], fix)
+
+    def test_recovery_context_excludes_task_and_stale_session(self):
+        self.plan()
+        self.call("get_spawn_sub_agent_message", assignmentId="E1")
+        reserved = self.call("get_assignment_recovery", assignmentId="E1")
+        self.assertEqual(reserved, {"status": "ok", "assignmentId": "E1",
+                                   "state": "reserved", "workerId": None})
+        self.call("register_agent", assignmentId="E1", workerId="old-worker", sessionId="old-session")
+        self.call("save_checkpoint", assignmentId="E1", checkpoint={"nextAction": "Resume",
+                  "pendingOperations": ["Test run"]})
+        before = self.store.find_assignment(self.request, "E1").read_bytes()
+        recovery = self.call("get_assignment_recovery", assignmentId="E1")
+        self.assertEqual(recovery["sessionId"], "old-session")
+        self.assertEqual(recovery["workerId"], "old-worker")
+        self.assertEqual(recovery["checkpoint"]["pendingOperations"], ["Test run"])
+        self.assertEqual(set(recovery), {"status", "assignmentId", "state", "workerId",
+                                        "sessionId", "checkpoint"})
+        self.assertEqual(self.store.find_assignment(self.request, "E1").read_bytes(), before)
+        self.call("recover_assignment", assignmentId="E1", mode="replace", verifiedStopped=True,
+                  reason="Process stopped")
+        recovery = self.call("get_assignment_recovery", assignmentId="E1")
+        self.assertIsNone(recovery["workerId"])
+        self.assertNotIn("sessionId", recovery)
+        self.assertEqual(recovery["attempts"][0]["workerId"], "old-worker")
+        self.assertNotIn("checkpoint", recovery["attempts"][0])
+        self.dispatch("E1")
+        context = self.call("get_assignment", assignmentId="E1")["assignment"]
+        self.assertEqual(context["checkpoint"]["nextAction"], "Resume")
+        self.assertEqual(context["recovery"], {"state": "working", "reason": "Process stopped"})
+        self.assertNotIn("workerId", context)
 
     def test_assignment_insert_and_dependency_cycle(self):
         self.plan(second=True)
@@ -209,6 +311,14 @@ class EngineTests(unittest.TestCase):
                                 input=b"{}", capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["requests"], [])
+        self.start()
+        script = STUDIO / catalog["get_assignment_recovery"]["script"]
+        result = subprocess.run([sys.executable, "-B", str(script), "--document-root", str(self.root),
+                                 "--request-id", self.request, "--assignment-id", "PM-INITIAL"],
+                                input=b"", capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), {"status": "ok", "assignmentId": "PM-INITIAL",
+                                                    "state": "pending", "workerId": None})
 
 
 class RelocationTests(unittest.TestCase):
