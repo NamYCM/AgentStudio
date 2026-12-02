@@ -26,10 +26,13 @@ class EngineTests(unittest.TestCase):
         self.request = "REQ-1"
         atomic_write(self.store.root / "Setup.json", {
             "status": "complete", "schemaVersion": 1, "policyVersion": "agent-tiers-skills-v2",
-            "revision": "setup-1", "projectRoot": str(self.project), "documentRoot": str(self.root),
+            "revision": "setup-1", "verifiedAtUtc": "2026-12-02T08:00:00Z",
+            "consentReference": "test authorization", "projectRoot": str(self.project), "documentRoot": str(self.root),
             "studioRoot": str(STUDIO), "tiers": {x: {"model": "test-model", "reasoningEffort": "medium"}
-                for x in ("High", "Medium", "Low")}, "skillSetup": {"verified": True},
-            "hostCapabilities": {"host": "test"}
+                for x in ("High", "Medium", "Low")}, "skillSetup": {"repository": "test repo", "installationMethod": "test",
+                           "installationLocation": "test path", "allSkillsVerified": True,
+                           "configurationPaths": {"tracker": "test tracker"}, "setupSkillOutcome": "verified"},
+            "hostCapabilities": {"host": "test", "supportedControls": ["spawn"], "evidence": "verified"}
         })
 
     def call(self, op, **data):

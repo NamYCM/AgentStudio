@@ -1,6 +1,6 @@
 # GetSetupGuideIfNecessary
 
-Check deterministic Setup record requirements without reading Setup.md.
+Check deterministic Setup record requirements without reading Setup.md. Shares the schema validator with [SaveSetup](SaveSetup.md); never writes or refreshes Setup.json.
 
 ## Execute
 

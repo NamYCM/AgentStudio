@@ -4,6 +4,7 @@ import json
 import sys
 from json_store import Store, identifier, new_id, now, read
 from role_registry import ROLES, role_id
+from setup_record import TIERS, save_setup, setup_errors
 
 STUDIO = Path(__file__).resolve().parents[2]
 
@@ -17,7 +18,6 @@ from dispatch_plan import plan_dispatch
 
 ACTIVE = {"reserved", "working", "waiting"}
 DONE = {"completed", "superseded"}
-TIERS = ("High", "Medium", "Low")
 
 
 def need(data, field):
@@ -41,7 +41,7 @@ class Engine:
 
     def run(self, action, data):
         method = getattr(self, action)
-        if action == "get_setup_guide_if_necessary":
+        if action in {"get_setup_guide_if_necessary", "save_setup"}:
             return method(data)
         if action in {"get_status", "list_locks"}:
             return method(data)
@@ -57,25 +57,19 @@ class Engine:
         record["updatedAtUtc"] = now()
         self.store.write(path, record, "workflow-update")
 
+    def save_setup(self, d):
+        return save_setup(self.store, d, STUDIO)
+
     def get_setup_guide_if_necessary(self, d):
         project = Path(need(d, "projectRoot")).resolve()
-        setup = read(self.store.root / "Setup.json", {})
-        reasons = []
-        expected = {"projectRoot": project, "documentRoot": self.store.root.parent, "studioRoot": STUDIO}
-        if setup.get("status") != "complete" or setup.get("schemaVersion") != 1:
-            reasons.append("Missing or incomplete Setup record")
-        for key, value in expected.items():
-            if not setup.get(key) or Path(setup[key]).resolve() != value:
-                reasons.append("Root changed: " + key)
-        if setup.get("policyVersion") != "agent-tiers-skills-v2" or not setup.get("skillSetup"):
-            reasons.append("Setup policy/skill migration required")
-        tiers = setup.get("tiers", {})
-        if set(tiers) != set(TIERS) or any(not v.get("model") or not v.get("reasoningEffort") for v in tiers.values()):
-            reasons.append("Missing tier configuration")
-        if not setup.get("hostCapabilities") or d.get("hostControlsChanged"):
+        try:
+            setup = read(self.store.root / "Setup.json", {})
+            reasons = setup_errors(setup, self.store.root.parent, STUDIO, project,
+                                   require_complete=True)
+        except (OSError, ValueError) as exc:
+            reasons = ["Cannot read Setup.json: " + str(exc)]
+        if d.get("hostControlsChanged"):
             reasons.append("Host controls need verification")
-        if setup.get("codexEventWake", {}).get("state") in {"pending_restart", "pending_probe"}:
-            reasons.append("Pending Codex setup")
         if reasons:
             return result(action="SETUP_REQUIRED", guidePath=str(STUDIO / "Setup.md"), reasons=reasons)
         return result(action="READY")

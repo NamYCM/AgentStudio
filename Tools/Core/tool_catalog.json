@@ -142,5 +142,9 @@
     "guide": "Tools/RelocateTools.md",
     "script": "Tools/relocate_tools.py",
     "pinned": true
+  },
+  "save_setup": {
+    "guide": "Tools/SaveSetup.md",
+    "script": "Tools/save_setup.py"
   }
 }

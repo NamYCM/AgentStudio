@@ -27,6 +27,6 @@ For supported Unity versions:
 
 1. Create `<document-root>/LocalRoles/UnityProject/`. Copy bundled `UnityEngineer.md` and `UnityQA.md` over missing/different local copies; retain identical copies.
 2. Create missing `LocalRoles/Engineering.md` and `QA.md`, preserving existing content. Add missing relative links requiring each role to follow its corresponding `UnityProject/` guide for the selected project.
-3. Verify copied contents and links. Save project path/version, consent, component availability, role synchronization and blockers under `unitySetup` in `<document-root>/Studio/Setup.json`.
+3. Verify copied contents and links. Use [SaveSetup](../../Tools/SaveSetup.md) to save `unitySetup` with projectPath, projectVersion, consentReference, components, roleSynchronization, blockers and status. Do not edit Setup.json directly.
 
 Mark Unity setup complete only when all steps verify; otherwise incomplete. Keep core setup status separate and activate available roles with explicit capability limits. On rerun, check every step and complete only missing installations/references or outdated copies.

@@ -5,7 +5,7 @@ Run on explicit request or when an invoked Studio command needs initial setup. S
 ## 1. Resolve configuration
 
 1. Resolve studio root from this file, project root from the workspace/request, and document root using [Get document root](Workflows/Art.Engineering.Game-Design.Orchestrator.QA/Get-Document-Root.md).
-2. Read `<document-root>/Studio/Setup.json`. Preserve approved choices and unrelated records; resolve incompatible values before replacement.
+2. Read `<document-root>/Studio/Setup.json`. Preserve approved choices and unrelated records; resolve incompatible values before replacement. Use [SaveSetup](Tools/SaveSetup.md) for every Setup.json creation or update; do not hand-edit the record. Save partial state with status incomplete when a setup stage must stop before verification.
 3. Check for the Git repository containing the project. If there is none, ask whether to use Git. On approval, initialize Git at the project root and stage the existing project files with normal ignore rules. Create and verify a commit with the exact message `Initial commit` before any Setup writes or installs. Use an empty baseline if there are no eligible files. On decline, continue Setup without Git operations.
 4. For a Git project, inspect staged, unstaged and untracked changes before Setup writes. Record which changes Setup owns so a retry can finish without including unrelated work.
 5. Verify README, workflow, all command files under `Commands/` and bundled links.
@@ -27,13 +27,13 @@ Only when the actual host is Codex, automatically follow [Codex event-driven set
 
 ## 3. Save and verify
 
-1. Save `<document-root>/Studio/Setup.json` with:
+1. Supply the following actual values through [SaveSetup](Tools/SaveSetup.md), using its field names and validation contract. For an existing record, supply only changed fields:
    - `schemaVersion: 1`, `policyVersion: "agent-tiers-skills-v2"`, unique `revision`, actual `verifiedAtUtc`, authorization in `consentReference`.
    - Resolved `projectRoot`, `studioRoot`, `documentRoot`.
    - Exactly `High`, `Medium`, `Low` in `tiers`, each with approved `model` and `reasoningEffort`.
-   - `hostCapabilities`: host, supported controls and verification evidence.
+   - `hostCapabilities`: host, supportedControls and evidence.
    - For Codex only, `codexEventWake`: consent, mode, state, actual host version/config scope and verification evidence or blocker under the [Codex extension](Extensions/Codex/README.md). Preserve existing choice unless explicitly revisited or known host controls change.
-   - `skillSetup`: repository, installation method/location, installed revision if exposed, all-skills verification, configuration paths and setup-skill outcome.
+   - `skillSetup`: repository, installationMethod, installationLocation, installedRevision if exposed, allSkillsVerified, configurationPaths and setupSkillOutcome.
    - `status: "complete"` only after verification; otherwise `"incomplete"` with blockers.
 2. Independently verify roots, inventory, mappings, controls and skill configuration. Preserve historical installation metadata; old Studio forwarders do not satisfy the new skill dependency.
 Existing records without `skillSetup` need one initial migration. Later commands validate core configuration without rechecking installed skills. Root, command or host-control changes refresh only affected configuration; skill maintenance requires explicit Setup.
