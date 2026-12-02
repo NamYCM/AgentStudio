@@ -4,6 +4,7 @@ import json
 import sys
 from json_store import Store, identifier, new_id, now, read
 from role_registry import ROLES, role_id
+from history_recorder import HistoryRecorder
 from setup_record import TIERS, save_setup, setup_errors
 
 STUDIO = Path(__file__).resolve().parents[2]
@@ -38,6 +39,7 @@ def notification(kind, key):
 class Engine:
     def __init__(self, document_root):
         self.store = Store(document_root)
+        self.history = HistoryRecorder(self.store)
 
     def run(self, action, data):
         method = getattr(self, action)
@@ -46,12 +48,25 @@ class Engine:
         if action in {"get_status", "list_locks"}:
             return method(data)
         request = identifier(need(data, "requestId"))
-        with self.store.operation(request, action, data.get("owner", "local-tool"),
-                                  global_lock=action in {"get_next_action", "get_spawn_sub_agent_message",
-                                                         "register_agent", "recover_assignment"}):
-            if action != "start_request":
-                read(self.store.request(request))
-            return method(data)
+        entered = False
+        try:
+            with self.store.operation(request, action, data.get("owner", "local-tool"),
+                                      global_lock=action in {"get_next_action", "get_spawn_sub_agent_message",
+                                                             "register_agent", "recover_assignment"}):
+                entered = True
+                try:
+                    if action != "start_request":
+                        read(self.store.request(request))
+                    output = method(data)
+                except Exception as exc:
+                    self.history.record(action, data, error=exc)
+                    raise
+                self.history.record(action, data, output=output)
+                return output
+        except Exception as exc:
+            if not entered:
+                self.history.record(action, data, error=exc)
+            raise
 
     def save(self, path, record):
         record["updatedAtUtc"] = now()
@@ -415,7 +430,7 @@ class Engine:
         a["state"] = "completed" if verdict != "UNVERIFIED" else "blocked"
         self.save(p, a)
         if verdict == "UNVERIFIED":
-            self.create_message({"requestId": r, "assignmentId": a["id"], "messageType": "REVIEW_UNVERIFIED", "content": findings, "blocking": True})
+            self.review_notification(r, a["id"], "REVIEW_UNVERIFIED", findings)
         if verdict == "REJECT":
             tp = self.store.ticket(r, a["ticketId"])
             t = read(tp)
@@ -426,7 +441,7 @@ class Engine:
             t["state"] = "paused" if count >= 3 else "revision_required"
             self.save(tp, t)
             if count >= 3:
-                self.create_message({"requestId": r, "assignmentId": a["id"], "messageType": "OWNER_REVIEW_DECISION", "content": findings, "blocking": True})
+                self.review_notification(r, a["id"], "OWNER_REVIEW_DECISION", findings)
         return result(message=notification("REVIEW_" + verdict, a["id"]), recordPath=str(p))
 
     def insert_assignment(self, d):
@@ -516,6 +531,13 @@ class Engine:
         t["acceptanceEvidence"] = need(d, "evidence")
         self.save(p, t)
         return result(ticketId=t["id"])
+
+    def review_notification(self, request, assignment, kind, findings):
+        data = {"requestId": request, "assignmentId": assignment, "messageType": kind,
+                "content": findings, "blocking": True}
+        output = self.create_message(data)
+        self.history.record("create_message", data, output=output)
+        return output
 
     def create_message(self, d):
         r = d["requestId"]
