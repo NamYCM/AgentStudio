@@ -1,16 +1,17 @@
 # SaveSetup
 
-The sole writer of `<document-root>/Studio/Setup.json`. Invoke from Setup or an authorized Setup extension. Python 3.10+, standard library. Do not read source or hand-edit Setup.json.
+The sole writer of `<document-root>/Studio/Setup.json`. Invoke from Setup or an authorized Setup extension. Do not read source or hand-edit Setup.json.
 
 ## Execute
 
-Supply a nonempty JSON object containing the fields to create or change. Use UTF-8 JSON on stdin or a file:
+Supply a nonempty JSON object containing the fields to create or change:
 
 ```powershell
 python -B "<studio-root>/Tools/save_setup.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
 
-Use the actual resolved document root. Omit `--input` to pipe one JSON object on stdin. For Windows PowerShell 5.1 ensure native pipeline input is UTF-8.
+- `--document-root`: [DocumentRoot](CommonParameters/DocumentRoot.md).
+- `--input`: UTF-8 JSON file path; alternatively pipe one UTF-8 JSON object on stdin.
 
 Objects merge recursively; arrays and scalar values replace the previous value. Omitted fields and existing unknown historical fields are preserved. New unknown fields or invalid types are rejected, except inside documented evidence payloads. Do not send an entire legacy record as a patch. There is no deletion operation.
 

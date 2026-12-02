@@ -1,6 +1,6 @@
 # Relocate Tools
 
-Standalone package maintenance; run only on explicit invocation. No Setup, PM or Studio production workflow.
+Standalone package maintenance; run only on explicit invocation. No Setup, PM or Studio production workflow. Verify Python 3.10+ only if running the relocation script; direct repository maintenance does not require a local interpreter.
 
 1. Resolve Studio root, inspect current tree/unrelated changes and run [Relocate Tools](../Tools/RelocateTools.md) in preview mode.
 2. Review actual role reachability using the [workflow document path rule](relocate-workflow-documents.md#workflow-document-path-rule). Follow only instructions a role reads, including conditional reads; stop at delegated worker boundaries. Resolve ambiguous or missed links with explicit usage overrides. Keep each executable and its independent usage guide together; never inline a tool guide. Internal modules stay in Tools/Core.

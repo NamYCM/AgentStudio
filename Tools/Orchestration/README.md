@@ -1,8 +1,6 @@
 # Dispatch planner
 
-Python 3.10+, standard library only. `plan.py` computes a dispatch batch and next controller action from a JSON snapshot.
-
-For verified Codex root dispatch or rescheduling, follow [Invoke the dispatch planner](Invoke-Plan.md). The guide owns the snapshot, invocation and result contract.
+`dispatch_plan.py` is the deterministic planner used by the Python workflow engine. Recorded production uses [GetNextAction](../Orchestrator/GetNextAction.md). The legacy [CLI](Invoke-Plan.md) remains available only for standalone diagnostics.
 
 ## Test
 

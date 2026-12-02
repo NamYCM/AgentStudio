@@ -13,7 +13,3 @@ Approved brief, target project, narrative sources, glossary, approved canon/deci
 ## Deliver and verify
 
 Deliver text/content assets, canon/continuity notes, integration instructions and review evidence in requested records. Check continuity against named sources, terminology, acceptance criteria and content constraints; identify assumptions and unresolved choices.
-
-## Recorded assignment handoff
-
-For a recorded workflow assignment, follow [Worker communication](../Workflows/Orchestrator/spawn_sub_agent.md#worker-communication) for checkpoint, questions, results and independent verdicts. Keep qualitative role rules above. For standalone work retain the invoking assignment's handoff.

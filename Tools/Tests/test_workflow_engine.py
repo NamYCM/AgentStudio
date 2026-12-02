@@ -328,6 +328,27 @@ class EngineTests(unittest.TestCase):
 
 
 class RelocationTests(unittest.TestCase):
+    def test_spawn_supplied_worker_guide_is_counted_without_role_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def write(path, content):
+                p = root / path
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(content, encoding="utf-8")
+            write("Roles/Orchestrator.md", "# Orchestrator\n")
+            write("Roles/Engineering.md", "# Engineering\n")
+            write("Roles/QA.md", "# QA\n")
+            write("Workflows/Orchestrator/spawn_sub_agent.md",
+                  "# Spawn\n\n## Worker communication\n"
+                  "[GetAssignment](../../Tools/AllRole/GetAssignment.md)\n"
+                  "\n## Standalone worker communication\n")
+            write("Tools/AllRole/GetAssignment.md", "# GetAssignment\n")
+            write("Tools/AllRole/get_assignment.py", "")
+            atomic_write(root / "Tools/Core/tool_catalog.json", {"get_assignment": {
+                "guide": "Tools/AllRole/GetAssignment.md",
+                "script": "Tools/AllRole/get_assignment.py"}})
+            self.assertEqual(preview(root)["usage"]["get_assignment"], ["Engineering", "QA"])
+
     def test_preview_apply_and_second_preview(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

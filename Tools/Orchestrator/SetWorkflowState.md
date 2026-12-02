@@ -2,19 +2,15 @@
 
 Record an explicit scoped owner pause, cancellation or resume.
 
-## Execute
-
-1. Use Python 3.10+ and the resolved absolute Studio and document roots. Do not read Python source.
-2. Supply the parameters below as UTF-8 JSON through stdin or a JSON input file under the authorized document root. The flags `--request-id`, `--ticket-id`, `--assignment-id`, `--message-id` may supply matching scalar IDs instead. Use actual values; no placeholder IDs in production.
-
-**Parameters:** requestId; optional ticketId; state (paused, cancelled, delivery, intake, in_progress); reason (owner authority and scope).
-
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/set_workflow_state.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
 
-For stdin omit `--input` and pipe one JSON object (UTF-8; in Windows PowerShell 5.1 set the native pipeline encoding). For an ID-only call in an interactive terminal, use the scalar flags without JSON.
+- `--document-root`: [DocumentRoot](../CommonParameters/DocumentRoot.md).
+- `--input`: UTF-8 JSON file path; alternatively pipe one JSON object on stdin (UTF-8); matching scalar flags `--request-id`, `--ticket-id` may supply IDs. Use actual values; do not read Python source.
 
-3. Parse one JSON object on stdout. Exit 0 and `status: ok` means success; nonzero / `status: error` means stop and correct or reconcile the reported problem. Do not assume a failed multi-record operation did not write any records.
+**Parameters:** requestId; optional ticketId; state (paused, cancelled, delivery, intake, in_progress); reason (owner authority and scope).
 
 **Result:** Returns status only. Apply native stop/pause separately when authorized. Accepted/cancelled work requires reopening or new scope; preserve review count.
+
+**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile recorded state and authorized native operations before retrying.

@@ -1,6 +1,6 @@
 # AgentStudio
 
-Explicitly invoke a command with your request. Commands enter the [Studio workflow](Workflows/Studio-Workflow.md), except standalone relocation commands.
+Explicitly invoke a command with your request. Commands enter the [Studio workflow](Workflows/Studio-Workflow.md), except standalone relocation commands. Package/role maintenance does not invoke production Setup.
 
 | Command | Use when |
 |---|---|
@@ -13,7 +13,7 @@ Explicitly invoke a command with your request. Commands enter the [Studio workfl
 | [Relocate tools](Commands/relocate-tools.md) | Preview and relocate tool/guide pairs by role usage; standalone. |
 | [Relocate workflow documents](Commands/relocate-workflow-documents.md) | Consolidate and relocate workflow documents by usage; runs directly without Setup or production routing. |
 
-Copy the whole Studio folder, including `Commands/`, for reuse. Project outputs use the selected document root. For manual installation or configuration of external skills, runtimes or optional Unity support, follow [Setup](Setup.md).
+Copy the whole Studio folder, including `Commands/`, for reuse. Project outputs use the [selected document root](Tools/CommonParameters/DocumentRoot.md). For manual installation or configuration of external skills, runtimes or optional Unity support, follow [Setup](Setup.md).
 
 ## Workflow engine
 

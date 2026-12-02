@@ -22,7 +22,7 @@ Use for feature evaluation, gameplay changes and clarification.
 
 #### Source map and reading
 
-Maintain one persistent `<resolved-document-root>/GDDoc/` per project using [Get document root](../Workflows/Art.Engineering.Game-Design.Orchestrator.QA/Get-Document-Root.md) root precedence: explicit authorized override, configured root, then `<project-root>/AgentWorkspace/`. Keep it separate from task records; a new task reuses it.
+Maintain one persistent `<resolved-document-root>/GDDoc/` per project using [DocumentRoot](../Tools/CommonParameters/DocumentRoot.md). Keep it separate from task records; a new task reuses it.
 
 - `README.md` is the master routing index: feature/area, purpose, **read when**, document link and relevant dependencies with reading conditions. Small area indexes may route larger topics; every part remains reachable from the master.
 - Use modular feature, mechanic, balance or other cohesive documents only as the assigned task needs them. Bootstrap the folder/index and affected coverage during GD work if absent; avoid exhaustive upfront backfill of unrelated areas.
@@ -48,11 +48,5 @@ Any worker sends Orchestrator the case, unclear rule, source links and dependent
 ## Deliver and verify
 
 - Deliver design evaluation/improvements, scoped `GDDoc/` coverage or link-only stubs to complete authoritative specs, canonical updates, measurable acceptance/playtest criteria, dependencies and pending decisions.
-- For spec gameplay changes, pause affected work and route it through Orchestrator to PM for ticket/assignment reconciliation. Orchestrator verifies reconciliation before resuming.
-- Clarifications cite authoritative rules and explain expected case behavior, rationale, dependencies and criteria.
-- Check consistency, goals, system interactions, exploits, balance, feedback and pacing. Cite useful comparable-game research; distinguish inspiration/proposals from approved rules.
+- Apply the evaluation, reconciliation and clarification checks above.
 - Provide observable checks and expected playtest evidence. Fun/balance remain unvalidated without evidence; obtain independent design-quality review.
-
-## Recorded assignment handoff
-
-For a recorded workflow assignment, follow [Worker communication](../Workflows/Orchestrator/spawn_sub_agent.md#worker-communication) for checkpoint, questions, results and independent verdicts. Keep qualitative role rules above. For standalone work retain the invoking assignment's handoff.

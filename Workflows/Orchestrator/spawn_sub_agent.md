@@ -16,10 +16,12 @@ For a recorded workflow assignment, use [Orchestrator dispatch](Orchestrator-Dis
 
 ## Worker communication
 
-1. If the spawn message includes a recorded request and assignment ID, run [Get Assignment](../../Tools/AllRole/GetAssignment.md) before performing role work to obtain the task and applicable request or ticket inputs. Read only applicable sources. Record paths actually read in the checkpoint or result. Missing or conflicting required rules block affected work.
+Every recorded worker receives this section in its generated spawn message; these instructions apply regardless of discipline. Do not duplicate the entry point in individual role rules.
+
+1. Run [Get Assignment](../../Tools/AllRole/GetAssignment.md) before performing role work to obtain the task and applicable request or ticket inputs. Read only applicable sources. Record paths actually read in the checkpoint or result. Missing or conflicting required rules block affected work.
 2. Perform the assigned role workflow. At meaningful saved boundaries run [Save Checkpoint](../../Tools/AllRole/SaveCheckpoint.md); do not spend separate turns on routine progress.
 3. If a blocker/decision forces a pause, run [Report Blocker](../../Tools/AllRole/ReportBlocker.md) or [Create Message](../../Tools/AllRole/CreateMessage.md) with meaningful content and evidence. For role change use [Request Assignment Change](../../Tools/AllRole/RequestAssignmentChange.md). Send the returned notification to the parent using native messaging. Pause only dependent work. When a reply arrives run [Get Message](../../Tools/AllRole/GetMessage.md), apply the answer and mark handled.
-4. On completion run [Submit Result](../../Tools/AllRole/SubmitResult.md), or [Submit Review](../../Tools/AllRole/SubmitReview.md) when the retrieved assignment has review: true. PM initial plan uses the plan tool in its own role instructions instead. Return the generated notification as the native final response. Do not reproduce detailed records in chat.
+4. On completion run [Submit Result](../../Tools/AllRole/SubmitResult.md), or [Submit Review](../../Tools/AllRole/SubmitReview.md) when the retrieved assignment has review: true. PM initial plan uses SubmitWorkPlan in its own role instructions instead. Return the generated notification as the native final response. Do not reproduce detailed records in chat.
 
 ## Standalone worker communication
 

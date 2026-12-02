@@ -1,6 +1,6 @@
 # Art registry CLI
 
-`art_registry.py` is a Python 3.10+ standard-library tool for approved ArtDoc
+`art_registry.py` is a standard-library tool for approved ArtDoc
 reference metadata. It is portable with a copied or renamed Studio; all roots are
 explicit. It writes registry JSON only. It never edits Markdown, copies or
 deletes assets, generates previews, or determines approval.
@@ -11,7 +11,7 @@ not evidence that a later source edit is approved.
 
 ## Layout and schema
 
-Pass the resolved document root's `ArtDoc` directory through global `--art-doc`
+Pass the [document root](../CommonParameters/DocumentRoot.md)'s `ArtDoc` directory through global `--art-doc`
 **before** the command. Registries live in `ArtDoc/Registry/<category>.json`:
 
 ```json

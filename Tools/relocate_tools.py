@@ -85,6 +85,12 @@ def reachability(root, texts):
                         continue
                     visit(dest, frag)
         visit(role)
+        # The generated recorded-worker spawn payload supplies this section
+        # independently of role Markdown links. Count it for worker roles.
+        if name != "Orchestrator":
+            for p in texts:
+                if p.startswith("Workflows/") and Path(p).name == "spawn_sub_agent.md":
+                    visit(p, "worker-communication")
         # Applicable extension documents count with their parent role.
         extension = {"Engineering": "UnityEngineer.md", "QA": "UnityQA.md"}.get(name)
         if extension:

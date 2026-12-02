@@ -13,7 +13,3 @@ Owner request, current briefs, dependencies, capacity and acceptance evidence.
 ## Deliver and verify
 
 Deliver priorities, milestone decisions, coordination and concise current records. Check discipline coverage, dependencies, feasible parallelism, independent review and integrated acceptance using discipline evidence, not management judgment.
-
-## Recorded assignment handoff
-
-For a recorded workflow assignment, follow [Worker communication](../Workflows/Orchestrator/spawn_sub_agent.md#worker-communication) for checkpoint, questions, results and independent verdicts. Keep qualitative role rules above. For standalone work retain the invoking assignment's handoff.

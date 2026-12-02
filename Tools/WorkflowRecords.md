@@ -1,6 +1,6 @@
 # Workflow records
 
-All state lives at the resolved document root, never inside the Studio package:
+All state lives at the [resolved document root](CommonParameters/DocumentRoot.md), never inside the Studio package:
 
 ```text
 Studio/
@@ -9,6 +9,7 @@ Studio/
   Requests/<request-id>/
     Request.json
     Intake.json
+    History.jsonl
     Messages/<message-id>.json
     Assignments/<assignment-id>.json
     Tickets/<ticket-id>/
@@ -16,7 +17,7 @@ Studio/
       Assignments/<assignment-id>.json
 ```
 
-Use [SaveSetup](SaveSetup.md) for every Setup.json creation/update. Request-level assignments are PM intake and authorized helpers. Ticket assignments own state, worker identity, results and checkpoints. Ticket owns dependency IDs, ordered assignment IDs, acceptance and review count. Intake owns PM/owner decisions. Messages own AI-authored content, routing and handling state. Use stable IDs; Markdown links to the file plus JSON Pointer (e.g. `/assignmentOrder`); do not depend on editor-specific line anchors.
+Use [SaveSetup](SaveSetup.md) for every Setup.json creation/update. Request-level assignments are PM intake and authorized helpers. Ticket assignments own state, worker identity, results and checkpoints. Ticket owns dependency IDs, ordered assignment IDs, acceptance and review count. Intake owns PM/owner decisions. Messages own AI-authored content, routing and handling state. Approved specs and ticket documents retain canonical scope, design and evidence; do not duplicate operational state. Preserve decision authority, configured/observed settings and reviewer independence with actual evidence. Use stable IDs; Markdown links to the file plus JSON Pointer (e.g. `/assignmentOrder`); do not depend on editor-specific line anchors.
 
 Tools use bounded exclusive path locks and atomic replacement. Lock records expose path, owner, host, process, operation, timestamp. Use [List Locks](ListLocks.md) or inspect Locks/ for troubleshooting. Never clear a potentially active lock based on age alone; verify owning process stopped. Request-level locks serialize related record operations; dispatch reservation uses a global lock. Multiple files are not a transaction: a crash between writes requires reconciliation against observed state. Do not delete historical or pending evidence.
 

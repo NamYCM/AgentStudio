@@ -37,7 +37,3 @@ Before coding and implementation handoff, follow [Write Engineer Doc](../Workflo
 At session end, follow the [commit guide](../Workflows/Art.Engineering/commit-guide.md) before handing off your work. For an Orchestrator-assigned merge conflict, resolve the conflict and send result status back.
 
 Deliver code/configuration in normal source locations, implementation notes, changed files, reproducible verification and handoffs. Record evidence against acceptance criteria and identify regressions and unverified behavior.
-
-## Recorded assignment handoff
-
-For a recorded workflow assignment, follow [Worker communication](../Workflows/Orchestrator/spawn_sub_agent.md#worker-communication) for checkpoint, questions, results and independent verdicts. Keep qualitative role rules above. For standalone work retain the invoking assignment's handoff.

@@ -4,11 +4,11 @@ Run on explicit request or when an invoked Studio command needs initial setup. S
 
 ## 1. Resolve configuration
 
-1. Resolve studio root from this file, project root from the workspace/request, and document root using [Get document root](Workflows/Art.Engineering.Game-Design.Orchestrator.QA/Get-Document-Root.md).
-2. Read `<document-root>/Studio/Setup.json`. Preserve approved choices and unrelated records; resolve incompatible values before replacement. Use [SaveSetup](Tools/SaveSetup.md) for every Setup.json creation or update; do not hand-edit the record. Save partial state with status incomplete when a setup stage must stop before verification.
+1. Resolve studio root from this file, project root from the workspace/request, and document root using [DocumentRoot](Tools/CommonParameters/DocumentRoot.md).
+2. Read `<document-root>/Studio/Setup.json` if present; preserve approved choices and unrelated records. Resolve incompatible values before replacement.
 3. Check for the Git repository containing the project. If there is none, ask whether to use Git. On approval, initialize Git at the project root and stage the existing project files with normal ignore rules. Create and verify a commit with the exact message `Initial commit` before any Setup writes or installs. Use an empty baseline if there are no eligible files. On decline, continue Setup without Git operations.
 4. For a Git project, inspect staged, unstaged and untracked changes before Setup writes. Record which changes Setup owns so a retry can finish without including unrelated work.
-5. Verify README, workflow, all command files under `Commands/` and bundled links.
+5. Verify a usable Python 3.10+ interpreter for all Studio hosts (for example, `python --version` or `python3 --version`). Reuse an installed compatible interpreter; otherwise install a supported Python version with Setup authorization and verify the executable used for Studio tools. The tools use the standard library. If unavailable, report the blocker; do not run Python tools or claim Setup complete. Use [SaveSetup](Tools/SaveSetup.md) for every Setup.json creation/update after Python is available; never hand-edit it. Save partial status incomplete if a stage stops before verification. Verify README, workflow, all command files under `Commands/` and bundled links.
 6. Inspect actual host dispatch controls. Retain supported High/Medium/Low model + reasoning-effort mappings; ask only for missing or unsupported choices. Medium is the worker default. Keep the current Orchestrator model unchanged.
 7. If required controls are unavailable, leave setup incomplete and request a supported substitute. Perform bootstrap configuration directly until dispatch is available; then [use configured workers](Workflows/Orchestrator/spawn_sub_agent.md) and independent verification.
 
@@ -31,11 +31,11 @@ Only when the actual host is Codex, automatically follow [Codex event-driven set
    - `schemaVersion: 1`, `policyVersion: "agent-tiers-skills-v2"`, unique `revision`, actual `verifiedAtUtc`, authorization in `consentReference`.
    - Resolved `projectRoot`, `studioRoot`, `documentRoot`.
    - Exactly `High`, `Medium`, `Low` in `tiers`, each with approved `model` and `reasoningEffort`.
-   - `hostCapabilities`: host, supportedControls and evidence.
+   - `hostCapabilities`: host, supportedControls and evidence, including actual Python interpreter and version verification.
    - For Codex only, `codexEventWake`: consent, mode, state, actual host version/config scope and verification evidence or blocker under the [Codex extension](Extensions/Codex/README.md). Preserve existing choice unless explicitly revisited or known host controls change.
    - `skillSetup`: repository, installationMethod, installationLocation, installedRevision if exposed, allSkillsVerified, configurationPaths and setupSkillOutcome.
    - `status: "complete"` only after verification; otherwise `"incomplete"` with blockers.
-2. Independently verify roots, inventory, mappings, controls and skill configuration. Preserve historical installation metadata; old Studio forwarders do not satisfy the new skill dependency.
+2. Independently verify roots, inventory, Python runtime, mappings, controls and skill configuration. Preserve historical installation metadata; old Studio forwarders do not satisfy the new skill dependency.
 Existing records without `skillSetup` need one initial migration. Later commands validate core configuration without rechecking installed skills. Root, command or host-control changes refresh only affected configuration; skill maintenance requires explicit Setup.
 
 ## 4. Check for Unity setup

@@ -1,6 +1,6 @@
 # Relocate Tools
 
-Preview tool/guide relocation before writing. Run from any directory with Python 3.10+.
+Preview tool/guide relocation before writing. Run from any directory. Standalone maintenance: no AgentStudio Setup; a compatible Python interpreter is required only to execute the script.
 
 ```powershell
 python -B "<studio-root>/Tools/relocate_tools.py" --studio-root "<studio-root>"

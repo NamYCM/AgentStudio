@@ -22,12 +22,8 @@ Deliver criterion-by-criterion pass/fail findings, evidence links, reproduction 
 
 ### Review failures and escalation
 
-Record one failure on the ticket when independent review rejects a submitted attempt against an approved criterion. Record the failed criteria and [review evidence](../Templates/Evidence.md). An unverified result, host interruption or Engineering self-check uses none of this budget. Carry the count across fixes, reassignment and resume.
+Submit failed criteria and [review evidence](../Templates/Evidence.md) with the independent verdict. For recorded assignments, SubmitReview manages the review count and third-rejection pause automatically; never manually increment it. An unverified result, host interruption or Engineering self-check is not an independent rejection.
 
 ## Feature test guides
 
 After testing each feature, follow [Write QA Doc](../Workflows/QA/Write-QA-Doc.md). Maintain reusable procedures under `<resolved-document-root>/QADoc/` with a master index and feature hierarchy; keep results outside guides.
-
-## Recorded assignment handoff
-
-For a recorded workflow assignment, follow [Worker communication](../Workflows/Orchestrator/spawn_sub_agent.md#worker-communication) for checkpoint, questions, results and independent verdicts. Keep qualitative role rules above. For standalone work retain the invoking assignment's handoff.

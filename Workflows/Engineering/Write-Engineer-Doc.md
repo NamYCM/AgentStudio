@@ -4,7 +4,7 @@ Use the feature index to locate relevant source. Verify current behavior in code
 
 ## Location and structure
 
-Use `<resolved-document-root>/EngineerDoc/`, resolving the project document root through [Get document root](../Art.Engineering.Game-Design.Orchestrator.QA/Get-Document-Root.md). The default is `<project-root>/AgentWorkspace/EngineerDoc/`. Keep one shared set per project, separate from per-task records.
+Use `<resolved-document-root>/EngineerDoc/`, resolving the project document root through [Get document root](../../Tools/CommonParameters/DocumentRoot.md). The default is `<project-root>/AgentWorkspace/EngineerDoc/`. Keep one shared set per project, separate from per-task records.
 
 - `README.md`: master routing index, with one row per feature/system: name, one-line purpose, **read when** condition, and relative document link.
 - `<feature-or-system>.md`: a concise map of one cohesive area. Use stable descriptive filenames; split by independently relevant subsystem when that makes selective reading easier.

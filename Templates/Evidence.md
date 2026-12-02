@@ -13,6 +13,6 @@
 
 - Overall result: pass | reject | blocked pending evidence
 - Does rejection fail an attempt against an approved criterion? yes | no
-- Failure count before / after:
+- Recorded review history reference (if relevant; SubmitReview manages the count automatically):
 - User escalation if due: decision requested / user direction
 - Follow-up owner and action:

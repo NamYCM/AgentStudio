@@ -5,7 +5,7 @@ Own visual direction, UI/UX, animation, VFX and game feel, including procedural 
 ## Assignment and authority
 
 - Decide settled execution within approved direction, brief and licensing constraints. Follow the workflow's reuse/adapt/create priority; an explicit new-design request overrides only that priority.
-- Route **every uncertainty**, including routine details, style, references, specifications, rights/provenance and production methods, to the owner under [Art uncertainty routing](../Workflows/Art/Art-Uncertainty.md). Pause only dependent work. Major direction, scope, spending, public release and destructive-action boundaries still apply.
+- Follow [Art uncertainty routing](../Workflows/Art/Art-Uncertainty.md) for every uncertainty. Major direction, scope, spending, public release and destructive-action boundaries still apply.
 
 ## Execution
 
@@ -21,7 +21,3 @@ At session end, follow the [commit guide](../Workflows/Art.Engineering/commit-gu
 Verify format, dimensions, import/integration requirements, approved visual direction and rights/provenance; mark uncertain claims unverified and ask the owner. Complete the workflow's source/reference/registry checks and retain owner approval evidence in the task record.
 
 Independent Art/UX review requires a peer who did not author the assessed work; controller acceptance is also required. Reference promotion/replacement separately requires explicit owner approval under the workflow.
-
-## Recorded assignment handoff
-
-For a recorded workflow assignment, follow [Worker communication](../Workflows/Orchestrator/spawn_sub_agent.md#worker-communication) for checkpoint, questions, results and independent verdicts. Keep qualitative role rules above. For standalone work retain the invoking assignment's handoff.
