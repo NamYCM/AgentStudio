@@ -1,11 +1,7 @@
-# After Orchestrator dispatch
+# Native yield/wait
 
-Preserve pending intake questions and confirmed decisions in the recorded intake before yielding; update only changed state. On `YIELD` in verified Codex root normal mode, end your turn immediately with a brief non-completion status after dispatch (don't just use wait_agent, but turn off, the sub agent worker will wake you up later when necessary).
+Apply when the controller procedure reaches YIELD or directs waiting for a reply.
 
-- On a **handoff** during delivery, run [Get Next Action](../../Tools/Orchestrator/GetNextAction.md) and apply its action. A native notification is not itself acceptance.
-- For a **worker question or blocker**, resolve the specific dependency or relay the decision to its owner. For a requested change to PM’s assigned roles, follow HANDLE_EVENT in [Orchestrator](../../Roles/Orchestrator.md).
-- On a **new user instruction**, act within its scope and notify affected workers only when they need the change.
-- On a standalone assignment handoff, return to the invoking command’s requested output.
-- On an **explicit host failure**, follow [Recovery](Recovery-and-Handoffs.md) for the affected assignment.
-- After **routine progress**, ignore it and immediately yield again (or wait again in bounded mode), unless already handling a genuine event. After a bounded wait timeout, wait again. Silence alone never triggers a status request, file listing, diff inspection or liveness check.
-- On native wake use current task/session and process each received event once; do not restart Implement or PM intake. Explicit owner questions remain pending until answered.
+1. Preserve pending intake questions and confirmed decisions before yielding; update only changed state.
+2. In verified Codex root normal mode, end the turn immediately with a brief non-completion status. Do not call wait_agent or poll. On other hosts or without verified wake support, use bounded native waits. On a timeout, wait again; silence alone does not justify a status request, file listing, diff inspection or liveness check.
+3. On a native wake or user input, continue the matching trigger in [Orchestrator](../../Roles/Orchestrator.md) using the existing request/session. Process each event once. Standalone helpers return to their invoking command.

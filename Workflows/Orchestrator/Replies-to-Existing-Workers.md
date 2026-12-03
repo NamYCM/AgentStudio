@@ -1,6 +1,6 @@
 # Replies to existing workers
 
-1. Run [Get Reply Message](../../Tools/Orchestrator/GetReplyMessage.md) with the original message ID and meaningful reply/owner answer. For intake save the numbered answer in [Record Intake](../../Tools/Orchestrator.Project-Manager/RecordIntake.md) before delivery.
-2. Send the generated notification to the actual existing native worker. Skip planner/spawn-slot checks. On delivery failure reconcile message and worker state before retrying.
-3. After verified delivery use [Get Message](../../Tools/AllRole/GetMessage.md) to mark the original handled; clear the intake answer awaiting delivery if applicable. The receiver reads the reply and marks it handled after applying.
-4. Handle independent actionable events if any; otherwise yield or wait using [post-dispatch waiting](After-Orchestrator-Dispatch.md).
+1. For intake, run [RecordIntake](../../Tools/Orchestrator.Project-Manager/RecordIntake.md) to save the complete owner answer before delivery, with its original message ID and answerAwaitingDelivery. Record actual owner confirmation and internal decisions when applicable. Do not infer unanswered decisions.
+2. Run [GetReplyMessage](../../Tools/Orchestrator/GetReplyMessage.md) with the original message ID and meaningful internal reply or exact owner answer. Send the returned notification to the existing native worker, without planner/spawn-slot checks. On delivery failure reconcile message and worker state before retrying.
+3. After verified delivery, run [GetMessage](../../Tools/AllRole/GetMessage.md) with handled: true for the original message. For intake, clear outstandingQuestion and answerAwaitingDelivery with RecordIntake after verified delivery; preserve the saved decisions. The receiver reads the reply and marks it handled after applying.
+4. If invoked during HANDLE_EVENT, return to that procedure. Otherwise handle independent actionable events through [Next Action](../../Roles/Orchestrator.md#6-next-action) if any; else follow [native yield/wait](After-Orchestrator-Dispatch.md).

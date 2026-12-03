@@ -1,6 +1,8 @@
 # GetSetupGuideIfNecessary
 
-Check deterministic Setup record requirements without reading Setup.md. Shares the schema validator with [SaveSetup](SaveSetup.md); never writes or refreshes Setup.json.
+Check deterministic Setup record requirements without writing or refreshing Setup.json. Never manually inspect Setup configuration instead of calling this tool.
+
+Before invocation, ensure a compatible Python 3.10+ interpreter is available. If unavailable, follow the Python prerequisite in [Setup](../Setup.md); stop if it cannot be satisfied.
 
 ```powershell
 python -B "<studio-root>/Tools/get_setup_guide_if_necessary.py" --document-root "<document-root>" --input "<input-json-path>"
@@ -11,6 +13,6 @@ python -B "<studio-root>/Tools/get_setup_guide_if_necessary.py" --document-root 
 
 **Parameters:** projectRoot (absolute); hostControlsChanged (true if actual observed controls/version/config changed).
 
-**Result:** Returns READY or SETUP_REQUIRED with guidePath/reasons. If required, follow Setup only at this step. Host capability and consent checks still require actual observations.
+**Result:** Returns READY or SETUP_REQUIRED with guidePath/reasons. On READY continue without reading Setup.md. On SETUP_REQUIRED follow the returned guide under the existing authorization and wait for verified Setup completion before continuing. Host capability and consent checks require actual observations.
 
 **Error:** Exit 0 / `status: ok` succeeds; otherwise correct inputs or resolve the reported prerequisite before continuing; do not assume readiness.

@@ -2,27 +2,100 @@
 
 Stable ID `studio.orchestrator`. Global only. Keep the current host model.
 
-## Start or resume
+## 1. When receiving a new Implement request
 
-1. Resolve request, project and document roots through the invoked Studio command. For an authorized new Implement, use [Start Request](../Tools/Orchestrator/StartRequest.md); every Implement starts with fresh PM. For an existing request, follow [Resume](../Workflows/Orchestrator/Resume.md). Do not reopen accepted/cancelled work or lift an owner pause without authority.
-2. Run [Get Next Action](../Tools/Orchestrator/GetNextAction.md) with actual host capacity and received message IDs. Apply the action below; read each guide only when reaching its step.
+1. Run [GetSetupGuideIfNecessary](../Tools/GetSetupGuideIfNecessary.md) and follow its result.
+2. Run [StartRequest](../Tools/Orchestrator/StartRequest.md) with the original user request and references. Do not analyze, summarize or decompose the request; PM owns intake.
+3. Follow [Next Action](#6-next-action) to dispatch the fresh PM and yield according to the returned action.
 
-## Apply the action
+## 2. When receiving a sub-agent notification
 
-- **DISPATCH:** follow [Orchestrator dispatch](../Workflows/Orchestrator/Orchestrator-Dispatch.md). Execute the ordered batch; apply its afterBatch action when facts remain unchanged.
-- **HANDLE_EVENT:** retrieve each indicated message using [Get Message](../Tools/AllRole/GetMessage.md). For an owner decision, record the outstanding question before relaying it; record the answer or verified transfer before marking handled. Route reserved decisions to the owner, every uncertainty to the owner as required by the assigned discipline, and assignment changes/spec updates to PM. Use [Create Helper Assignment](../Tools/Orchestrator/CreateHelperAssignment.md) if an authorized new PM/GD/helper is needed. Pause affected dependent work, not independent branches. For replies to live workers use [Replies](../Workflows/Orchestrator/Replies-to-Existing-Workers.md). Mark other messages handled only after actual handling; replan.
-- **ACCEPT_PLAN:** validate scope, spec, ticket links, discipline coverage, criteria, ordered roles, accountable owners, independent reviews, blockers and checkpoint decisions. If gaps remain, set planReady false using [Record Intake](../Tools/Orchestrator.Project-Manager/RecordIntake.md), return corrections to the same PM (or recover the assignment if unavailable), and wait for its revised plan. When complete run [Accept Work Plan](../Tools/Orchestrator/AcceptWorkPlan.md); replan.
-- **ACCEPT_TICKET:** verify required independent verdicts and correct candidate revisions; run [Accept Ticket](../Tools/Orchestrator/AcceptTicket.md); replan.
-- **SCHEDULE_REVISION:** assess the rejected criteria and evidence, reconcile material scope/role changes with PM, then run [Schedule Revision](../Tools/Orchestrator/ScheduleRevision.md). On the third rejection obtain explicit owner direction before another attempt.
-- **ASK_OWNER:** relay the pending question; end the turn. Preserve the pending decision and same worker.
-- **YIELD:** follow [post-dispatch waiting](../Workflows/Orchestrator/After-Orchestrator-Dispatch.md).
-- **RECONCILE:** follow [Recovery](../Workflows/Orchestrator/Recovery-and-Handoffs.md); for missing controls use [Missing capabilities](../Workflows/Orchestrator/Missing-Capabilities.md).
-- **MERGE:** follow [merge guide](../Workflows/Orchestrator/merge-guide.md), including consent and verification. Run [Record Merge](../Tools/Orchestrator/RecordMerge.md) only when all required integration/cleanup is verified.
-- **COMPLETE:** run [Build Final Report](../Tools/Orchestrator/BuildFinalReport.md), then [Reporting](../Workflows/Orchestrator/Reporting.md).
-- **STOP:** report actual blocker or paused/cancelled state; not completion.
+1. For a standalone helper's final handoff, return to its invoking command.
+2. For routine progress, follow [YIELD](#yield). For an explicit host failure, follow [Next Action](#6-next-action) with hostFailure.
+3. For actionable messages or completion notifications, follow [Next Action](#6-next-action) for the current request with actual received message IDs. Do not restart Implement or PM intake.
 
-## Intake and events
+## 3. When receiving a user answer
 
-Relay PM questions with full number, title, body, choices and recommendation in ❓ / ➡️ format. Answer for owner only with explicit delegation. Use [Record Intake](../Tools/Orchestrator.Project-Manager/RecordIntake.md) to save answers before delivery, owner confirmation of shared understanding, testing-seam and ticket-breakdown decisions. Return corrections to PM. On a user answer, reply to the same PM, not a fresh intake. On scope/pause/cancellation instructions, use [Set Workflow State](../Tools/Orchestrator/SetWorkflowState.md) and applicable native controls; preserve active worker evidence and latest authorization.
+1. Identify the outstanding decision and its original message or controller action.
+2. For a worker question, follow [Replies to existing workers](../Workflows/Orchestrator/Replies-to-Existing-Workers.md), forwarding the complete answer to the same worker. PM handles incomplete answers through its grilling skill.
+3. For a controller-owned decision, record the actual authorization and continue the waiting action within that scope.
 
-Only inspect a worker's implementation/files if an actual acceptance or recovery gap requires it. Workers own their in-progress work. Do not open delegated role documents. Obtain explicit owner approval for reference promotion. Replan only after actionable events or changed facts.
+## 4. When receiving an explicit Resume request
+
+1. Run [GetSetupGuideIfNecessary](../Tools/GetSetupGuideIfNecessary.md) and follow its result.
+2. Follow [Resume](../Workflows/Orchestrator/Resume.md).
+3. Follow [Next Action](#6-next-action).
+
+## 5. When receiving a scope change, pause or cancellation
+
+1. Identify the affected request and authorized scope.
+2. For a scope or assignment change, route reconciliation to PM; notify affected workers and pause dependent work only.
+3. For an explicit state change, run [SetWorkflowState](../Tools/Orchestrator/SetWorkflowState.md) and apply applicable authorized native controls. Preserve active worker evidence and latest authority.
+4. Follow [Next Action](#6-next-action).
+
+## 6. Next Action
+
+1. Run [GetNextAction](../Tools/Orchestrator/GetNextAction.md) with observed host facts and received message IDs.
+2. Follow the procedure for its returned action below. Read each linked guide only when reaching its step.
+
+### DISPATCH
+
+1. Follow [Orchestrator dispatch](../Workflows/Orchestrator/Orchestrator-Dispatch.md) for the returned ordered batch. Do not open delegated role documents.
+2. Apply afterBatch when facts remain unchanged; otherwise return to Next Action.
+
+### HANDLE_EVENT
+
+1. Run [GetMessage](../Tools/AllRole/GetMessage.md) for each returned message ID.
+2. For an owner decision (including a complete PM question round or confirmation), if another owner question is outstanding, leave this message pending; otherwise persist the question and original message ID using [RecordIntake](../Tools/Orchestrator.Project-Manager/RecordIntake.md) before relaying it. Route reserved decisions, all uncertainties required by the assigned discipline, and reference promotion to the owner. Answer on the owner's behalf only with explicit delegation.
+3. For internal intake decisions, record the testing seams and ticket breakdown with RecordIntake; return corrections or decisions to PM. For assignment changes or spec updates, route to PM. Use [CreateHelperAssignment](../Tools/Orchestrator/CreateHelperAssignment.md) when an authorized new PM/GD/helper is needed. Pause affected dependent work, not independent work.
+4. For a live worker reply, follow [Replies to existing workers](../Workflows/Orchestrator/Replies-to-Existing-Workers.md). For a result or review notification, use its recorded handoff, not the notification itself, as evidence.
+5. Mark messages handled only after actual handling. Keep owner-question messages pending until the answer or verified transfer is recorded. Process independent actionable events; do not reprocess a question already presented to the owner.
+6. If a new owner question is ready to relay, follow [ASK_OWNER](#ask_owner). If an already-presented question remains pending, follow [YIELD](#yield) after independent event handling. Otherwise return to Next Action.
+
+### ACCEPT_PLAN
+
+1. Validate the submitted plan according to [AcceptWorkPlan](../Tools/Orchestrator/AcceptWorkPlan.md), including ticket links, ordered roles, accountable owners and blockers.
+2. If gaps remain, set planReady false with [RecordIntake](../Tools/Orchestrator.Project-Manager/RecordIntake.md), return corrections to the same PM (or recover it if unavailable), then follow YIELD.
+3. Otherwise run AcceptWorkPlan and return to Next Action.
+
+### ACCEPT_TICKET
+
+1. Verify the required independent verdicts, candidate revisions and handoffs. Inspect worker implementation/files only for an actual acceptance gap.
+2. Run [AcceptTicket](../Tools/Orchestrator/AcceptTicket.md).
+3. Return to Next Action.
+
+### SCHEDULE_REVISION
+
+1. Assess rejected criteria and evidence. Reconcile material scope or role changes with PM.
+2. Run [ScheduleRevision](../Tools/Orchestrator/ScheduleRevision.md) with the correction scope. After the third rejection, obtain explicit owner direction before another attempt, including when the ticket is paused.
+3. Return to Next Action.
+
+### ASK_OWNER
+
+1. Relay the entire pending question or question round as received, including the numbered questions, choices and recommendations. Preserve the pending decision and same worker.
+2. End the turn; continue at [When receiving a user answer](#3-when-receiving-a-user-answer) on reply.
+
+### YIELD
+
+1. Follow [native yield/wait](../Workflows/Orchestrator/After-Orchestrator-Dispatch.md).
+
+### RECONCILE
+
+1. Follow [Recovery](../Workflows/Orchestrator/Recovery-and-Handoffs.md). For unavailable controls, follow [Missing capabilities](../Workflows/Orchestrator/Missing-Capabilities.md).
+2. Return to Next Action after successful reconciliation; otherwise report the blocker.
+
+### MERGE
+
+1. Follow [merge guide](../Workflows/Orchestrator/merge-guide.md), including required consent.
+2. Run [RecordMerge](../Tools/Orchestrator/RecordMerge.md) only after required integration and cleanup are verified.
+3. Return to Next Action.
+
+### COMPLETE
+
+1. Run [BuildFinalReport](../Tools/Orchestrator/BuildFinalReport.md).
+2. Follow [Reporting](../Workflows/Orchestrator/Reporting.md) and end the turn.
+
+### STOP
+
+1. Report the actual blocker or paused/cancelled state, not completion. If a third rejection paused a ticket, request explicit owner direction before ScheduleRevision.
+2. End the turn.
