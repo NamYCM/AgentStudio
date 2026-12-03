@@ -1,6 +1,6 @@
 # Spawn a sub-agent
 
-For a recorded workflow assignment, use [Orchestrator dispatch](Orchestrator-Dispatch.md). For setup/bootstrap, standalone maintenance and nested helpers without a recorded workflow assignment, use the standalone instructions below.
+For a recorded workflow assignment, use [Orchestrator dispatch](../../Tools/ActionGuide/Orchestrator/Dispatch.md). For setup/bootstrap, standalone maintenance and nested helpers without a recorded workflow assignment, use the standalone instructions below.
 
 ## Standalone helpers
 
@@ -12,16 +12,16 @@ For a recorded workflow assignment, use [Orchestrator dispatch](Orchestrator-Dis
    - **Fresh PM intake** — Use no-history dispatch. Supply only the current request, required instructions, roots/configuration and relevant source references. If isolation is unavailable, block affected intake.
    - **New delivery or review** — Use fresh context. Pass the ticket, roots, candidate or prerequisite handoff, relevant sources and assignment-specific changes.
    - **Recovery replacement** — Pass the saved assignment and reconciled state.
-4. Pass a pointer to **Standalone worker communication** in this document. Nested parents use bounded native waits for their children. A standalone helper’s parent owns the result, maintains independence and routes reserved decisions to the owner. On interrupted work follow [Recovery](Recovery-and-Handoffs.md).
+4. Pass a pointer to **Standalone worker communication** in this document. Nested parents use bounded native waits for their children. A standalone helper’s parent owns the result, maintains independence and routes reserved decisions to the owner. On interrupted work follow [Recovery](../../Tools/ActionGuide/Orchestrator/Reconcile.md).
 
 ## Worker communication
 
 Every recorded worker receives this section in its generated spawn message; these instructions apply regardless of discipline. Do not duplicate the entry point in individual role rules.
 
 1. Run [Get Assignment](../../Tools/AllRole/GetAssignment.md) before performing role work to obtain the task and applicable request or ticket inputs. Read only applicable sources. Record paths actually read in the checkpoint or result. Missing or conflicting required rules block affected work.
-2. Perform the assigned role workflow. At meaningful saved boundaries run [Save Checkpoint](../../Tools/AllRole/SaveCheckpoint.md); do not spend separate turns on routine progress.
+2. If Get Assignment returns guidePath, follow that guide relative to the Studio root; otherwise perform the assigned role workflow. At meaningful saved boundaries run [Save Checkpoint](../../Tools/AllRole/SaveCheckpoint.md); do not spend separate turns on routine progress.
 3. If a blocker/decision forces a pause, run [Report Blocker](../../Tools/AllRole/ReportBlocker.md) or [Create Message](../../Tools/AllRole/CreateMessage.md) with meaningful content and evidence. For role change use [Request Assignment Change](../../Tools/AllRole/RequestAssignmentChange.md). Send the returned notification to the parent using native messaging. Pause only dependent work. When a reply arrives run [Get Message](../../Tools/AllRole/GetMessage.md), apply the answer and mark handled.
-4. On completion run [Submit Result](../../Tools/AllRole/SubmitResult.md), or [Submit Review](../../Tools/AllRole/SubmitReview.md) when the retrieved assignment has review: true. PM initial plan uses SubmitWorkPlan in its own role instructions instead. Return the generated notification as the native final response. Do not reproduce detailed records in chat.
+4. On completion run [Submit Result](../../Tools/AllRole/SubmitResult.md), or [Submit Review](../../Tools/AllRole/SubmitReview.md) when the retrieved assignment has review: true. When the selected procedure already submits the result or plan, do not submit it again. Return the generated notification as the native final response. Do not reproduce detailed records in chat.
 
 ## Standalone worker communication
 

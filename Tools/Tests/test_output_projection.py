@@ -17,17 +17,18 @@ class OutputTests(unittest.TestCase):
     def test_action_specific_outputs(self):
         f = self.fixture
         f.plan(second=True)
-        self.assertEqual(f.action(), {"status": "ok", "action": "DISPATCH",
-                                     "dispatch": ["E1"], "afterBatch": "YIELD"})
+        self.assertEqual(f.action(), {"status": "ok", "action": "DISPATCH", "guidePath": "Tools/ActionGuide/Orchestrator/Dispatch.md",
+                                     "dispatch": ["E1"], "afterBatch": "YIELD",
+                                     "afterBatchGuidePath": "Tools/ActionGuide/Orchestrator/Yield.md"})
         f.dispatch("E1")
-        self.assertEqual(f.action(), {"status": "ok", "action": "YIELD"})
-        self.assertEqual(f.action(ownerQuestionPending=True), {"status": "ok", "action": "ASK_OWNER"})
-        self.assertEqual(f.action(hostFailure=True), {"status": "ok", "action": "RECONCILE",
+        self.assertEqual(f.action(), {"status": "ok", "action": "YIELD", "guidePath": "Tools/ActionGuide/Orchestrator/Yield.md"})
+        self.assertEqual(f.action(ownerQuestionPending=True), {"status": "ok", "action": "ASK_OWNER", "guidePath": "Tools/ActionGuide/Orchestrator/AskOwner.md"})
+        self.assertEqual(f.action(hostFailure=True), {"status": "ok", "action": "RECONCILE", "guidePath": "Tools/ActionGuide/Orchestrator/Reconcile.md",
                                                      "reason": "Explicit unresolved host failure"})
         f.complete("E1")
         f.dispatch("Q1")
         f.review("Q1", "PASS")
-        self.assertEqual(f.action(), {"status": "ok", "action": "ACCEPT_TICKET", "ticketId": "T1"})
+        self.assertEqual(f.action(), {"status": "ok", "action": "ACCEPT_TICKET", "guidePath": "Tools/ActionGuide/Orchestrator/AcceptTicket.md", "ticketId": "T1"})
 
     def test_message_and_acknowledgment_contracts(self):
         f = self.fixture
@@ -37,7 +38,7 @@ class OutputTests(unittest.TestCase):
                             content="Full question", recommendation="Yes", blocking=True)
         self.assertEqual(set(created), {"status", "message"})
         mid = created["message"].split(" | ", 1)[1]
-        self.assertEqual(f.action(), {"status": "ok", "action": "HANDLE_EVENT", "messageIds": [mid]})
+        self.assertEqual(f.action(), {"status": "ok", "action": "HANDLE_EVENT", "guidePath": "Tools/ActionGuide/Orchestrator/HandleEvent.md", "messageIds": [mid]})
         self.assertEqual(self.call("get_message", messageId=mid), {
             "status": "ok", "message": {"senderAssignmentId": "PM-INITIAL",
                 "targetRole": "studio.orchestrator", "type": "QUESTION", "content": "Full question",
@@ -72,7 +73,7 @@ class OutputTests(unittest.TestCase):
         f.review("Q1", "PASS")
         self.assertEqual(self.call("accept_ticket", ticketId="T1", evidence="review.md"), ack)
         self.assertEqual(self.call("set_workflow_state", state="paused", reason="Owner pause"), ack)
-        self.assertEqual(f.action(), {"status": "ok", "action": "STOP", "reason": "Owner pause"})
+        self.assertEqual(f.action(), {"status": "ok", "action": "STOP", "guidePath": "Tools/ActionGuide/Orchestrator/Stop.md", "reason": "Owner pause"})
 
     def test_report_preserves_unresolved_rejection_then_omits_resolved_revision(self):
         f = self.fixture
@@ -121,7 +122,8 @@ class OutputTests(unittest.TestCase):
                     "afterBatch": "YIELD", "slots": 3, "deferred": [{"id": "B", "reason": "capacity"}]}
         expected = dict(internal)
         self.assertEqual(public_output("get_next_action", {}, internal),
-                         {"status": "ok", "action": "DISPATCH", "dispatch": ["A"], "afterBatch": "YIELD"})
+                         {"status": "ok", "action": "DISPATCH", "guidePath": "Tools/ActionGuide/Orchestrator/Dispatch.md", "dispatch": ["A"], "afterBatch": "YIELD",
+                          "afterBatchGuidePath": "Tools/ActionGuide/Orchestrator/Yield.md"})
         self.assertEqual(internal, expected)
         error = {"status": "error", "message": "Actual error"}
         self.assertEqual(public_output("register_agent", {}, error), error)

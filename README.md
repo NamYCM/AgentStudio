@@ -17,4 +17,4 @@ Copy the whole Studio folder, including `Commands/`, for reuse. Project outputs 
 
 ## Workflow engine
 
-Python 3.10+ (standard library). See [JSON record layout](Tools/WorkflowRecords.md) for database hierarchy, ownership and lock recovery. Agents follow tool guides instead of reading source. Native host tools still spawn, send messages and wait. Run the [verification guide](Tools/WorkflowEngineTests.md) after package changes.
+Python 3.10+ (standard library). See [JSON record layout](Tools/WorkflowRecords.md) for database hierarchy, ownership and lock recovery. Agents follow tool guides instead of reading source. Python-selected procedures are under `Tools/ActionGuide/<RoleName>/`; the runtime and relocation scanner share `Tools/Core/action_guides.py`. Native host tools still spawn, send messages and wait. Run the [verification guide](Tools/WorkflowEngineTests.md) after package changes.

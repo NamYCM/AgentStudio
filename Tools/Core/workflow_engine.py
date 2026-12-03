@@ -4,6 +4,7 @@ import json
 import sys
 from json_store import Store, identifier, new_id, now, read
 from role_registry import ROLES, role_id
+from action_guides import assignment_guide
 from history_recorder import HistoryRecorder
 from output_projection import public_output
 from setup_record import TIERS, save_setup, setup_errors
@@ -386,6 +387,9 @@ class Engine:
                                       if last.get(key) is not None and last[key] != ""}
         req = read(self.store.request(r))
         output = result(assignment=assignment, recordPath=str(p))
+        guide = assignment_guide(a)
+        if guide is not None:
+            output["guidePath"] = guide
         if req.get("specPath"):
             output["specPath"] = req["specPath"]
         if ticket is None:

@@ -5,6 +5,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import sys
+from Core.action_guides import guides_for_role
 
 LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\n]+)\)")
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,7 +74,7 @@ def reachability(root, texts):
             reached.setdefault(path, set()).add(name)
             # A tool guide is a leaf for role usage. Its operational dependencies
             # do not imply that the invoking role should read another role.
-            if path.startswith("Tools/"):
+            if path.startswith("Tools/") and not path.startswith("Tools/ActionGuide/"):
                 return
             body = section(texts[path], fragment)
             if path.endswith("/spawn_sub_agent.md") and name == "Orchestrator" and not fragment:
@@ -85,6 +86,9 @@ def reachability(root, texts):
                         continue
                     visit(dest, frag)
         visit(role)
+        # Runtime-selected guides are conditional role dependencies, not movable tool pairs.
+        for guide in guides_for_role(name):
+            visit(guide)
         # The generated recorded-worker spawn payload supplies this section
         # independently of role Markdown links. Count it for worker roles.
         if name != "Orchestrator":
@@ -118,7 +122,7 @@ def preview(root, overrides=None):
         if not owners <= roles:
             raise ValueError("Unknown role in override for " + key)
         usage[key] = sorted(owners)
-        if entry.get("pinned"):
+        if entry.get("pinned") or guide.startswith("Tools/ActionGuide/") or script.startswith("Tools/ActionGuide/"):
             continue
         folder = "Tools/" + ("AllRole/" if owners == roles and roles else ".".join(sorted(owners)) + "/" if owners else "")
         for old in (guide, script):

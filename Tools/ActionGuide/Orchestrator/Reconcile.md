@@ -1,0 +1,5 @@
+# Recovery and handoffs
+
+Use [Get Status](../../GetStatus.md) and the relevant [Get Assignment Recovery](../../Orchestrator/GetAssignmentRecovery.md) worker identity/state/checkpoint. Verify old worker/process liveness and pending operations before replay or replacement. Preserve approved sources, authored artifacts, accountable owner, review failures and pending decisions. Reconstruct missing handoffs from actual evidence; label unknowns. Reuse an available worker; otherwise run [Recover Assignment](../../Orchestrator/RecoverAssignment.md) with verified stopped/unavailable evidence and dispatch the same assignment. Do not infer stopped from silence. Host failures are interruptions, not product review failures. If controls remain unavailable, record blocker and stop retries; never claim success without evidence.
+
+For unavailable controls follow [Missing capabilities](../../../Workflows/Orchestrator/Missing-Capabilities.md). For a returned RECONCILE action, return to [Next Action](../../../Roles/Orchestrator.md#6-next-action) after successful reconciliation; otherwise report the blocker. When called by another procedure, return to that caller.

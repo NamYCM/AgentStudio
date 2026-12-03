@@ -1,0 +1,8 @@
+# HANDLE_EVENT
+
+1. Run [GetMessage](../../AllRole/GetMessage.md) for each returned message ID.
+2. For an owner decision (including a complete PM question round or confirmation), if another owner question is outstanding, leave this message pending; otherwise persist the question and original message ID using [RecordIntake](../../Orchestrator.Project-Manager/RecordIntake.md) before relaying it. Route reserved decisions, all uncertainties required by the assigned discipline, and reference promotion to the owner. Answer on the owner's behalf only with explicit delegation.
+3. For internal intake decisions, record the testing seams and ticket breakdown with RecordIntake; return corrections or decisions to PM. For assignment changes or spec updates, route to PM. Use [CreateHelperAssignment](../../Orchestrator/CreateHelperAssignment.md) when an authorized new PM/GD/helper is needed. Pause affected dependent work, not independent work.
+4. For a live worker reply, follow [Replies to existing workers](../../../Workflows/Orchestrator/Replies-to-Existing-Workers.md). For a result or review notification, use its recorded handoff, not the notification itself, as evidence.
+5. Mark messages handled only after actual handling. Keep owner-question messages pending until the answer or verified transfer is recorded. Process independent actionable events; do not reprocess a question already presented to the owner.
+6. If a new owner question is ready to relay, follow [ASK_OWNER](AskOwner.md). If an already-presented question remains pending, follow [YIELD](Yield.md) after independent event handling. Otherwise return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).

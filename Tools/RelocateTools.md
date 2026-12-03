@@ -6,7 +6,7 @@ Preview tool/guide relocation before writing. Run from any directory. Standalone
 python -B "<studio-root>/Tools/relocate_tools.py" --studio-root "<studio-root>"
 ```
 
-The JSON result contains `moves`, `usage` (actual role stems inferred from links), and `overrides`. Review conditional reads, delegation boundaries, role extensions and non-link references against the current repository. If inference misses/overcounts actual role use, create a UTF-8 JSON object mapping tool IDs to exact role stems (empty array for no roles) and supply `--overrides "<path>"`. Pinned legacy tools retain their location until their imports/test contracts are made portable. Internal modules are not exposed tools.
+The JSON result contains `moves`, `usage` (actual role stems inferred from links), and `overrides`. Review conditional reads, delegation boundaries, role extensions and non-link references against the current repository. The scanner traverses Python-selected action guides from the shared mapping; `Tools/ActionGuide/` is not relocated. If inference misses/overcounts actual role use, create a UTF-8 JSON object mapping tool IDs to exact role stems (empty array for no roles) and supply `--overrides "<path>"`. Pinned legacy tools retain their location until their imports/test contracts are made portable. Internal modules are not exposed tools.
 
 Save the complete reviewed preview JSON outside the package or in the authorized document root. Apply it with:
 

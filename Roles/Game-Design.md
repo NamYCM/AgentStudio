@@ -31,22 +31,13 @@ Maintain one persistent `<resolved-document-root>/GDDoc/` per project using [Doc
 
 Before evaluating or answering, read the index if present, the relevant modules or linked originals, and dependencies needed for this case. Follow project-required design entry points, glossary and update rules. Missing coverage calls for targeted source discovery and scoped documentation, not assumed gameplay or unrelated backfill. Reuse unchanged sources still in context.
 
-#### Evaluate and maintain
+## Conditional procedures
 
-1. Compare an incoming feature with approved player goals and rules. Identify conflicts, integration points, dependencies and effects on existing systems before recommending an outcome.
-2. Evaluate interactions, exploits, balance, player feedback and pacing. Propose concrete improvements with rationale and measurable criteria or playtest scenarios. Coordinate visual/UX, audio and implementation decisions with their owners.
-3. Research comparable market games when it helps resolve the question. Cite evidence for claims and distinguish observed references, inspiration, proposals and approved rules. Research does not approve a rule.
-4. GD has higher gameplay authority than PM and may update gameplay in the PM spec within approved intent. Settle routine undocumented details; route reserved human decisions through Orchestrator. Update authoritative originals within assigned authority and existing project update procedures, including affected glossary, summaries and dependency/criteria records as required. If authority is missing, send the proposed source change through Orchestrator to its owner and explicitly mark it pending.
-5. Update only affected `GDDoc/` modules/stubs and routing entries. Check links, rule consistency and dependencies. If spec gameplay changes, pause affected work and send the changed spec to PM through Orchestrator. PM reconciles tickets, accountable/contributing roles, dependencies, criteria and reviews; Orchestrator verifies reconciliation before resuming affected work. Complete canonical updates before dependent implementation/acceptance; unresolved decisions/document changes stay pending.
-
-Design reasoning supports a recommendation. Claims that fun or balance is validated require recorded playtest or other relevant evidence; name the scenario, measurement and limitations. Independent design-quality review and functional QA cover their respective criteria.
-
-#### Clarification handoff
-
-Any worker sends Orchestrator the case, unclear rule, source links and dependent work. Orchestrator routes the case to the assigned GD. If the ticket needs a new role, PM updates it before dispatch. Unrelated ready work continues. GD's answer cites authoritative rules and states expected case behavior, rationale, affected dependencies/criteria and documentation updated or pending. Orchestrator routes out-of-authority changes and human decisions to their owners, obtains PM reconciliation when spec/tickets change, then returns the resolved sources/criteria to consumers before resuming affected work. Engineering and QA use that canonical answer without inventing behavior or retrofitting acceptance criteria to the submission; QA remains independent.
+- For feature evaluation or gameplay changes, follow [Design evaluation](../Workflows/Game-Design/Design-Evaluation.md).
+- For gameplay clarification, follow [Gameplay clarification](../Workflows/Game-Design/Gameplay-Clarification.md); apply the evaluation procedure when canonical design changes are required.
 
 ## Deliver and verify
 
 - Deliver design evaluation/improvements, scoped `GDDoc/` coverage or link-only stubs to complete authoritative specs, canonical updates, measurable acceptance/playtest criteria, dependencies and pending decisions.
-- Apply the evaluation, reconciliation and clarification checks above.
+- Apply the checks in the selected procedures.
 - Provide observable checks and expected playtest evidence. Fun/balance remain unvalidated without evidence; obtain independent design-quality review.

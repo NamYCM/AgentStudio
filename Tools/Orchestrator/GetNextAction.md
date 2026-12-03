@@ -11,6 +11,6 @@ python -B "<studio-root>/Tools/Orchestrator/get_next_action.py" --document-root 
 
 **Parameters:** requestId; hostFreeSlots (observed additional slots, integer including 0); hostActiveWorkerIds (optional actual active IDs including nested workers); eventMessageIds (optional IDs from actual native notifications); hostFailure (boolean); ownerQuestionPending (boolean).
 
-**Result:** DISPATCH: ordered dispatch assignment IDs, afterBatch; HANDLE_EVENT: messageIds; ACCEPT_TICKET and SCHEDULE_REVISION: ticketId; STOP: reason and deferred candidates when available; RECONCILE: reason when available; ACCEPT_PLAN, MERGE, ASK_OWNER, YIELD, COMPLETE: action only. Never infer host capacity from silence. Apply the controller steps.
+**Result:** action and guidePath (relative to Studio root). DISPATCH also returns ordered dispatch assignment IDs, afterBatch and afterBatchGuidePath. HANDLE_EVENT returns messageIds; ACCEPT_TICKET and SCHEDULE_REVISION return ticketId; STOP and RECONCILE include reason/deferred candidates when available. Follow the returned guidePath with this result; after dispatch follow afterBatchGuidePath when facts remain unchanged. Never infer host capacity from silence.
 
 **Error:** Exit 0 / `status: ok` succeeds; otherwise correct observed inputs or reconcile recorded state before replanning.

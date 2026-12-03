@@ -1,5 +1,7 @@
 """Agent-facing output contracts. Internal results are recorded before projection."""
 
+from action_guides import action_guide
+
 ACK_ONLY = {
     "register_agent", "update_assignment", "remove_assignment", "update_ticket",
     "update_ticket_dependencies", "accept_ticket", "set_workflow_state",
@@ -21,7 +23,7 @@ def select(data, fields):
 
 def next_action(output):
     action = output["action"]
-    response = {"status": "ok", "action": action}
+    response = {"status": "ok", "action": action, "guidePath": action_guide(action)}
     fields = {
         "DISPATCH": ("dispatch", "afterBatch"),
         "HANDLE_EVENT": ("messageIds",),
@@ -31,6 +33,8 @@ def next_action(output):
         "RECONCILE": ("reason",),
     }
     response.update(select(output, fields.get(action, ())))
+    if action == "DISPATCH" and "afterBatch" in response:
+        response["afterBatchGuidePath"] = action_guide(response["afterBatch"])
     if action == "STOP" and "reason" not in response:
         response["reason"] = "No eligible dispatch or active worker"
     return response

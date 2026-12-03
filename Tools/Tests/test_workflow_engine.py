@@ -179,7 +179,8 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(output["request"], "Build inventory")
         self.assertEqual(output["references"], ["Design.md"])
         self.assertEqual(output["assignment"], {"id": "PM-INITIAL", "task": "Perform PM intake"})
-        self.assertEqual(set(output), {"status", "assignment", "recordPath", "request", "references"})
+        self.assertEqual(set(output), {"status", "assignment", "recordPath", "request", "references", "guidePath"})
+        self.assertEqual(output["guidePath"], "Tools/ActionGuide/Project-Manager/Intake.md")
         self.assertEqual(read(self.store.find_assignment(self.request, "PM-INITIAL"))["role"],
                          "production.project-manager")
 

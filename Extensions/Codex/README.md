@@ -19,4 +19,4 @@ Fresh root normal/default-mode session, no active goal/auto-continuation or inco
 
 ## Production
 
-Follow the trigger-driven [Orchestrator](../../Roles/Orchestrator.md). For YIELD, use [native yield/wait](../../Workflows/Orchestrator/After-Orchestrator-Dispatch.md). For interrupted work after host shutdown, invoke Resume.
+Follow the trigger-driven [Orchestrator](../../Roles/Orchestrator.md). For YIELD, use [native yield/wait](../../Tools/ActionGuide/Orchestrator/Yield.md). For interrupted work after host shutdown, invoke Resume.
