@@ -3,7 +3,7 @@
 Record a worker blocker for controller routing.
 
 ```powershell
-python -B "<studio-root>/Tools/AllRole/report_blocker.py" --document-root "<document-root>" --input "<input-json-path>"
+python -B "<studio-root>/Tools/AllWorker/report_blocker.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
 
 - `--document-root`: [DocumentRoot](../CommonParameters/DocumentRoot.md).

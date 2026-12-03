@@ -43,6 +43,13 @@ class ActionGuideTests(unittest.TestCase):
         for path in PM_GUIDES.values():
             self.assertTrue((STUDIO / path).is_file())
 
+    def test_repository_tool_relocation_is_stable(self):
+        plan = preview(STUDIO)
+        self.assertEqual(plan["moves"], {})
+        self.assertEqual(plan["usage"]["get_next_action"], ["Orchestrator"])
+        self.assertEqual(plan["usage"]["record_intake"], ["Orchestrator"])
+        self.assertIn("Orchestrator", plan["usage"]["get_message"])
+
     def test_dynamic_dependencies_and_fixed_guides(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -3,7 +3,7 @@
 Store AI-authored communication and generate compact native notification.
 
 ```powershell
-python -B "<studio-root>/Tools/AllRole/create_message.py" --document-root "<document-root>" --input "<input-json-path>"
+python -B "<studio-root>/Tools/AllWorker/create_message.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
 
 - `--document-root`: [DocumentRoot](../CommonParameters/DocumentRoot.md).

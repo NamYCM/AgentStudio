@@ -3,7 +3,7 @@
 Record a non-review worker's completed handoff.
 
 ```powershell
-python -B "<studio-root>/Tools/AllRole/submit_result.py" --document-root "<document-root>" --input "<input-json-path>"
+python -B "<studio-root>/Tools/AllWorker/submit_result.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
 
 - `--document-root`: [DocumentRoot](../CommonParameters/DocumentRoot.md).

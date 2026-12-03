@@ -124,7 +124,13 @@ def preview(root, overrides=None):
         usage[key] = sorted(owners)
         if entry.get("pinned") or guide.startswith("Tools/ActionGuide/") or script.startswith("Tools/ActionGuide/"):
             continue
-        folder = "Tools/" + ("AllRole/" if owners == roles and roles else ".".join(sorted(owners)) + "/" if owners else "")
+        workers = roles - {"Orchestrator"}
+        if owners and owners == roles:
+            folder = "Tools/AllRole/"
+        elif owners and "Orchestrator" in roles and owners == workers:
+            folder = "Tools/AllWorker/"
+        else:
+            folder = "Tools/" + (".".join(sorted(owners)) + "/" if owners else "")
         for old in (guide, script):
             new = folder + Path(old).name
             if old != new:

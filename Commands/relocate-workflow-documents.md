@@ -22,8 +22,9 @@ Only `.md` documents within `Workflows/` may be relocated or consolidated. Keep 
 | One role A | `Workflows/A/<filename>.md` |
 | Multiple roles A, B | `Workflows/A.B/<filename>.md` |
 | Every actual role | `Workflows/AllRole/<filename>.md` |
+| Every actual worker role (all roles except Orchestrator) | `Workflows/AllWorker/<filename>.md` |
 
-Use exact role filename stems (including hyphens), sorted alphabetically, joined with `.`. Reserve `AllRole` for reachability from every role, not a frequently shared subset. Preserve documents with no role dependency at the workflow root, including command-only and unused documents. Folder placement describes role reachability, not the number of consuming documents.
+Use exact role filename stems (including hyphens), sorted alphabetically, joined with `.`. Prefer `AllRole` when every role uses the document, otherwise use `AllWorker` when the role set equals all existing roles except Orchestrator. Derive the worker set from the actual roles; do not hardcode worker names. Use explicit role folders for other subsets. Preserve documents with no role dependency at the workflow root, including command-only and unused documents. Folder placement describes role reachability, not the number of consuming documents.
 
 ## Consolidation rule
 

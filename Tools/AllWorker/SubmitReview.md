@@ -3,7 +3,7 @@
 Record an independent review verdict and evidence.
 
 ```powershell
-python -B "<studio-root>/Tools/AllRole/submit_review.py" --document-root "<document-root>" --input "<input-json-path>"
+python -B "<studio-root>/Tools/AllWorker/submit_review.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
 
 - `--document-root`: [DocumentRoot](../CommonParameters/DocumentRoot.md).

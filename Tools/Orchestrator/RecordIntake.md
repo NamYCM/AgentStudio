@@ -3,7 +3,7 @@
 Persist intake decisions at the actual stage boundary.
 
 ```powershell
-python -B "<studio-root>/Tools/Orchestrator.Project-Manager/record_intake.py" --document-root "<document-root>" --input "<input-json-path>"
+python -B "<studio-root>/Tools/Orchestrator/record_intake.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
 
 - `--document-root`: [DocumentRoot](../CommonParameters/DocumentRoot.md).

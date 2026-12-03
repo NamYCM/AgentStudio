@@ -3,7 +3,7 @@
 Request PM reconciliation of assigned roles through Orchestrator.
 
 ```powershell
-python -B "<studio-root>/Tools/AllRole/request_assignment_change.py" --document-root "<document-root>" --input "<input-json-path>"
+python -B "<studio-root>/Tools/AllWorker/request_assignment_change.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
 
 - `--document-root`: [DocumentRoot](../CommonParameters/DocumentRoot.md).

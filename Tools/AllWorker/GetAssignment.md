@@ -3,7 +3,7 @@
 Retrieve the compact context necessary to perform a recorded assignment.
 
 ```powershell
-python -B "<studio-root>/Tools/AllRole/get_assignment.py" --document-root "<document-root>" --input "<input-json-path>"
+python -B "<studio-root>/Tools/AllWorker/get_assignment.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
 
 - `--document-root`: [DocumentRoot](../CommonParameters/DocumentRoot.md).

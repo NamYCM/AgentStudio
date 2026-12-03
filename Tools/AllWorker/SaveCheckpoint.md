@@ -3,7 +3,7 @@
 Save a meaningful progress/recovery snapshot in the assignment record.
 
 ```powershell
-python -B "<studio-root>/Tools/AllRole/save_checkpoint.py" --document-root "<document-root>" --input "<input-json-path>"
+python -B "<studio-root>/Tools/AllWorker/save_checkpoint.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
 
 - `--document-root`: [DocumentRoot](../CommonParameters/DocumentRoot.md).

@@ -1,35 +1,35 @@
 {
   "create_message": {
-    "guide": "Tools/AllRole/CreateMessage.md",
-    "script": "Tools/AllRole/create_message.py"
+    "guide": "Tools/AllWorker/CreateMessage.md",
+    "script": "Tools/AllWorker/create_message.py"
   },
   "get_assignment": {
-    "guide": "Tools/AllRole/GetAssignment.md",
-    "script": "Tools/AllRole/get_assignment.py"
+    "guide": "Tools/AllWorker/GetAssignment.md",
+    "script": "Tools/AllWorker/get_assignment.py"
   },
   "get_message": {
     "guide": "Tools/AllRole/GetMessage.md",
     "script": "Tools/AllRole/get_message.py"
   },
   "report_blocker": {
-    "guide": "Tools/AllRole/ReportBlocker.md",
-    "script": "Tools/AllRole/report_blocker.py"
+    "guide": "Tools/AllWorker/ReportBlocker.md",
+    "script": "Tools/AllWorker/report_blocker.py"
   },
   "request_assignment_change": {
-    "guide": "Tools/AllRole/RequestAssignmentChange.md",
-    "script": "Tools/AllRole/request_assignment_change.py"
+    "guide": "Tools/AllWorker/RequestAssignmentChange.md",
+    "script": "Tools/AllWorker/request_assignment_change.py"
   },
   "save_checkpoint": {
-    "guide": "Tools/AllRole/SaveCheckpoint.md",
-    "script": "Tools/AllRole/save_checkpoint.py"
+    "guide": "Tools/AllWorker/SaveCheckpoint.md",
+    "script": "Tools/AllWorker/save_checkpoint.py"
   },
   "submit_result": {
-    "guide": "Tools/AllRole/SubmitResult.md",
-    "script": "Tools/AllRole/submit_result.py"
+    "guide": "Tools/AllWorker/SubmitResult.md",
+    "script": "Tools/AllWorker/submit_result.py"
   },
   "submit_review": {
-    "guide": "Tools/AllRole/SubmitReview.md",
-    "script": "Tools/AllRole/submit_review.py"
+    "guide": "Tools/AllWorker/SubmitReview.md",
+    "script": "Tools/AllWorker/submit_review.py"
   },
   "art_registry": {
     "guide": "Tools/Art/README.md",
@@ -42,8 +42,8 @@
     "pinned": true
   },
   "record_intake": {
-    "guide": "Tools/Orchestrator.Project-Manager/RecordIntake.md",
-    "script": "Tools/Orchestrator.Project-Manager/record_intake.py"
+    "guide": "Tools/Orchestrator/RecordIntake.md",
+    "script": "Tools/Orchestrator/record_intake.py"
   },
   "accept_ticket": {
     "guide": "Tools/Orchestrator/AcceptTicket.md",
@@ -128,11 +128,13 @@
   },
   "get_setup_guide_if_necessary": {
     "guide": "Tools/GetSetupGuideIfNecessary.md",
-    "script": "Tools/get_setup_guide_if_necessary.py"
+    "script": "Tools/get_setup_guide_if_necessary.py",
+    "pinned": true
   },
   "get_status": {
     "guide": "Tools/GetStatus.md",
-    "script": "Tools/get_status.py"
+    "script": "Tools/get_status.py",
+    "pinned": true
   },
   "list_locks": {
     "guide": "Tools/ListLocks.md",

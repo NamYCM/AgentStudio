@@ -348,7 +348,26 @@ class RelocationTests(unittest.TestCase):
             atomic_write(root / "Tools/Core/tool_catalog.json", {"get_assignment": {
                 "guide": "Tools/AllRole/GetAssignment.md",
                 "script": "Tools/AllRole/get_assignment.py"}})
-            self.assertEqual(preview(root)["usage"]["get_assignment"], ["Engineering", "QA"])
+            plan = preview(root)
+            self.assertEqual(plan["usage"]["get_assignment"], ["Engineering", "QA"])
+            self.assertEqual(plan["moves"], {
+                "Tools/AllRole/GetAssignment.md": "Tools/AllWorker/GetAssignment.md",
+                "Tools/AllRole/get_assignment.py": "Tools/AllWorker/get_assignment.py",
+            })
+            apply(root, plan)
+            self.assertEqual(preview(root)["moves"], {})
+            # New workers automatically receive worker-communication.
+            write("Roles/Future-Worker.md", "# Future Worker\n")
+            self.assertEqual(preview(root)["usage"]["get_assignment"],
+                             ["Engineering", "Future-Worker", "QA"])
+            self.assertEqual(preview(root)["moves"], {})
+            # Orchestrator usage changes the folder back to AllRole.
+            write("Roles/Orchestrator.md", "[Assignment](../Tools/AllWorker/GetAssignment.md)\n")
+            plan = preview(root)
+            self.assertEqual(plan["moves"], {
+                "Tools/AllWorker/GetAssignment.md": "Tools/AllRole/GetAssignment.md",
+                "Tools/AllWorker/get_assignment.py": "Tools/AllRole/get_assignment.py",
+            })
 
     def test_preview_apply_and_second_preview(self):
         with tempfile.TemporaryDirectory() as tmp:
