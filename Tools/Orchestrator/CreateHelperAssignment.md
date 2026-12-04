@@ -9,4 +9,8 @@ python -B "<studio-root>/Tools/Orchestrator/create_helper_assignment.py" --docum
 - `--document-root`: [DocumentRoot](../CommonParameters/DocumentRoot.md).
 - `--input`: UTF-8 JSON file path or pipe one UTF-8 JSON object on stdin; use actual values. Do not read Python source.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile helper records before retrying; do not create duplicate helpers.
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile helper records before retrying; do not create duplicate helpers.

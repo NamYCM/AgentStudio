@@ -26,15 +26,28 @@ Maintain one persistent `<resolved-document-root>/GDDoc/` per project using [Doc
 
 - `README.md` is the master routing index: feature/area, purpose, **read when**, document link and relevant dependencies with reading conditions. Small area indexes may route larger topics; every part remains reachable from the master.
 - Use modular feature, mechanic, balance or other cohesive documents only as the assigned task needs them. Bootstrap the folder/index and affected coverage during GD work if absent; avoid exhaustive upfront backfill of unrelated areas.
-- If authoritative feature documentation already exists anywhere, create a `GDDoc/` feature stub containing **only link(s)** to those originals, without copied explanations or rules. Put routing metadata in the index. Read the linked originals; a stub does not replace their authority. Preserve project-specific source precedence and update procedures.
-- For an area without existing authoritative coverage, write scoped canonical design in its module within assigned authority. If the authoritative PM spec completely covers the area, use a link-only stub to that spec instead. Keep current rules separate from proposals, research and task history. Indexes route readers rather than repeat rule explanations.
+**If:** Authoritative feature documentation already exists anywhere
+- Step 1: Create a `GDDoc/` feature stub containing **only link(s)** to those originals, without copied explanations or rules.
+- Step 2: Put routing metadata in the index.
+- Step 3: Read the linked originals; a stub does not replace their authority. Preserve project-specific source precedence and update procedures.
+
+**Else:**
+- Step 1: Write scoped canonical design in its module within assigned authority. If the authoritative PM spec completely covers the area, use a link-only stub to that spec instead.
+
+Keep current rules separate from proposals, research and task history. Indexes route readers rather than repeat rule explanations.
 
 Before evaluating or answering, read the index if present, the relevant modules or linked originals, and dependencies needed for this case. Follow project-required design entry points, glossary and update rules. Missing coverage calls for targeted source discovery and scoped documentation, not assumed gameplay or unrelated backfill. Reuse unchanged sources still in context.
 
 ## Conditional procedures
 
-- For feature evaluation or gameplay changes, follow [Design evaluation](../Workflows/Game-Design/Design-Evaluation.md).
-- For gameplay clarification, follow [Gameplay clarification](../Workflows/Game-Design/Gameplay-Clarification.md); apply the evaluation procedure when canonical design changes are required.
+**If:** Feature evaluation or gameplay changes
+- Step 1: Follow [Design evaluation](../Workflows/Game-Design/Design-Evaluation.md).
+
+**If:** Gameplay clarification
+- Step 1: Follow [Gameplay clarification](../Workflows/Game-Design/Gameplay-Clarification.md).
+
+  **If:** Canonical design changes are required
+  - Step 1: Apply the evaluation procedure.
 
 ## Deliver and verify
 

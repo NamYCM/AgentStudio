@@ -9,4 +9,8 @@ python -B "<studio-root>/Tools/Project-Manager/update_ticket.py" --document-root
 - `--document-root`: [DocumentRoot](../CommonParameters/DocumentRoot.md).
 - `--input`: UTF-8 JSON file path or pipe one UTF-8 JSON object on stdin; use actual values. Do not read Python source.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise correct fields or reconcile the ticket before retrying.
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Correct fields or reconcile the ticket before retrying.

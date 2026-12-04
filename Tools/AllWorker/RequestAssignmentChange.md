@@ -11,6 +11,13 @@ python -B "<studio-root>/Tools/AllWorker/request_assignment_change.py" --documen
 
 **Parameters:** requestId; assignmentId; content (needed change and reason); recommendation (proposed role/order).
 
-**Result:** Returns message (native notification). Notify controller; pause affected work until PM reconciles.
+**Result:** Returns message (native notification).
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile whether the request was recorded before retrying.
+- Step 1: Notify controller.
+- Step 2: Pause affected work until PM reconciles.
+
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile whether the request was recorded before retrying.

@@ -11,6 +11,15 @@ python -B "<studio-root>/Tools/Orchestrator/set_workflow_state.py" --document-ro
 
 **Parameters:** requestId; optional ticketId; state (paused, cancelled, delivery, intake, in_progress); reason (owner authority and scope).
 
-**Result:** Returns status only. Apply native stop/pause separately when authorized. Accepted/cancelled work requires reopening or new scope; preserve review count.
+**Result:** Returns status only.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile recorded state and authorized native operations before retrying.
+**If:** Native stop/pause authorized
+- Step 1: Apply it separately.
+
+Accepted/cancelled work requires reopening or new scope; preserve review count.
+
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile recorded state and authorized native operations before retrying.

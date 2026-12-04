@@ -11,6 +11,18 @@ python -B "<studio-root>/Tools/Project-Manager/submit_work_plan.py" --document-r
 
 **Parameters:** requestId; specPath; handoffPath; disciplineAssessment; tickets (array). Each ticket: id, title, blockedBy (IDs), accountableRole, criteria, documentPath, integrationOwner (optional), assignments (ordered array). Each assignment: role, task, optional id, tier, tierReason, review (true for independent review, QA default), inputs, expectedOutput.
 
-**Result:** Returns message, recordPath and ticketRecords (ID to exact JSON path). Send the generated PLAN_SUBMITTED notification. Insert actual relative Markdown links to the returned ticketRecords and request recordPath; use stable JSON pointers such as /assignmentOrder for specific fields. For external tracker tickets, keep links in the local handoff. Owner confirmation and internal decisions must already be recorded.
+**Result:** Returns message, recordPath and ticketRecords (ID to exact JSON path).
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile plan readiness and written records before retrying; do not accept a partially written plan.
+- Step 1: Send the generated PLAN_SUBMITTED notification.
+- Step 2: Insert actual relative Markdown links to the returned ticketRecords and request recordPath; use stable JSON pointers such as /assignmentOrder for specific fields.
+
+  **If:** External tracker tickets
+  - Step 1: Keep links in the local handoff.
+
+Owner confirmation and internal decisions must already be recorded.
+
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile plan readiness and written records before retrying; do not accept a partially written plan.

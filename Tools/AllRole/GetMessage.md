@@ -13,4 +13,8 @@ python -B "<studio-root>/Tools/AllRole/get_message.py" --document-root "<documen
 
 **Result:** When reading, returns message content, type, routing, state and available recommendation/reply reference. A true blocking flag is included; absence means false. The supplied message ID identifies the record. With handled: true, returns only status after recording verified handling. Use stored content, not the notification alone.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile message state before retrying a handled update.
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile message state before retrying a handled update.

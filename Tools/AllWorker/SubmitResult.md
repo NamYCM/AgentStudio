@@ -11,6 +11,12 @@ python -B "<studio-root>/Tools/AllWorker/submit_result.py" --document-root "<doc
 
 **Parameters:** requestId; assignmentId; result (object: summary, outputs, evidence, limitations, changedFiles and role-specific information).
 
-**Result:** Returns message and recordPath. Return message via native final response. Independent reviews use Submit Review.
+**Result:** Returns message and recordPath.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile assignment state and result before retrying.
+- Step 1: Return message via native final response. Independent reviews use Submit Review.
+
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile assignment state and result before retrying.

@@ -13,4 +13,8 @@ python -B "<studio-root>/Tools/Orchestrator/record_merge.py" --document-root "<d
 
 **Result:** Returns COMPLETE. Only call after the merge guide is satisfied.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile recorded integration and request state before retrying.
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile recorded integration and request state before retrying.

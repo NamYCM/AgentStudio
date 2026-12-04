@@ -2,15 +2,32 @@
 
 ## 1. Establish requirements
 
-Read supplied context, feature docs, project rules/code, Unity version and installed Test Framework version. Assign acceptance-criterion IDs and identify integration, lifecycle, platform, performance and regression checks. Ask the user about ambiguous/contradictory behavior and pause affected work; otherwise record agreed requirements.
+- Step 1: Read supplied context, feature docs, project rules/code, Unity version and installed Test Framework version.
+- Step 2: Assign acceptance-criterion IDs and identify integration, lifecycle, platform, performance and regression checks.
 
-Set `repairRound = 0`: one initial attempt plus at most three repair rounds.
+  **If:** Ambiguous or contradictory behavior
+  - Step 1: Ask the user and pause affected work.
+
+  **Else:**
+  - Step 1: Record agreed requirements.
+
+- Step 3: Set `repairRound = 0`: one initial attempt plus at most three repair rounds.
 
 ## Choose the path
 
-**Bug fix.** The assigned engineer captures the symptom or its reproduction conditions, fixes the defect first, then writes a focused unit test for that issue. Use the scene or input path when timing is observable only there. Run the regression and affected tests using steps 3 and 7. The same engineer repairs failures and reruns verification within the step 9 repair budget, then delivers under step 10. Independent QA verifies the player-visible result. For an unsuccessful reproduction, apply the Studio independent-review stopping rule.
+**If:** Bug fix
+- Step 1: The assigned engineer captures the symptom or its reproduction conditions. Use the scene or input path when timing is observable only there.
+- Step 2: Fix the defect first.
+- Step 3: Write a focused unit test for that issue.
+- Step 4: Run the regression and affected tests using steps 3 and 7.
+- Step 5: The same engineer repairs failures and reruns verification within the step 9 repair budget, then delivers under step 10.
+- Step 6: Independent QA verifies the player-visible result.
 
-**Feature.** Follow steps 2–10. Freeze the contract before assigning separate implementation and test authors.
+  **If:** Reproduction unsuccessful
+  - Step 1: Apply the Studio independent-review stopping rule.
+
+**Else if:** Feature
+- Step 1: Follow steps 2–10. Freeze the contract before assigning separate implementation and test authors.
 
 ## 2. Freeze the code contract
 
@@ -26,15 +43,23 @@ Keep all tests/helpers in explicit Editor-only test assemblies under `Assets/Edi
 
 Organize as `UnitTest/<Mode>/<Feature>/<Subfeature>/<Name>Tests.cs`: `EditorMode` outside PlayMode, `PlayMode` for runtime behavior, `GeneralMode` for both. Folders organize tests; configure execution separately:
 
-- If supported and enabled, use `[RequiresPlayMode(false)]` / `[RequiresPlayMode(true)]` and verify discovery in the intended runner mode.
-- Otherwise use Editor-discovered `UnitySetUp`/`UnityTearDown` or `UnityTest`, yielding `EnterPlayMode` before runtime assertions and `ExitPlayMode` during teardown. Use EditMode discovery even for files in `PlayMode`.
-- For `GeneralMode`, share assertions but expose distinct EditMode/PlayMode executions; one test does not automatically run twice.
+**If:** Supported and enabled
+- Step 1: Use `[RequiresPlayMode(false)]` / `[RequiresPlayMode(true)]` and verify discovery in the intended runner mode.
+
+**Else:**
+- Step 1: Use Editor-discovered `UnitySetUp`/`UnityTearDown` or `UnityTest`, yielding `EnterPlayMode` before runtime assertions and `ExitPlayMode` during teardown. Use EditMode discovery even for files in `PlayMode`.
+
+**If:** `GeneralMode`
+- Step 1: Share assertions but expose distinct EditMode/PlayMode executions; one test does not automatically run twice.
 
 Verify mode with `Application.isPlaying`, account for domain reloads, create runtime instances after entering PlayMode, and clean up objects, subscriptions and state. If neither approach works, report BLOCKED; do not silently change assemblies or upgrade packages. Track required standalone/device checks separately: Editor-only tests do not establish player-build correctness.
 
 ## 4. Hand off to the authors
 
-For an AgentStudio ticket, the coordinator hands the frozen contract to the Orchestrator. Using the recorded assignment order, the Orchestrator dispatches the test and implementation authors one at a time in the ticket’s handoff order, then returns the ticket to the coordinator for integration. Each author gets the same spec, frozen contract, project context and criteria.
+**If:** AgentStudio ticket
+- Step 1: The coordinator hands the frozen contract to the Orchestrator.
+- Step 2: Using the recorded assignment order, the Orchestrator dispatches the test and implementation authors one at a time in the ticket’s handoff order. Each author gets the same spec, frozen contract, project context and criteria.
+- Step 3: The Orchestrator returns the ticket to the coordinator for integration.
 
 | Agent | Responsibility |
 |---|---|
@@ -52,43 +77,60 @@ Agents must stay within their assigned responsibilities and must not recursively
 
 ## 6. Integrate
 
-After both author handoffs are recorded, review tests against requirements before assessing implementation. Replace factory placeholders with the real implementation/dependencies, using Unity object construction where required. Change wiring only; preserve expected results.
-
-Remove accidental duplicate scripts/types/fixtures, temporary copies and unfinished feature/factory stubs. Retain intentional abstract declarations and distinct mode-specific fixtures.
+- Step 1: After both author handoffs are recorded, review tests against requirements before assessing implementation.
+- Step 2: Replace factory placeholders with the real implementation/dependencies, using Unity object construction where required. Change wiring only; preserve expected results.
+- Step 3: Remove accidental duplicate scripts/types/fixtures, temporary copies and unfinished feature/factory stubs. Retain intentional abstract declarations and distinct mode-specific fixtures.
 
 ## 7. Verify
 
-1. Compile changed assemblies; run all required feature tests and relevant existing regressions.
-2. Verify Test Runner discovery. Retain reproducible CLI commands with installed Unity executable, project path, supported mode/filter arguments, XML results and logs. Use `-runTests -testPlatform EditMode` for Editor-discovered transition tests; also run the supported PlayMode route when using native PlayMode discovery.
-3. Confirm expected test identities/counts, actual modes, status and completion; exit code alone is insufficient. No pass if Unity is unavailable, compilation/discovery fails, results are missing, no required tests run, or required tests are skipped/inconclusive.
-4. Review every acceptance criterion and perform applicable runtime/integration/build checks; tests are the minimum gate.
+- Step 1: Compile changed assemblies; run all required feature tests and relevant existing regressions.
+- Step 2: Verify Test Runner discovery. Retain reproducible CLI commands with installed Unity executable, project path, supported mode/filter arguments, XML results and logs. Use `-runTests -testPlatform EditMode` for Editor-discovered transition tests; also run the supported PlayMode route when using native PlayMode discovery.
+- Step 3: Confirm expected test identities/counts, actual modes, status and completion; exit code alone is insufficient. No pass if Unity is unavailable, compilation/discovery fails, results are missing, no required tests run, or required tests are skipped/inconclusive.
+- Step 4: Review every acceptance criterion and perform applicable runtime/integration/build checks; tests are the minimum gate.
 
-All required checks pass: proceed to step 10. Otherwise: step 8.
+**If:** All required checks pass
+- Step 1: Continue to step 10.
+
+**Else:**
+- Step 1: Continue to step 8.
 
 ## 8. Classify failures
 
 Apply the first matching branch:
 
-| Cause | Action |
-|---|---|
-| Implementation violates spec | Assign implementation repair. |
-| Test contradicts spec or misses required behavior | Cite the requirement; assign test repair. |
-| Contract needs justified correction | Coordinator updates it and sends the identical revision to both agents. |
-| Requirements cannot resolve disagreement | Ask user; mark affected work BLOCKED. |
-| Tooling/environment prevents verification | Report BLOCKED with the exact prerequisite. |
+**If:** Implementation violates spec
+- Step 1: Assign implementation repair.
+
+**Else if:** Test contradicts spec or misses required behavior
+- Step 1: Cite the requirement; assign test repair.
+
+**Else if:** Contract needs justified correction
+- Step 1: Coordinator updates it and sends the identical revision to both agents.
+
+**Else if:** Requirements cannot resolve disagreement
+- Step 1: Ask user; mark affected work BLOCKED.
+
+**Else if:** Tooling/environment prevents verification
+- Step 1: Report BLOCKED with the exact prerequisite.
 
 Never delete, skip, weaken or change a valid assertion merely to pass.
 
 ## 9. Repair within budget
 
-If `repairRound >= 3`, stop with FAILED: unresolved tests/checks, requirement IDs, expected/actual results, logs, attempted repairs and remaining issue.
+**If:** `repairRound >= 3`
+- Step 1: Stop with FAILED: unresolved tests/checks, requirement IDs, expected/actual results, logs, attempted repairs and remaining issue.
 
-Otherwise increment once per repair batch. For an AgentStudio ticket, send the Orchestrator the spec, contract, relevant failures and task assignment. The Orchestrator assigns each needed repair in sequence. Keep test expectations independent of implementation logic. Contract repairs use the same budget; changing failure category never resets it. This internal Engineering budget is separate from independent-review rejections.
+**Else:**
+- Step 1: Increment once per repair batch.
 
-Return to step 6, rerun the complete required feature suite and affected regressions, and repeat applicable acceptance checks.
+  **If:** AgentStudio ticket
+  - Step 1: Send the Orchestrator the spec, contract, relevant failures and task assignment. The Orchestrator assigns each needed repair in sequence. Keep test expectations independent of implementation logic. Contract repairs use the same budget; changing failure category never resets it. This internal Engineering budget is separate from independent-review rejections.
+
+- Step 2: Return to step 6, rerun the complete required feature suite and affected regressions, and repeat applicable acceptance checks.
 
 ## 10. Document and deliver
 
-If feature documentation exists, add only unit-test script paths, or a containing folder covering all relevant scripts. Keep results, verification evidence, commands and detailed test mappings out of feature docs; do not create docs solely to list tests.
+**If:** Feature documentation exists
+- Step 1: Add only unit-test script paths, or a containing folder covering all relevant scripts. Keep results, verification evidence, commands and detailed test mappings out of feature docs; do not create docs solely to list tests.
 
 Confirm one canonical copy per authored script and no unintended duplicate discovery. Report PASSED only after compilation, required tests, acceptance review and applicable integration/runtime checks pass. Include changed files, executed checks, result/log locations and verification limits.

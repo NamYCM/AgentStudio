@@ -11,6 +11,12 @@ python -B "<studio-root>/Tools/AllWorker/create_message.py" --document-root "<do
 
 **Parameters:** requestId; assignmentId (optional sender); targetRole (defaults to Orchestrator); messageType; content (meaningful question, clarification or decision); recommendation (optional); blocking (boolean); replyTo (optional message ID).
 
-**Result:** Returns message (the native notification containing the generated message ID). Send it to parent/controller, not an invented recipient. Preserve full owner-facing questions when relaying.
+**Result:** Returns message (the native notification containing the generated message ID).
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile the message record before retrying; a failed call may have stored it.
+- Step 1: Send the message to parent/controller, not an invented recipient. Preserve full owner-facing questions when relaying.
+
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile the message record before retrying; a failed call may have stored it.

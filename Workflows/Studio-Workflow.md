@@ -16,8 +16,18 @@ Ordinary tasks do not recheck/update skills. Missing required skills block affec
 
 Use the intent named by the command. For direct workflow activation, use the requested operation and clarify an ambiguous target.
 
-- **Implement or Resume** — Read and follow [Orchestrator](../Roles/Orchestrator.md) with the request and its entry mode.
-- **Status** — Run [GetSetupGuideIfNecessary](../Tools/GetSetupGuideIfNecessary.md) and follow its result, then follow [Check status](Check-Status.md).
-- **Update global role** — Follow [Update global role](Update-Global-Role.md).
-- **Update local role** — Follow [Update local role](Update-Local-Role.md).
-- **Maintain Studio** — Follow [Maintain Studio](Maintain-Studio.md).
+**If:** Implement or Resume
+- Step 1: Read and follow [Orchestrator](../Roles/Orchestrator.md) with the request and its entry mode.
+
+**Else if:** Status
+- Step 1: Run [GetSetupGuideIfNecessary](../Tools/GetSetupGuideIfNecessary.md) and follow its result.
+- Step 2: Follow [Check status](Check-Status.md).
+
+**Else if:** Update global role
+- Step 1: Follow [Update global role](Update-Global-Role.md).
+
+**Else if:** Update local role
+- Step 1: Follow [Update local role](Update-Local-Role.md).
+
+**Else if:** Maintain Studio
+- Step 1: Follow [Maintain Studio](Maintain-Studio.md).

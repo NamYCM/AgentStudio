@@ -13,4 +13,8 @@ python -B "<studio-root>/Tools/AllWorker/submit_review.py" --document-root "<doc
 
 **Result:** Returns notification and recordPath. REJECT counts one independent failure; third rejection pauses ticket. UNVERIFIED does not spend a review attempt.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile review state, ticket and notifications before retrying; do not count a rejection twice.
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile review state, ticket and notifications before retrying; do not count a rejection twice.

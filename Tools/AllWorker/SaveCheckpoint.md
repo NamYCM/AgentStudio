@@ -13,4 +13,8 @@ python -B "<studio-root>/Tools/AllWorker/save_checkpoint.py" --document-root "<d
 
 **Result:** Returns recordPath. Unknown operations remain unknown until inspected.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile the saved checkpoint before retrying; do not assume progress was persisted.
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile the saved checkpoint before retrying; do not assume progress was persisted.

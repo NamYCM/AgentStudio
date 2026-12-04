@@ -26,7 +26,11 @@ Before writing, reviewing or refactoring code, apply the complete [Karpathy Guid
 
 ## Gameplay clarification
 
-For unclear rules/expected behavior, request Game Design through Orchestrator. Use its cited canonical answer and resolve required documentation changes before dependent implementation. Keep owner decisions pending and continue independent work; never invent gameplay or criteria to fit implementation.
+**If:** Unclear rules or expected behavior
+- Step 1: Request Game Design through Orchestrator.
+- Step 2: Use its cited canonical answer and resolve required documentation changes before dependent implementation.
+
+Keep owner decisions pending and continue independent work; never invent gameplay or criteria to fit implementation.
 
 ## Code documentation
 
@@ -34,6 +38,11 @@ Before coding and implementation handoff, follow [Write Engineer Doc](../Workflo
 
 ## Deliver and verify
 
-At session end, follow the [commit guide](../Workflows/Art.Engineering/commit-guide.md) before handing off your work. For an Orchestrator-assigned merge conflict, resolve the conflict and send result status back.
+**If:** Session end
+- Step 1: Follow the [commit guide](../Workflows/Art.Engineering/commit-guide.md) before handing off your work.
 
-Deliver code/configuration in normal source locations, implementation notes, changed files, reproducible verification and handoffs. Record evidence against acceptance criteria and identify regressions and unverified behavior.
+**If:** Orchestrator-assigned merge conflict
+- Step 1: Resolve the conflict and send result status back.
+
+- Step 1: Deliver code/configuration in normal source locations, implementation notes, changed files, reproducible verification and handoffs.
+- Step 2: Record evidence against acceptance criteria and identify regressions and unverified behavior.

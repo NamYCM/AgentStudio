@@ -4,12 +4,14 @@ Shared art entry point. Keep confirmed project context concise and proposals lab
 
 ## Before visual work
 
-Read [ArtStyle.md](ArtStyle.md) and the approved brief, then follow the global Art
-role's linked **Art context and assets** workflow for discovery, visual inspection,
+- Step 1: Read [ArtStyle.md](ArtStyle.md) and the approved brief.
+- Step 2: Follow the global Art role's linked **Art context and assets** workflow for discovery, visual inspection,
 reuse/adapt/create decisions, execution, independent review, owner approval and
 source/reference/registry synchronization. Use its bundled registry tool for JSON
-mutations. Ask the owner about every uncertainty through the assigning controller,
-or directly without one; pause only dependent work.
+mutations.
+
+  **If:** Uncertainty
+  - Step 1: Ask the owner through the assigning controller, or directly without one; pause only dependent work.
 
 ## Category overview
 

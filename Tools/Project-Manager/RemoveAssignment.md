@@ -13,4 +13,8 @@ python -B "<studio-root>/Tools/Project-Manager/remove_assignment.py" --document-
 
 **Result:** Returns status only. Preserve required independent review.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile assignment state before retrying; preserve historical records.
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile assignment state before retrying; preserve historical records.

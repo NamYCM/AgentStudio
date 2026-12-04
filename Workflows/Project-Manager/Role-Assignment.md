@@ -4,13 +4,30 @@ Use the selection and review criteria below to assign each ticket by role name o
 
 ## Bounded defects
 
-When existing design defines observable behavior, assign one engineer per independent defect and independent QA. For a code fix that restores an established appearance or behavior, Engineering implements the fix and QA verifies the visible result against the accepted direction. If investigation reveals an asset change or an open visual choice, PM updates the ticket under the Art criteria below and Orchestrator dispatches Art/UX. Add Game Design for unsettled gameplay and a separate test author or technical reviewer when a shared contract, architectural change or high-impact failure warrants it.
+**If:** Existing design defines observable behavior
+- Step 1: Assign one engineer per independent defect and independent QA.
+
+**If:** Code fix restores an established appearance or behavior
+- Step 1: Engineering implements the fix.
+- Step 2: QA verifies the visible result against the accepted direction.
+
+**If:** Investigation reveals an asset change or open visual choice
+- Step 1: PM updates the ticket under the Art criteria below.
+- Step 2: Orchestrator dispatches Art/UX.
+
+**If:** Unsettled gameplay
+- Step 1: Add Game Design.
+
+**If:** Shared contract, architectural change or high-impact failure warrants it
+- Step 1: Add a separate test author or technical reviewer.
 
 ## Required discipline assessment
 
-For every task, briefly assess Game Design, Art/UX, Engineering, Audio, Narrative, Release and QA. Record selected roles with deliverables and mark unnecessary contributions with a short reason. Existing accepted contributions may satisfy a dependency if identified explicitly. Do not create empty assignments. Technical implementation does not substitute for creative ownership.
+**For each:** Task
+- Step 1: Briefly assess Game Design, Art/UX, Engineering, Audio, Narrative, Release and QA.
+- Step 2: Record selected roles with deliverables and mark unnecessary contributions with a short reason. Existing accepted contributions may satisfy a dependency if identified explicitly. Do not create empty assignments. Technical implementation does not substitute for creative ownership.
 
-Agree needed event/data interfaces and asset parameters before dependent integration. Name the integration owner. Art/UX owns visual judgment even when Engineering writes procedural effects. Audio joins when sound feedback is in scope. GD owns gameplay above PM and may update spec gameplay.
+- Step 3: Agree needed event/data interfaces and asset parameters before dependent integration. Name the integration owner. Art/UX owns visual judgment even when Engineering writes procedural effects. Audio joins when sound feedback is in scope. GD owns gameplay above PM and may update spec gameplay.
 
 | Role | Stable ID | Select when / responsibility | Required collaboration and review |
 |---|---|---|---|

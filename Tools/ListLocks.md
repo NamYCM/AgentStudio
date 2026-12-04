@@ -9,4 +9,8 @@ python -B "<studio-root>/Tools/list_locks.py" --document-root "<document-root>" 
 - `--document-root`: [DocumentRoot](CommonParameters/DocumentRoot.md).
 - `--input`: UTF-8 JSON file path or pipe one UTF-8 JSON object on stdin; use `{}` (no request ID required). Do not read Python source.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise correct the invocation or reconcile inaccessible lock records; never assume a process stopped.
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Correct the invocation or reconcile inaccessible lock records; never assume a process stopped.

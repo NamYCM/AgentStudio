@@ -12,4 +12,5 @@ Approved brief, target project, audio/design sources, implementation constraints
 
 ## Deliver and verify
 
-Deliver assets in normal project locations, source/provenance details, integration notes and playback/import evidence. Verify format, playback, integration, approved direction and rights; record unverified behavior.
+- Step 1: Deliver assets in normal project locations, source/provenance details, integration notes and playback/import evidence.
+- Step 2: Verify format, playback, integration, approved direction and rights; record unverified behavior.

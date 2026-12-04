@@ -1,5 +1,13 @@
 # ACCEPT_PLAN
 
-1. Validate the submitted plan according to [AcceptWorkPlan](../../Orchestrator/AcceptWorkPlan.md), including ticket links, ordered roles, accountable owners and blockers.
-2. If gaps remain, set planReady false with [RecordIntake](../../Orchestrator/RecordIntake.md), return corrections to the same PM (or recover it if unavailable), then follow [Yield](Yield.md).
-3. Otherwise run AcceptWorkPlan and return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).
+- Step 1: Validate the submitted plan according to [AcceptWorkPlan](../../Orchestrator/AcceptWorkPlan.md), including ticket links, ordered roles, accountable owners and blockers.
+- Step 2: Act on validation.
+
+  **If:** Gaps remain
+  - Step 1: Set planReady false with [RecordIntake](../../Orchestrator/RecordIntake.md).
+  - Step 2: Return corrections to the same PM (recover it if unavailable).
+  - Step 3: Follow [Yield](Yield.md).
+
+  **Else:**
+  - Step 1: Run AcceptWorkPlan.
+  - Step 2: Return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).

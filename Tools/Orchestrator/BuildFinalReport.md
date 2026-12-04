@@ -13,4 +13,8 @@ python -B "<studio-root>/Tools/Orchestrator/build_final_report.py" --document-ro
 
 **Result:** Returns requestId, state, recordPath and available spec/merge/state reason. Tickets contain identity, title, state, document/evidence links, authored deliverables, review verdicts and unresolved assignments; nonaccepted tickets may include blockers and review count. Request-level helper outcomes are separate. Each result has a record path for role-specific details. Resolved rejected reviews and superseded assignments are omitted from the summary but preserved in records. Do not equate authored deliverables with acceptance; identify limitations and blockers.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise correct the request ID or reconcile missing records; report unavailable evidence.
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Correct the request ID or reconcile missing records; report unavailable evidence.

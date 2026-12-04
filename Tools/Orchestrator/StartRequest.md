@@ -11,6 +11,14 @@ python -B "<studio-root>/Tools/Orchestrator/start_request.py" --document-root "<
 
 **Parameters:** requestId; request (owner's current text); projectRoot (absolute path); references (optional array of authorized references).
 
-**Result:** Returns requestId and recordPath. Continue with Get Next Action. Existing IDs require explicit resume.
+**Result:** Returns requestId and recordPath.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile existing request and intake records before retrying; resume an existing request explicitly.
+- Step 1: Continue with Get Next Action.
+
+Existing IDs require explicit resume.
+
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile existing request and intake records before retrying; resume an existing request explicitly.

@@ -11,6 +11,13 @@ python -B "<studio-root>/Tools/Orchestrator/schedule_revision.py" --document-roo
 
 **Parameters:** requestId; ticketId; responsibleRole; task (failed criteria, evidence and correction scope); ownerAuthorization (explicit owner decision required from third rejection onward).
 
-**Result:** Returns new assignmentIds. Keep unaffected tickets running; PM reconciles any material assignment/scope change.
+**Result:** Returns new assignmentIds. Keep unaffected tickets running;
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile the ticket's ordered assignments and review history before retrying; avoid duplicate revisions.
+**If:** Material assignment/scope change
+- Step 1: PM reconciles the change.
+
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile the ticket's ordered assignments and review history before retrying; avoid duplicate revisions.

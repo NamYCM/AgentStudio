@@ -4,11 +4,34 @@ Run directly on explicit invocation. Resolve the Studio root from this command's
 
 ## Execute
 
-1. **Inventory.** Inspect the current repository, working-tree changes, role definitions, role extensions and every `Workflows/` Markdown document. Resolve references across the entire Studio repository, including Markdown links, fragments, inline paths, scripts and configuration. Build the role reachability and consumer graphs using [Workflow document path rule](#workflow-document-path-rule) and [Consolidation rule](#consolidation-rule). Complete when every workflow document has a recorded role set, unique consumer set and reading condition (unconditional, conditional or uncertain).
-2. **Consolidate.** Apply the [Consolidation rule](#consolidation-rule) to a fixed point. For each eligible document, inline its complete content into its sole consumer at the appropriate section, adjust headings, preserve the order of instructions, and redirect references to the correct section or path. Rebase outgoing links and preserve conditional child references. Delete the source only after accounting for its content and every caller. Recompute both graphs after each merge. Complete when no eligible single-consumer document remains.
-3. **Relocate.** Recompute role reachability from the consolidated repository and move each remaining workflow document to the path required by [Workflow document path rule](#workflow-document-path-rule). Keep filenames; resolve destination collisions before moving. Update incoming and outgoing references throughout the repository, including anchors, root-relative paths, hardcoded paths and links in moved documents. Remove empty workflow directories where applicable. Complete when every remaining workflow document occupies its derived path, with no duplicate or overwritten files.
-4. **Verify.** Compare the final tree and diff against the initial inventory. Account for every original document as retained, relocated or consolidated; compare preserved instructions and normalized dependency relationships. Verify all affected references and fragments resolve, including from the relocated Studio root; search for stale paths and deleted-document references. Confirm every remaining document satisfies both rules and a second dry evaluation yields no changes. Run relevant existing checks unchanged. If a check fails, correct the affected change or report the unresolved blocker; distinguish static checks from executed tests.
-5. **Report and publish.** Report relocated paths, consolidated source/destination sections, retained single-consumer documents and reasons, before/after workflow counts, updated references, checks and limitations. Preserve unrelated changes. If there are changes, ask the user whether to commit and push them to the identified branch/remote. On approval, commit only this operation's changes, push to the approved destination, and verify the remote revision. On decline, retain local changes without pushing. Where only remote editing is available, prepare the proposed changes without updating the branch until approval. If no changes are needed, report a no-op.
+- Step 1: **Inventory.** Inspect the current repository, working-tree changes, role definitions, role extensions and every `Workflows/` Markdown document. Resolve references across the entire Studio repository, including Markdown links, fragments, inline paths, scripts and configuration. Build the role reachability and consumer graphs using [Workflow document path rule](#workflow-document-path-rule) and [Consolidation rule](#consolidation-rule). Complete when every workflow document has a recorded role set, unique consumer set and reading condition (unconditional, conditional or uncertain).
+- Step 2: **Consolidate.** Apply the [Consolidation rule](#consolidation-rule) to a fixed point.
+
+  **For each:** Eligible document
+  - Step 1: Inline its complete content into its sole consumer at the appropriate section, adjust headings, preserve the order of instructions, and redirect references to the correct section or path. Rebase outgoing links and preserve conditional child references. Delete the source only after accounting for its content and every caller.
+  - Step 2: Recompute both graphs after each merge.
+
+  Complete when no eligible single-consumer document remains.
+- Step 3: **Relocate.** Recompute role reachability from the consolidated repository and move each remaining workflow document to the path required by [Workflow document path rule](#workflow-document-path-rule). Keep filenames; resolve destination collisions before moving. Update incoming and outgoing references throughout the repository, including anchors, root-relative paths, hardcoded paths and links in moved documents. Remove empty workflow directories where applicable. Complete when every remaining workflow document occupies its derived path, with no duplicate or overwritten files.
+- Step 4: **Verify.** Compare the final tree and diff against the initial inventory. Account for every original document as retained, relocated or consolidated; compare preserved instructions and normalized dependency relationships. Verify all affected references and fragments resolve, including from the relocated Studio root; search for stale paths and deleted-document references. Confirm every remaining document satisfies both rules and a second dry evaluation yields no changes. Run relevant existing checks unchanged.
+
+  **If:** A check fails
+  - Step 1: Correct the affected change or report the unresolved blocker.
+
+  Distinguish static checks from executed tests.
+- Step 5: **Report and publish.** Report relocated paths, consolidated source/destination sections, retained single-consumer documents and reasons, before/after workflow counts, updated references, checks and limitations. Preserve unrelated changes.
+
+  **If:** Changes exist
+  - Step 1: Ask the user whether to commit and push them to the identified branch/remote. Where only remote editing is available, prepare the proposed changes without updating the branch until approval.
+
+    **If:** Approved
+    - Step 1: Commit only this operation's changes, push to the approved destination, and verify the remote revision.
+
+    **Else if:** Declined
+    - Step 1: Retain local changes without pushing.
+
+  **Else:**
+  - Step 1: Report a no-op.
 
 ## Workflow document path rule
 

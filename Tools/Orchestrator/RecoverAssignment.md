@@ -11,6 +11,18 @@ python -B "<studio-root>/Tools/Orchestrator/recover_assignment.py" --document-ro
 
 **Parameters:** requestId; assignmentId; mode (reuse, replace, or stop after confirmed cancellation/interruption); verifiedStopped (true only after verifying old worker stopped/unavailable, required for replace or stop); reason (actual evidence).
 
-**Result:** Returns state; reuse existing worker or dispatch replacement after reconciliation. Never release an uncertain reservation blindly.
+**Result:** Returns state.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile the assignment and native worker state before retrying; do not release uncertain reservations.
+**If:** Existing worker can be reused after reconciliation
+- Step 1: Reuse it.
+
+**Else:**
+- Step 1: Dispatch replacement after reconciliation.
+
+Never release an uncertain reservation blindly.
+
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile the assignment and native worker state before retrying; do not release uncertain reservations.

@@ -11,6 +11,18 @@ python -B "<studio-root>/Tools/AllWorker/get_assignment.py" --document-root "<do
 
 **Parameters:** requestId; assignmentId.
 
-**Result:** Returns assignment (id, task; optional ticketId, inputs, expectedOutput, purpose, checkpoint and recovery), recordPath and available specPath. Ticket assignments also receive assignment.review (true means independent review; false means delivery), ticket title, criteria, documentPath, any blockers/integration owner, and priorResults with compact preceding summaries/verdicts and record paths. Relevant rejection findings, evidence and candidate revision are included for correction/re-review; reviewers receive available previous candidate revisions. Request-level assignments receive the original request and any references instead of ticket context. Recorded PM assignments also receive guidePath (relative to Studio root); follow that selected procedure. Absent or empty optional fields are omitted. Read only relevant linked records/documents; use the saved checkpoint to reconcile interrupted work. Operational identity, model and scheduling metadata are not part of worker output.
+**Result:** Returns assignment (id, task; optional ticketId, inputs, expectedOutput, purpose, checkpoint and recovery), recordPath and available specPath. Ticket assignments also receive assignment.review (true means independent review; false means delivery), ticket title, criteria, documentPath, any blockers/integration owner, and priorResults with compact preceding summaries/verdicts and record paths. Relevant rejection findings, evidence and candidate revision are included for correction/re-review; reviewers receive available previous candidate revisions. Request-level assignments receive the original request and any references instead of ticket context. Recorded PM assignments also receive guidePath (relative to Studio root). Absent or empty optional fields are omitted. Operational identity, model and scheduling metadata are not part of worker output.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise correct IDs or reconcile missing records; do not proceed without assignment context.
+**If:** guidePath returned
+- Step 1: Follow that selected procedure.
+
+Read only relevant linked records/documents.
+
+**If:** Interrupted work with saved checkpoint
+- Step 1: Use the checkpoint to reconcile interrupted work.
+
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Correct IDs or reconcile missing records; do not proceed without assignment context.

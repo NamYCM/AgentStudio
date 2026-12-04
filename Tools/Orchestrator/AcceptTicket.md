@@ -13,4 +13,8 @@ python -B "<studio-root>/Tools/Orchestrator/accept_ticket.py" --document-root "<
 
 **Result:** Returns status only. Only after required independent PASS and all assigned handoffs.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile ticket state and review evidence before retrying.
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile ticket state and review evidence before retrying.

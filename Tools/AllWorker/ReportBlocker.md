@@ -11,6 +11,14 @@ python -B "<studio-root>/Tools/AllWorker/report_blocker.py" --document-root "<do
 
 **Parameters:** requestId; assignmentId; content (what is blocked, source/evidence and decision/action needed); recommendation (optional); targetRole (default Orchestrator).
 
-**Result:** Returns message (native notification). Pause dependent work, send notification, preserve checkpoint. Independent work may continue.
+**Result:** Returns message (native notification).
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise reconcile whether the blocker was recorded before retrying.
+- Step 1: Pause dependent work.
+- Step 2: Send notification.
+- Step 3: Preserve checkpoint. Independent work may continue.
+
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Reconcile whether the blocker was recorded before retrying.

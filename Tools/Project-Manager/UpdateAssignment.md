@@ -13,4 +13,8 @@ python -B "<studio-root>/Tools/Project-Manager/update_assignment.py" --document-
 
 **Result:** Returns status only. Do not alter completed history.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise correct the fields or reconcile assignment state before retrying.
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Correct the fields or reconcile assignment state before retrying.

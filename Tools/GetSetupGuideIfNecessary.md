@@ -13,6 +13,19 @@ python -B "<studio-root>/Tools/get_setup_guide_if_necessary.py" --document-root 
 
 **Parameters:** projectRoot (absolute); hostControlsChanged (true if actual observed controls/version/config changed).
 
-**Result:** Returns READY or SETUP_REQUIRED with guidePath/reasons. On READY continue without reading Setup.md. On SETUP_REQUIRED follow the returned guide under the existing authorization and wait for verified Setup completion before continuing. Host capability and consent checks require actual observations.
+**Result:** Returns READY or SETUP_REQUIRED with guidePath/reasons.
 
-**Error:** Exit 0 / `status: ok` succeeds; otherwise correct inputs or resolve the reported prerequisite before continuing; do not assume readiness.
+**If:** READY
+- Step 1: Continue without reading Setup.md.
+
+**Else if:** SETUP_REQUIRED
+- Step 1: Follow the returned guide under the existing authorization.
+- Step 2: Wait for verified Setup completion before continuing.
+
+Host capability and consent checks require actual observations.
+
+**If:** Exit 0 / `status: ok`
+- Step 1: Treat the tool call as successful.
+
+**Else:**
+- Step 1: Correct inputs or resolve the reported prerequisite before continuing; do not assume readiness.

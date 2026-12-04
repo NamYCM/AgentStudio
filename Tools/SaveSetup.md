@@ -4,7 +4,7 @@ The sole writer of `<document-root>/Studio/Setup.json`. Invoke from Setup or an 
 
 ## Execute
 
-Supply a nonempty JSON object containing the fields to create or change:
+- Step 1: Supply a nonempty JSON object containing the fields to create or change:
 
 ```powershell
 python -B "<studio-root>/Tools/save_setup.py" --document-root "<document-root>" --input "<input-json-path>"
@@ -85,6 +85,15 @@ Save pending restart after the authorized Codex flag change; supply actual value
 
 ## Result
 
-Exit 0 and one JSON object containing status: ok, recordPath, revision (null if not supplied yet) and setupStatus. Nonzero and status: error means no valid replacement was saved. Correct the reported fields and retry. A malformed existing JSON file is not overwritten; reconcile it before continuing. Locking covers read/merge/write and uses the existing visible lock mechanism. Failed validation preserves the previous file.
+**If:** Exit 0 and status: ok
+- Step 1: Use the returned recordPath, revision (null if not supplied yet) and setupStatus.
+
+**Else if:** Nonzero and status: error
+- Step 1: No valid replacement was saved. Correct the reported fields and retry.
+
+  **If:** Existing JSON file is malformed
+  - Step 1: Reconcile it before continuing; it is not overwritten.
+
+Locking covers read/merge/write and uses the existing visible lock mechanism. Failed validation preserves the previous file.
 
 Use the [readiness check](GetSetupGuideIfNecessary.md) for the existing Setup gate.
