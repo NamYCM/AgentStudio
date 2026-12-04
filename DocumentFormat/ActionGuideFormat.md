@@ -4,32 +4,32 @@ Use this format when creating or editing instructions that an agent executes. It
 
 ## Sequential execution
 
-Use `- Step 1:`, `- Step 2:` and so on for actions that must execute in order. Restart numbering for each independent procedure or nested branch. Keep existing section headings and link targets when editing. Ordinary unordered bullets remain appropriate for constraints, responsibilities, descriptions, parameter definitions and requirements without execution order.
+Use `- Step 1:`, `- Step 2:` and so on only when a procedure or branch contains two or more actions that must execute in order. For a single action, use an ordinary bullet without a step label. Restart numbering for each independent multi-step procedure or nested branch. Keep existing section headings and link targets when editing. Ordinary unordered bullets remain appropriate for constraints, responsibilities, descriptions, parameter definitions and requirements without execution order.
 
 ## Conditions
 
-Use bold labels `**If:**`, `**Else if:**` and `**Else:**` on separate lines, followed by their own numbered steps. An If/Else if/Else chain selects only the first matching branch. Use separate If blocks for independent conditions that can both apply. Do not introduce a fallback or make independent conditions exclusive unless the workflow requires it. Indent nested branches and steps under the parent step; resume its numbering after the branch.
+Use bold labels `**If:**`, `**Else if:**` and `**Else:**` on separate lines, followed by an ordinary bullet for a single action or numbered steps for a multi-step sequence. An If/Else if/Else chain selects only the first matching branch. Use separate If blocks for independent conditions that can both apply. Do not introduce a fallback or make independent conditions exclusive unless the workflow requires it. Indent nested branches and steps under the parent step; resume its numbering after the branch.
 
 ```markdown
 - Step 1: Read the result.
 - Step 2: Check the observed state.
 
   **If:** Condition A
-  - Step 1: Perform action A.
+  - Perform action A.
 
   **Else if:** Condition B
   - Step 1: Perform action B.
   - Step 2: Verify action B.
 
   **Else:**
-  - Step 1: Perform the fallback.
+  - Perform the fallback.
 
 - Step 3: Continue with the next action.
 ```
 
 ## Iteration and control
 
-Use `**For each:**` for iteration and `**While:**` for conditional repetition, with indented or scoped steps. State any existing exit condition. Use explicit Return, Continue, Wait and Stop instructions, naming the existing target or resume trigger when applicable. Do not invent retries, waits, loops or approval gates.
+Use `**For each:**` for iteration and `**While:**` for conditional repetition, with an indented or scoped single action or multi-step sequence. State any existing exit condition. Use explicit Return, Continue, Wait and Stop instructions, naming the existing target or resume trigger when applicable. Do not invent retries, waits, loops or approval gates.
 
 ```markdown
 **For each:** Assignment ID

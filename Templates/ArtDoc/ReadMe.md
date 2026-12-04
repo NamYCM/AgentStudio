@@ -11,7 +11,7 @@ source/reference/registry synchronization. Use its bundled registry tool for JSO
 mutations.
 
   **If:** Uncertainty
-  - Step 1: Ask the owner through the assigning controller, or directly without one; pause only dependent work.
+  - Ask the owner through the assigning controller, or directly without one; pause only dependent work.
 
 ## Category overview
 

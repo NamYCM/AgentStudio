@@ -5,11 +5,11 @@
 - Step 3: Consider relevant market research.
 
   **If:** Comparable market games help resolve the question
-  - Step 1: Research them. Cite evidence for claims and distinguish observed references, inspiration, proposals and approved rules. Research does not approve a rule.
+  - Research them. Cite evidence for claims and distinguish observed references, inspiration, proposals and approved rules. Research does not approve a rule.
 - Step 4: GD has higher gameplay authority than PM and may update gameplay in the PM spec within approved intent. Settle routine undocumented details; route reserved human decisions through Orchestrator. Update authoritative originals within assigned authority and existing project update procedures, including affected glossary, summaries and dependency/criteria records as required.
 
   **If:** Authority is missing
-  - Step 1: Send the proposed source change through Orchestrator to its owner and explicitly mark it pending.
+  - Send the proposed source change through Orchestrator to its owner and explicitly mark it pending.
 - Step 5: Update only affected `GDDoc/` modules/stubs and routing entries. Check links, rule consistency and dependencies.
 
   **If:** Spec gameplay changes

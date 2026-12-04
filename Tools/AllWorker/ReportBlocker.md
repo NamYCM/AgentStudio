@@ -18,7 +18,7 @@ python -B "<studio-root>/Tools/AllWorker/report_blocker.py" --document-root "<do
 - Step 3: Preserve checkpoint. Independent work may continue.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile whether the blocker was recorded before retrying.
+- Reconcile whether the blocker was recorded before retrying.

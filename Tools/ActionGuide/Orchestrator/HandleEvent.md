@@ -3,15 +3,15 @@
 - Step 1: Retrieve returned messages.
 
   **For each:** Returned message ID
-  - Step 1: Run [GetMessage](../../AllRole/GetMessage.md).
+  - Run [GetMessage](../../AllRole/GetMessage.md).
 
 - Step 2: Handle owner decisions, including a complete PM question round or confirmation.
 
   **If:** Another owner question is outstanding
-  - Step 1: Leave this message pending.
+  - Leave this message pending.
 
   **Else if:** An owner decision is ready to handle
-  - Step 1: Persist the question and original message ID using [RecordIntake](../../Orchestrator/RecordIntake.md) before relaying it.
+  - Persist the question and original message ID using [RecordIntake](../../Orchestrator/RecordIntake.md) before relaying it.
 
   Route reserved decisions, all uncertainties required by the assigned discipline, and reference promotion to the owner. Answer on the owner's behalf only with explicit delegation.
 
@@ -22,29 +22,29 @@
   - Step 2: Return corrections or decisions to PM.
 
   **If:** Assignment change or spec update
-  - Step 1: Route to PM.
+  - Route to PM.
 
   **If:** An authorized new PM/GD/helper is needed
-  - Step 1: Use [CreateHelperAssignment](../../Orchestrator/CreateHelperAssignment.md).
+  - Use [CreateHelperAssignment](../../Orchestrator/CreateHelperAssignment.md).
 
   Pause affected dependent work, not independent work.
 
 - Step 4: Handle worker replies and handoffs.
 
   **If:** Live worker reply
-  - Step 1: Follow [Replies to existing workers](../../../Workflows/Orchestrator/Replies-to-Existing-Workers.md).
+  - Follow [Replies to existing workers](../../../Workflows/Orchestrator/Replies-to-Existing-Workers.md).
 
   **If:** Result or review notification
-  - Step 1: Use its recorded handoff, not the notification itself, as evidence.
+  - Use its recorded handoff, not the notification itself, as evidence.
 
 - Step 5: Mark messages handled only after actual handling. Keep owner-question messages pending until the answer or verified transfer is recorded. Process independent actionable events; do not reprocess a question already presented to the owner.
 - Step 6: Select the continuation.
 
   **If:** A new owner question is ready to relay
-  - Step 1: Follow [ASK_OWNER](AskOwner.md).
+  - Follow [ASK_OWNER](AskOwner.md).
 
   **Else if:** An already-presented question remains pending
-  - Step 1: Follow [YIELD](Yield.md) after independent event handling.
+  - Follow [YIELD](Yield.md) after independent event handling.
 
   **Else:**
-  - Step 1: Return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).
+  - Return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).

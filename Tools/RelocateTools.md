@@ -9,7 +9,7 @@
 - Step 2: Review the JSON result. It contains `moves`, `usage` (actual role stems inferred from links), and `overrides`. Review conditional reads, delegation boundaries, role extensions and non-link references against the current repository. The scanner traverses Python-selected action guides from the shared mapping; `Tools/ActionGuide/` is not relocated.
 
   **If:** Inference misses/overcounts actual role use
-  - Step 1: Create a UTF-8 JSON object mapping tool IDs to exact role stems (empty array for no roles) and supply `--overrides "<path>"`.
+  - Create a UTF-8 JSON object mapping tool IDs to exact role stems (empty array for no roles) and supply `--overrides "<path>"`.
 
   The folder rules use `AllRole` for every role and `AllWorker` for every role except Orchestrator (derived from current role documents); other subsets use sorted role names. Pinned tools retain their locations, including shared standalone command utilities and legacy tools. Internal modules are not exposed tools.
 

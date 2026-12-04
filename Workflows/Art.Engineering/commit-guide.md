@@ -6,7 +6,7 @@ At session end, commit your session's changes in the repository containing the d
 - Step 2: Find the branch using [task branch lookup](../Art.Engineering.Orchestrator/Task-Branch-Lookup.md).
 
   **If:** Existing match
-  - Step 1: Check out the match. If already checked out in another worktree, commit in that worktree.
+  - Check out the match. If already checked out in another worktree, commit in that worktree.
 
   **Else:**
   - Step 1: Recheck the branch list before creating it.
@@ -16,7 +16,7 @@ At session end, commit your session's changes in the repository containing the d
 - Step 5: From the worktree containing the verified project commit, run the [Document Snapshot guide](../../Tools/DocumentSnapshot.md). Supply the [resolved document root](../../Tools/CommonParameters/DocumentRoot.md) initialized by Setup. Include the branch, project commit ID and snapshot outcome in your handoff.
 
   **If:** Snapshot fails
-  - Step 1: Report the failure with the successful project commit ID.
+  - Report the failure with the successful project commit ID.
 
 ```text
 <type>: <short summary>

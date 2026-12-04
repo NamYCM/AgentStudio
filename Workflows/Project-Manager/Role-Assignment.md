@@ -5,7 +5,7 @@ Use the selection and review criteria below to assign each ticket by role name o
 ## Bounded defects
 
 **If:** Existing design defines observable behavior
-- Step 1: Assign one engineer per independent defect and independent QA.
+- Assign one engineer per independent defect and independent QA.
 
 **If:** Code fix restores an established appearance or behavior
 - Step 1: Engineering implements the fix.
@@ -16,10 +16,10 @@ Use the selection and review criteria below to assign each ticket by role name o
 - Step 2: Orchestrator dispatches Art/UX.
 
 **If:** Unsettled gameplay
-- Step 1: Add Game Design.
+- Add Game Design.
 
 **If:** Shared contract, architectural change or high-impact failure warrants it
-- Step 1: Add a separate test author or technical reviewer.
+- Add a separate test author or technical reviewer.
 
 ## Required discipline assessment
 

@@ -32,7 +32,7 @@ Maintain one persistent `<resolved-document-root>/GDDoc/` per project using [Doc
 - Step 3: Read the linked originals; a stub does not replace their authority. Preserve project-specific source precedence and update procedures.
 
 **Else:**
-- Step 1: Write scoped canonical design in its module within assigned authority. If the authoritative PM spec completely covers the area, use a link-only stub to that spec instead.
+- Write scoped canonical design in its module within assigned authority. If the authoritative PM spec completely covers the area, use a link-only stub to that spec instead.
 
 Keep current rules separate from proposals, research and task history. Indexes route readers rather than repeat rule explanations.
 
@@ -41,13 +41,13 @@ Before evaluating or answering, read the index if present, the relevant modules 
 ## Conditional procedures
 
 **If:** Feature evaluation or gameplay changes
-- Step 1: Follow [Design evaluation](../Workflows/Game-Design/Design-Evaluation.md).
+- Follow [Design evaluation](../Workflows/Game-Design/Design-Evaluation.md).
 
 **If:** Gameplay clarification
-- Step 1: Follow [Gameplay clarification](../Workflows/Game-Design/Gameplay-Clarification.md).
+- Follow [Gameplay clarification](../Workflows/Game-Design/Gameplay-Clarification.md).
 
   **If:** Canonical design changes are required
-  - Step 1: Apply the evaluation procedure.
+  - Apply the evaluation procedure.
 
 ## Deliver and verify
 

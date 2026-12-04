@@ -8,10 +8,10 @@
 
 ## Run checkpoint
 
-- Step 1: Save progress at meaningful boundaries.
+- Save progress at meaningful boundaries.
 
   **If:** Interruption, unreliable context or change in task assignment
-  - Step 1: Follow [Recovery](../Tools/ActionGuide/Orchestrator/Reconcile.md).
+  - Follow [Recovery](../Tools/ActionGuide/Orchestrator/Reconcile.md).
 
 ## Present and save
 
@@ -19,4 +19,4 @@
 - Step 2: Link snapshot and source records.
 
   **If:** A dependency diagram clarifies next tasks
-  - Step 1: Add it.
+  - Add it.

@@ -13,10 +13,10 @@ python -B "<studio-root>/Tools/AllWorker/create_message.py" --document-root "<do
 
 **Result:** Returns message (the native notification containing the generated message ID).
 
-- Step 1: Send the message to parent/controller, not an invented recipient. Preserve full owner-facing questions when relaying.
+- Send the message to parent/controller, not an invented recipient. Preserve full owner-facing questions when relaying.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile the message record before retrying; a failed call may have stored it.
+- Reconcile the message record before retrying; a failed call may have stored it.

@@ -9,7 +9,7 @@ Use rebase for routine synchronization.
 - Step 2: Record the stash reference, source checkout and intended destination. Keep unrelated changes in their own stash for restoration on their original branch.
 
 **If:** Pulling a tracking branch
-- Step 1: Pull with `git pull --rebase`.
+- Pull with `git pull --rebase`.
 
 **After the operation**
 
@@ -18,7 +18,7 @@ Use rebase for routine synchronization.
 - Step 2: Verify the restored diff and staged state.
 
   **If:** Restoration conflicts
-  - Step 1: Retain the stash until its changes have been reconciled and verified.
+  - Retain the stash until its changes have been reconciled and verified.
 
   **Else:**
-  - Step 1: Drop the matching stash entry after verification.
+  - Drop the matching stash entry after verification.

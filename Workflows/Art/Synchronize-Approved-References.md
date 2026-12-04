@@ -8,7 +8,7 @@ Use the procedure matching the event when adding references, changing sources, r
 - Step 3: Add entry; update category overview; validate.
 
   **If:** Registration fails
-  - Step 1: Repair and retry.
+  - Repair and retry.
 
   An unregistered copy does not confer approval.
 
@@ -28,7 +28,7 @@ Use the procedure matching the event when adding references, changing sources, r
 - Step 2: Update reference paths, or remove the old entry and add it to the new category.
 
   **If:** Addition fails
-  - Step 1: Restore the saved entry through the tool.
+  - Restore the saved entry through the tool.
 
 - Step 3: Keep the saved record until validation succeeds; only then remove authorized obsolete copies unused by other entries.
 

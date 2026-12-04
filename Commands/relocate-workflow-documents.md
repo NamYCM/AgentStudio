@@ -16,22 +16,22 @@ Run directly on explicit invocation. Resolve the Studio root from this command's
 - Step 4: **Verify.** Compare the final tree and diff against the initial inventory. Account for every original document as retained, relocated or consolidated; compare preserved instructions and normalized dependency relationships. Verify all affected references and fragments resolve, including from the relocated Studio root; search for stale paths and deleted-document references. Confirm every remaining document satisfies both rules and a second dry evaluation yields no changes. Run relevant existing checks unchanged.
 
   **If:** A check fails
-  - Step 1: Correct the affected change or report the unresolved blocker.
+  - Correct the affected change or report the unresolved blocker.
 
   Distinguish static checks from executed tests.
 - Step 5: **Report and publish.** Report relocated paths, consolidated source/destination sections, retained single-consumer documents and reasons, before/after workflow counts, updated references, checks and limitations. Preserve unrelated changes.
 
   **If:** Changes exist
-  - Step 1: Ask the user whether to commit and push them to the identified branch/remote. Where only remote editing is available, prepare the proposed changes without updating the branch until approval.
+  - Ask the user whether to commit and push them to the identified branch/remote. Where only remote editing is available, prepare the proposed changes without updating the branch until approval.
 
     **If:** Approved
-    - Step 1: Commit only this operation's changes, push to the approved destination, and verify the remote revision.
+    - Commit only this operation's changes, push to the approved destination, and verify the remote revision.
 
     **Else if:** Declined
-    - Step 1: Retain local changes without pushing.
+    - Retain local changes without pushing.
 
   **Else:**
-  - Step 1: Report a no-op.
+  - Report a no-op.
 
 ## Workflow document path rule
 

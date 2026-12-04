@@ -39,10 +39,10 @@ Before coding and implementation handoff, follow [Write Engineer Doc](../Workflo
 ## Deliver and verify
 
 **If:** Session end
-- Step 1: Follow the [commit guide](../Workflows/Art.Engineering/commit-guide.md) before handing off your work.
+- Follow the [commit guide](../Workflows/Art.Engineering/commit-guide.md) before handing off your work.
 
 **If:** Orchestrator-assigned merge conflict
-- Step 1: Resolve the conflict and send result status back.
+- Resolve the conflict and send result status back.
 
 - Step 1: Deliver code/configuration in normal source locations, implementation notes, changed files, reproducible verification and handoffs.
 - Step 2: Record evidence against acceptance criteria and identify regressions and unverified behavior.

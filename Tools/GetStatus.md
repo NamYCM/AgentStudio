@@ -14,7 +14,7 @@ python -B "<studio-root>/Tools/get_status.py" --document-root "<document-root>" 
 **Result:** Returns requests with ticket/dependency/worker summaries and record paths. Distinguish recorded from observed host status.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Correct the scope or reconcile unavailable records; report gaps without resuming work.
+- Correct the scope or reconcile unavailable records; report gaps without resuming work.

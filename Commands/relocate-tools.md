@@ -9,4 +9,4 @@ Standalone package maintenance; run only on explicit invocation. No Setup, PM or
 - Step 5: Report changes, tests, limitations and ask whether to commit/push to the identified branch.
 
   **If:** Approved
-  - Step 1: Publish.
+  - Publish.

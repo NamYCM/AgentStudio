@@ -6,20 +6,20 @@
 - Step 2: Check eligibility.
 
   **If:** Unknown role
-  - Step 1: Stop without writes. Explain local updates cannot create roles; suggest the global-role command, then rerun after creation. Do not switch commands or substitute roles automatically. Task specializations are not catalog roles; the user may explicitly target the existing parent for shared local rules.
+  - Stop without writes. Explain local updates cannot create roles; suggest the global-role command, then rerun after creation. Do not switch commands or substitute roles automatically. Task specializations are not catalog roles; the user may explicitly target the existing parent for shared local rules.
 
   **Else if:** Orchestrator/PM
-  - Step 1: Stop. They permit no local supplements/overrides; suggest the global-role command.
+  - Stop. They permit no local supplements/overrides; suggest the global-role command.
 
   **Else if:** Eligible worker
-  - Step 1: Establish requested changes and resolve [document root](../Tools/CommonParameters/DocumentRoot.md) from request/configuration. Ask only for remaining ambiguity, showing current rules when useful.
+  - Establish requested changes and resolve [document root](../Tools/CommonParameters/DocumentRoot.md) from request/configuration. Ask only for remaining ambiguity, showing current rules when useful.
 
 ## Write only the local supplement
 
-- Step 1: Read the selected global source and its exact-name local supplement if present. A missing or unreadable mapping blocks work.
+- Read the selected global source and its exact-name local supplement if present. A missing or unreadable mapping blocks work.
 
   **If:** Creating or editing procedural instructions
-  - Step 1: Read and apply [Action guide format](../DocumentFormat/ActionGuideFormat.md).
+  - Read and apply [Action guide format](../DocumentFormat/ActionGuideFormat.md).
 
 - Keep role-rule writes inside resolved `LocalRoles/`. Check actual paths/existing links against redirection into the studio or elsewhere. Create folders/supplements only for confirmed existing worker roles; a supplement creates no role.
 - Required delegation, review, checkpoint and assignment records follow the central workflow through the designated worker in authorized task-record locations; this does not broaden role-rule scope.

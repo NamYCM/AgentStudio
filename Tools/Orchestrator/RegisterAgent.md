@@ -14,10 +14,10 @@ python -B "<studio-root>/Tools/Orchestrator/register_agent.py" --document-root "
 **Result:** Returns status only. Do not invent settings.
 
 **If:** Event arrives before registration
-- Step 1: Reconcile actual worker state.
+- Reconcile actual worker state.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile the reservation and actual worker identity before retrying.
+- Reconcile the reservation and actual worker identity before retrying.

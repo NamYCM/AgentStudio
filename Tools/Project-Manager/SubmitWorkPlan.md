@@ -17,12 +17,12 @@ python -B "<studio-root>/Tools/Project-Manager/submit_work_plan.py" --document-r
 - Step 2: Insert actual relative Markdown links to the returned ticketRecords and request recordPath; use stable JSON pointers such as /assignmentOrder for specific fields.
 
   **If:** External tracker tickets
-  - Step 1: Keep links in the local handoff.
+  - Keep links in the local handoff.
 
 Owner confirmation and internal decisions must already be recorded.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile plan readiness and written records before retrying; do not accept a partially written plan.
+- Reconcile plan readiness and written records before retrying; do not accept a partially written plan.

@@ -5,7 +5,7 @@
 - Step 2: Resolve the filename under `<studio-root>/Roles/`.
 
   **If:** Role marked **Eligible**
-  - Step 1: Resolve the optional project source using the same filename under `<document-root>/LocalRoles/`.
+  - Resolve the optional project source using the same filename under `<document-root>/LocalRoles/`.
 
 Must follow: Don't read role file rule when you just want to know its path to tell sub agent to follow.
 

@@ -16,7 +16,7 @@ python -B "<studio-root>/Tools/get_setup_guide_if_necessary.py" --document-root 
 **Result:** Returns READY or SETUP_REQUIRED with guidePath/reasons.
 
 **If:** READY
-- Step 1: Continue without reading Setup.md.
+- Continue without reading Setup.md.
 
 **Else if:** SETUP_REQUIRED
 - Step 1: Follow the returned guide under the existing authorization.
@@ -25,7 +25,7 @@ python -B "<studio-root>/Tools/get_setup_guide_if_necessary.py" --document-root 
 Host capability and consent checks require actual observations.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Correct inputs or resolve the reported prerequisite before continuing; do not assume readiness.
+- Correct inputs or resolve the reported prerequisite before continuing; do not assume readiness.

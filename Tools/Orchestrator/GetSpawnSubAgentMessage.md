@@ -17,10 +17,10 @@ python -B "<studio-root>/Tools/Orchestrator/get_spawn_sub_agent_message.py" --do
 - Step 2: Register Agent with the selected assignment ID and actual worker ID.
 
 **If:** Dispatch fails
-- Step 1: Reconcile before releasing the reservation.
+- Reconcile before releasing the reservation.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile the reservation and actual native spawn state before retrying.
+- Reconcile the reservation and actual native spawn state before retrying.

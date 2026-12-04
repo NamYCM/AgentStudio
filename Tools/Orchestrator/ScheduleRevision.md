@@ -14,10 +14,10 @@ python -B "<studio-root>/Tools/Orchestrator/schedule_revision.py" --document-roo
 **Result:** Returns new assignmentIds. Keep unaffected tickets running;
 
 **If:** Material assignment/scope change
-- Step 1: PM reconciles the change.
+- PM reconciles the change.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile the ticket's ordered assignments and review history before retrying; avoid duplicate revisions.
+- Reconcile the ticket's ordered assignments and review history before retrying; avoid duplicate revisions.

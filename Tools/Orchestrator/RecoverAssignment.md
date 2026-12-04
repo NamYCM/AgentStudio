@@ -14,15 +14,15 @@ python -B "<studio-root>/Tools/Orchestrator/recover_assignment.py" --document-ro
 **Result:** Returns state.
 
 **If:** Existing worker can be reused after reconciliation
-- Step 1: Reuse it.
+- Reuse it.
 
 **Else:**
-- Step 1: Dispatch replacement after reconciliation.
+- Dispatch replacement after reconciliation.
 
 Never release an uncertain reservation blindly.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile the assignment and native worker state before retrying; do not release uncertain reservations.
+- Reconcile the assignment and native worker state before retrying; do not release uncertain reservations.

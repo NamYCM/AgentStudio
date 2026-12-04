@@ -18,7 +18,7 @@ python -B "<studio-root>/Tools/Orchestrator/get_reply_message.py" --document-roo
 - Step 3: Mark the original message handled only afterward.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile the stored reply and actual delivery before retrying.
+- Reconcile the stored reply and actual delivery before retrying.

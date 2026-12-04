@@ -10,7 +10,7 @@ python -B "<studio-root>/Tools/Orchestrator/create_helper_assignment.py" --docum
 - `--input`: UTF-8 JSON file path or pipe one UTF-8 JSON object on stdin; use actual values. Do not read Python source.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile helper records before retrying; do not create duplicate helpers.
+- Reconcile helper records before retrying; do not create duplicate helpers.

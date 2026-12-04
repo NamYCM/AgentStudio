@@ -14,7 +14,7 @@ python -B "<studio-root>/Tools/Orchestrator/accept_work_plan.py" --document-root
 **Result:** Returns GET_NEXT_ACTION.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile request, intake and PM state before retrying.
+- Reconcile request, intake and PM state before retrying.

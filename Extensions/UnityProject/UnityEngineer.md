@@ -6,10 +6,10 @@
 - Step 2: Assign acceptance-criterion IDs and identify integration, lifecycle, platform, performance and regression checks.
 
   **If:** Ambiguous or contradictory behavior
-  - Step 1: Ask the user and pause affected work.
+  - Ask the user and pause affected work.
 
   **Else:**
-  - Step 1: Record agreed requirements.
+  - Record agreed requirements.
 
 - Step 3: Set `repairRound = 0`: one initial attempt plus at most three repair rounds.
 
@@ -24,10 +24,10 @@
 - Step 6: Independent QA verifies the player-visible result.
 
   **If:** Reproduction unsuccessful
-  - Step 1: Apply the Studio independent-review stopping rule.
+  - Apply the Studio independent-review stopping rule.
 
 **Else if:** Feature
-- Step 1: Follow steps 2–10. Freeze the contract before assigning separate implementation and test authors.
+- Follow steps 2–10. Freeze the contract before assigning separate implementation and test authors.
 
 ## 2. Freeze the code contract
 
@@ -44,13 +44,13 @@ Keep all tests/helpers in explicit Editor-only test assemblies under `Assets/Edi
 Organize as `UnitTest/<Mode>/<Feature>/<Subfeature>/<Name>Tests.cs`: `EditorMode` outside PlayMode, `PlayMode` for runtime behavior, `GeneralMode` for both. Folders organize tests; configure execution separately:
 
 **If:** Supported and enabled
-- Step 1: Use `[RequiresPlayMode(false)]` / `[RequiresPlayMode(true)]` and verify discovery in the intended runner mode.
+- Use `[RequiresPlayMode(false)]` / `[RequiresPlayMode(true)]` and verify discovery in the intended runner mode.
 
 **Else:**
-- Step 1: Use Editor-discovered `UnitySetUp`/`UnityTearDown` or `UnityTest`, yielding `EnterPlayMode` before runtime assertions and `ExitPlayMode` during teardown. Use EditMode discovery even for files in `PlayMode`.
+- Use Editor-discovered `UnitySetUp`/`UnityTearDown` or `UnityTest`, yielding `EnterPlayMode` before runtime assertions and `ExitPlayMode` during teardown. Use EditMode discovery even for files in `PlayMode`.
 
 **If:** `GeneralMode`
-- Step 1: Share assertions but expose distinct EditMode/PlayMode executions; one test does not automatically run twice.
+- Share assertions but expose distinct EditMode/PlayMode executions; one test does not automatically run twice.
 
 Verify mode with `Application.isPlaying`, account for domain reloads, create runtime instances after entering PlayMode, and clean up objects, subscriptions and state. If neither approach works, report BLOCKED; do not silently change assemblies or upgrade packages. Track required standalone/device checks separately: Editor-only tests do not establish player-build correctness.
 
@@ -89,48 +89,48 @@ Agents must stay within their assigned responsibilities and must not recursively
 - Step 4: Review every acceptance criterion and perform applicable runtime/integration/build checks; tests are the minimum gate.
 
 **If:** All required checks pass
-- Step 1: Continue to step 10.
+- Continue to step 10.
 
 **Else:**
-- Step 1: Continue to step 8.
+- Continue to step 8.
 
 ## 8. Classify failures
 
 Apply the first matching branch:
 
 **If:** Implementation violates spec
-- Step 1: Assign implementation repair.
+- Assign implementation repair.
 
 **Else if:** Test contradicts spec or misses required behavior
-- Step 1: Cite the requirement; assign test repair.
+- Cite the requirement; assign test repair.
 
 **Else if:** Contract needs justified correction
-- Step 1: Coordinator updates it and sends the identical revision to both agents.
+- Coordinator updates it and sends the identical revision to both agents.
 
 **Else if:** Requirements cannot resolve disagreement
-- Step 1: Ask user; mark affected work BLOCKED.
+- Ask user; mark affected work BLOCKED.
 
 **Else if:** Tooling/environment prevents verification
-- Step 1: Report BLOCKED with the exact prerequisite.
+- Report BLOCKED with the exact prerequisite.
 
 Never delete, skip, weaken or change a valid assertion merely to pass.
 
 ## 9. Repair within budget
 
 **If:** `repairRound >= 3`
-- Step 1: Stop with FAILED: unresolved tests/checks, requirement IDs, expected/actual results, logs, attempted repairs and remaining issue.
+- Stop with FAILED: unresolved tests/checks, requirement IDs, expected/actual results, logs, attempted repairs and remaining issue.
 
 **Else:**
 - Step 1: Increment once per repair batch.
 
   **If:** AgentStudio ticket
-  - Step 1: Send the Orchestrator the spec, contract, relevant failures and task assignment. The Orchestrator assigns each needed repair in sequence. Keep test expectations independent of implementation logic. Contract repairs use the same budget; changing failure category never resets it. This internal Engineering budget is separate from independent-review rejections.
+  - Send the Orchestrator the spec, contract, relevant failures and task assignment. The Orchestrator assigns each needed repair in sequence. Keep test expectations independent of implementation logic. Contract repairs use the same budget; changing failure category never resets it. This internal Engineering budget is separate from independent-review rejections.
 
 - Step 2: Return to step 6, rerun the complete required feature suite and affected regressions, and repeat applicable acceptance checks.
 
 ## 10. Document and deliver
 
 **If:** Feature documentation exists
-- Step 1: Add only unit-test script paths, or a containing folder covering all relevant scripts. Keep results, verification evidence, commands and detailed test mappings out of feature docs; do not create docs solely to list tests.
+- Add only unit-test script paths, or a containing folder covering all relevant scripts. Keep results, verification evidence, commands and detailed test mappings out of feature docs; do not create docs solely to list tests.
 
 Confirm one canonical copy per authored script and no unintended duplicate discovery. Report PASSED only after compilation, required tests, acceptance review and applicable integration/runtime checks pass. Include changed files, executed checks, result/log locations and verification limits.

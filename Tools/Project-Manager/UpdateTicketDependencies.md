@@ -14,7 +14,7 @@ python -B "<studio-root>/Tools/Project-Manager/update_ticket_dependencies.py" --
 **Result:** Returns status only. Pause affected work until reconciliation is complete.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Correct invalid dependencies or reconcile the ticket state before retrying.
+- Correct invalid dependencies or reconcile the ticket state before retrying.

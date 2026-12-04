@@ -6,6 +6,6 @@
 - Step 3: Include role/agent, progress, evidence, priority, dependencies, next action and freshness. A status request never resumes production or changes lifecycle states. Relay existing evidence directly; additional investigation is a bounded task only when needed.
 
   **If:** Snapshot requested or required by the status command
-  - Step 1: Save a snapshot.
+  - Save a snapshot.
 
 Close work only after required deliverables, independent checks, integration and reserved owner decisions are complete. Preserve unresolved verification as an explicit blocker.

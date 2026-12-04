@@ -11,10 +11,10 @@ Called from Setup.md only for the actual Codex host, including migration of an e
 - Step 3: Act on authorization and capabilities.
 
   **If:** Declined, unsupported or blocked
-  - Step 1: Record the reason and retain native bounded waits. No change on decline or repeat prompt during ordinary commands.
+  - Record the reason and retain native bounded waits. No change on decline or repeat prompt during ordinary commands.
 
   **Else if:** Explicitly authorized and supported, and flag disabled
-  - Step 1: Use the actual executable's `codex features enable wake_on_agent_messages`.
+  - Use the actual executable's `codex features enable wake_on_agent_messages`.
 
   Do not hand-edit TOML or commit user configuration. Respect sandbox/approval requirements. Record errors rather than assume success.
 - Step 4: Verify the exact flag is true in effective configuration with `codex features list`.
@@ -28,7 +28,7 @@ Called from Setup.md only for the actual Codex host, including migration of an e
 - Step 5: Run the live smoke test below before marking mode verified. Persist pending probe, probeIds, invokingRequest and core status incomplete using SaveSetup before yielding. On automatic completion notifications record evidence (IDs, turn boundaries, host/version/config scope and outcome). Finish Setup and continue the invoking Implement if applicable.
 
   **If:** Interrupted or wake fails
-  - Step 1: Explicitly resume Setup and reconcile probes; ask whether to retry or use bounded waits.
+  - Explicitly resume Setup and reconcile probes; ask whether to retry or use bounded waits.
 
   Do not poll. User-triggered resume is not proof of wake.
 - Step 6: Use SaveSetup to update codexEventWake: schemaVersion:1, hostVersion, configScope, consentReference or declineReason, mode ("native" only after live verification; otherwise "bounded"), state ("verified", "declined", "unsupported", "pending_restart", "pending_probe", or "failed"), and evidence or blocker. Preserve existing records. Pending approved setup is incomplete until resolved; optional decline/unsupported/failure with bounded fallback does not block other Setup. Manual Setup may revisit recorded choice. Known host/version/config change invalidates affected evidence. To disable later ask permission and use actual executable's `codex features disable wake_on_agent_messages`; do not disable a preexisting feature without consent.
@@ -42,17 +42,17 @@ Fresh root normal/default-mode session, no active goal/auto-continuation or inco
 - Step 3: On completion (which should start a new parent turn without user input), record first result.
 
   **If:** Another worker remains
-  - Step 1: Yield again.
+  - Yield again.
 
 - Step 4: Verify both results; if available inspect sanitized turn/event metadata after the test for no intervening parent inference.
 
   **If:** Notifications coalesce
-  - Step 1: Verify both arrived without polling.
+  - Verify both arrived without polling.
 
   User-driven check is not proof. Do not use one-shot noninteractive codex exec.
 
   **If:** Host cannot wake or goal forces continuation
-  - Step 1: Use bounded waits.
+  - Use bounded waits.
 
 ## Production
 

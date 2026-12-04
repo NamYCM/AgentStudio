@@ -17,7 +17,7 @@ python -B "<studio-root>/Tools/Orchestrator/record_intake.py" --document-root "<
 - Step 2: After verified delivery, clear answerAwaitingDelivery. Use null to clear question/answer. Never invent consent.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Inspect the intake record before retrying; never duplicate an owner decision.
+- Inspect the intake record before retrying; never duplicate an owner decision.

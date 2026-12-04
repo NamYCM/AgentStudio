@@ -14,7 +14,7 @@ python -B "<studio-root>/Tools/Project-Manager/insert_assignment.py" --document-
 **Result:** Returns assignmentId. Reconcile affected scope, criteria and reviews before telling controller to resume.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile the ticket order and assignment record before retrying; avoid duplicate inserts.
+- Reconcile the ticket order and assignment record before retrying; avoid duplicate inserts.

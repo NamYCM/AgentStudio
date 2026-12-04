@@ -8,13 +8,13 @@ When a capability, access right, tool, hardware resource, or evidence source is 
 - Step 4: Check readiness.
 
   **If:** Dependencies and access are ready
-  - Step 1: Retry blocked work.
+  - Retry blocked work.
 
   **Else:**
-  - Step 1: Keep it blocked.
+  - Keep it blocked.
 - Step 5: Check escalation needs.
 
   **If:** Human access, hardware, approval, or a capability cannot be supplied autonomously within agreed limits
-  - Step 1: Escalate.
+  - Escalate.
 
 Mark results unverified when evidence or live signals are missing. Actual paid services require owner-authorized credentials and spending limits.

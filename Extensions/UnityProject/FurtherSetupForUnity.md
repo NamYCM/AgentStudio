@@ -5,18 +5,18 @@
 - Step 1: Resolve studio/document roots from Setup. Detect Unity by `ProjectSettings/ProjectVersion.txt`, `Assets/` and `Packages/manifest.json` at the project root.
 
   **If:** Unity markers absent
-  - Step 1: Search nested folders excluding generated/cache directories.
+  - Search nested folders excluding generated/cache directories.
 
   **If:** Several projects match
-  - Step 1: Ask which project.
+  - Ask which project.
 
 - Step 2: Before installation, present the full setup: Unity CLI (Editor/modules and project opening), Unity Test Framework (Engineering unit tests), and uloop CLI, project package and agent skills (gameplay automation).
 
   **If:** Consent missing
-  - Step 1: Ask for consent.
+  - Ask for consent.
 
   **If:** Declined
-  - Step 1: Stop.
+  - Stop.
 
 - Step 3: Inspect Unity version and packages after consent.
 
@@ -35,11 +35,11 @@ Reuse installed components and compatible versions. Mark verified components ava
 - Step 1: Check `uloop -v` and installation locations.
 
   **If:** Host CLI absent
-  - Step 1: Install it.
+  - Install it.
 - Step 2: Check project package compatibility.
 
   **If:** Package absent
-  - Step 1: Run `uloop package install` from the selected project.
+  - Run `uloop package install` from the selected project.
 - Step 3: Reuse agent skills or install missing ones with the documented host option (`uloop skills install --agents` for Codex).
 - Step 4: Open the project and verify connection.
 
@@ -50,9 +50,9 @@ Reuse installed components and compatible versions. Mark verified components ava
 - Step 3: Verify copied contents and links. Use [SaveSetup](../../Tools/SaveSetup.md) to save `unitySetup` with projectPath, projectVersion, consentReference, components, roleSynchronization, blockers and status. Do not edit Setup.json directly.
 
 **If:** All Unity steps verify
-- Step 1: Mark Unity setup complete.
+- Mark Unity setup complete.
 
 **Else:**
-- Step 1: Mark Unity setup incomplete.
+- Mark Unity setup incomplete.
 
 Keep core setup status separate and activate available roles with explicit capability limits. On rerun, check every step and complete only missing installations/references or outdated copies.

@@ -3,7 +3,7 @@
 For a visual deliverable, use the current brief and approved owner decisions. This includes UI/UX, images, models, animation, VFX, visual feedback and procedural effects.
 
 **If:** Visual direction, references, rights, production methods or tools are uncertain
-- Step 1: Follow [Art uncertainty routing](Art-Uncertainty.md).
+- Follow [Art uncertainty routing](Art-Uncertainty.md).
 
 ## 1. Prepare context
 
@@ -21,14 +21,14 @@ Asset presence, filenames such as `final`, technical validation and peer approva
 - Step 3: Check registry coverage.
 
   **If:** Registry coverage is incomplete
-  - Step 1: Search relevant project asset locations.
+  - Search relevant project asset locations.
 
   Inspected unregistered assets may be reusable without being approved style references; an empty registry does not prove absence.
 - Step 4: Prefer **reuse unchanged -> adapt existing -> create new** within the brief and approved direction. An explicit new-design request overrides this priority.
 - Step 5: Before execution, record selected source/reference paths, the choice and a short rationale in the task record.
 
   **If:** No asset reference matches
-  - Step 1: Record the search scope and absence of matches.
+  - Record the search scope and absence of matches.
 
   Claim inspection or tool success only when observed.
 
@@ -37,7 +37,7 @@ Asset presence, filenames such as `final`, technical validation and peer approva
 - Step 1: Follow approved `ArtStyle.md` guidance and technical requirements. Pass selected actual reference images to generation/editing tools when supported.
 
   **If:** A required reference cannot be read or passed
-  - Step 1: Report the limitation and ask the owner before dependent creation.
+  - Report the limitation and ask the owner before dependent creation.
 
   A plausible image does not verify animation, model, shader or integration correctness.
 - Step 2: Keep candidates in authorized task/project working locations outside `ArtDoc/References/`; production assets belong in authorized project asset locations. Preserve specified source/editable files, provenance and applicable engine asset identity/import metadata.
@@ -49,7 +49,7 @@ Asset presence, filenames such as `final`, technical validation and peer approva
 Before searching or mutating registries, read the [registry CLI](../../Tools/Art/README.md) for schema, commands and failure behavior. Use it for **every JSON mutation**; copying and integration are separate coordinated actions.
 
 **If:** Execution is unavailable or validation fails
-- Step 1: Investigate, escalate and leave registration pending; never hand-edit or reset malformed JSON.
+- Investigate, escalate and leave registration pending; never hand-edit or reset malformed JSON.
 
 - `source_path` uniquely identifies the project-relative working asset across categories; there is no `id`. Use forward slashes; case-only aliases are duplicates.
 - ArtDoc-relative `reference_paths` under `References/` hold approved copies/previews. `reference_notes` identify the qualities to follow, not a requirement to copy every feature.
@@ -58,8 +58,8 @@ Before searching or mutating registries, read the [registry CLI](../../Tools/Art
 
 ## 4. Synchronize approved references
 
-- Step 1: Follow [4. Synchronize approved references](Synchronize-Approved-References.md).
+- Follow [4. Synchronize approved references](Synchronize-Approved-References.md).
 
 ## 5. Verify completion
 
-- Step 1: Follow [5. Verify completion](Verify-Art-Completion.md).
+- Follow [5. Verify completion](Verify-Art-Completion.md).

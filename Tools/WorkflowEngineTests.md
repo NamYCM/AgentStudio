@@ -1,6 +1,6 @@
 # Workflow engine verification
 
-- Step 1: Run from the Studio root using Python 3.10+:
+- Run from the Studio root using Python 3.10+:
 
 ```powershell
 python -B -m unittest discover -s Tools/Tests -p "test_*.py" -v
@@ -13,4 +13,4 @@ The first suite exercises a temporary document root with fake native worker IDs;
 - Step 2: Verify a second preview after approved changes.
 
 **If:** Live integration verification
-- Step 1: Use a disposable project with real configured native controls: initial setup, PM approval, delivery, question/reply, independent review, wake/yield, recovery and merge. The simulated tests do not verify the host's actual spawn or wake behavior.
+- Use a disposable project with real configured native controls: initial setup, PM approval, delivery, question/reply, independent review, wake/yield, recovery and merge. The simulated tests do not verify the host's actual spawn or wake behavior.

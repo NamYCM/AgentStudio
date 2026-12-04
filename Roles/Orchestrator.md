@@ -11,16 +11,16 @@ Stable ID `studio.orchestrator`. Global only. Keep the current host model.
 ## 2. When receiving a sub-agent notification
 
 **If:** Standalone helper's final handoff
-- Step 1: Return to its invoking command.
+- Return to its invoking command.
 
 **Else if:** Routine progress
-- Step 1: Follow [Yield](../Tools/ActionGuide/Orchestrator/Yield.md).
+- Follow [Yield](../Tools/ActionGuide/Orchestrator/Yield.md).
 
 **Else if:** Explicit host failure
-- Step 1: Follow [Next Action](#6-next-action) with hostFailure.
+- Follow [Next Action](#6-next-action) with hostFailure.
 
 **Else if:** Actionable message or completion notification
-- Step 1: Follow [Next Action](#6-next-action) for the current request with actual received message IDs. Do not restart Implement or PM intake.
+- Follow [Next Action](#6-next-action) for the current request with actual received message IDs. Do not restart Implement or PM intake.
 
 ## 3. When receiving a user answer
 
@@ -28,10 +28,10 @@ Stable ID `studio.orchestrator`. Global only. Keep the current host model.
 - Step 2: Route the answer.
 
   **If:** Worker question
-  - Step 1: Follow [Replies to existing workers](../Workflows/Orchestrator/Replies-to-Existing-Workers.md), forwarding the complete answer to the same worker. PM handles incomplete answers through its grilling skill.
+  - Follow [Replies to existing workers](../Workflows/Orchestrator/Replies-to-Existing-Workers.md), forwarding the complete answer to the same worker. PM handles incomplete answers through its grilling skill.
 
   **Else if:** Controller-owned decision
-  - Step 1: Record the actual authorization and continue the waiting action within that scope.
+  - Record the actual authorization and continue the waiting action within that scope.
 
 ## 4. When receiving an explicit Resume request
 
@@ -48,7 +48,7 @@ Stable ID `studio.orchestrator`. Global only. Keep the current host model.
   - Step 1: Route reconciliation to PM.
 
     **If:** A new helper is required
-    - Step 1: Use [CreateHelperAssignment](../Tools/Orchestrator/CreateHelperAssignment.md).
+    - Use [CreateHelperAssignment](../Tools/Orchestrator/CreateHelperAssignment.md).
   - Step 2: Notify affected workers and pause dependent work only.
 
   **If:** Explicit state change

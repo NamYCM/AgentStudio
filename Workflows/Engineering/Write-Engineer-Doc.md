@@ -15,7 +15,7 @@ Use `<resolved-document-root>/EngineerDoc/`, resolving the project document root
 - Step 1: Check for the master index.
 
   **If:** Master index is present
-  - Step 1: Read it and select documents by the task’s behavior, source area or interface; follow only relevant part/dependency links. Reuse unchanged documents already in the session context.
+  - Read it and select documents by the task’s behavior, source area or interface; follow only relevant part/dependency links. Reuse unchanged documents already in the session context.
 - Step 2: Read the selected documents to locate the relevant source. Inspect implementation, callers and tests as needed for the actual change; documentation does not replace that inspection. Expand to other areas only when the task or discovered dependencies require it.
 **If:** Missing index, missing feature coverage or stale documentation
 - Step 1: Continue with targeted source discovery; do not block work or require documentation backfill.
@@ -26,13 +26,13 @@ Use `<resolved-document-root>/EngineerDoc/`, resolving the project document root
 - Step 1: Create or update documents for the areas implemented or changed, including affected interface/dependency descriptions.
 
   **If:** Folder or master index is absent
-  - Step 1: Bootstrap the missing coverage.
+  - Bootstrap the missing coverage.
 
   Keep coverage scoped to this work; existing unrelated systems need no backfill.
 - Step 2: Describe the current design using the compact outline below. Include only details useful for deciding relevance or safely navigating the implementation.
 
   **If:** Existing document still accurately describes a small change
-  - Step 1: Verify it rather than adding redundant text.
+  - Verify it rather than adding redundant text.
 - Step 3: Add or revise master/area index entries when coverage, purpose, paths or reading conditions change. Remove obsolete descriptions and links for replaced or deleted parts.
 - Step 4: Check that affected documents match the implementation, source paths/symbols exist, and index links resolve. In the normal handoff, identify the documentation paths updated or checked unchanged. Keep task progress and verification results in the existing task records.
 

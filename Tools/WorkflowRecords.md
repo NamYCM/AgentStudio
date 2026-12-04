@@ -28,7 +28,7 @@ Tools use bounded exclusive path locks and atomic replacement. Lock records expo
  Request-level locks serialize related record operations; dispatch reservation uses a global lock. Multiple files are not a transaction.
 
 **If:** Crash between writes
-- Step 1: Reconcile against observed state.
+- Reconcile against observed state.
 
  Do not delete historical or pending evidence.
 

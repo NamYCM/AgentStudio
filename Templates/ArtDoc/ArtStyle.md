@@ -4,10 +4,10 @@
 
 This template confirms no visual direction.
 
-- Step 1: Discover existing approved direction.
+- Discover existing approved direction.
 
   **If:** Missing or uncertain points
-  - Step 1: Ask the owner before dependent final creation.
+  - Ask the owner before dependent final creation.
 
 
 Existing assets alone do not establish approval.

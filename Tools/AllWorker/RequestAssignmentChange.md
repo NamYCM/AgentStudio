@@ -17,7 +17,7 @@ python -B "<studio-root>/Tools/AllWorker/request_assignment_change.py" --documen
 - Step 2: Pause affected work until PM reconciles.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Reconcile whether the request was recorded before retrying.
+- Reconcile whether the request was recorded before retrying.

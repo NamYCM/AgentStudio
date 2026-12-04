@@ -13,15 +13,15 @@ python -B "<studio-root>/Tools/Orchestrator/get_next_action.py" --document-root 
 
 **Result:** action and guidePath (relative to Studio root). DISPATCH also returns ordered dispatch assignment IDs, afterBatch and afterBatchGuidePath. HANDLE_EVENT returns messageIds; ACCEPT_TICKET and SCHEDULE_REVISION return ticketId; STOP and RECONCILE include reason/deferred candidates when available.
 
-- Step 1: Follow the returned guidePath with this result.
+- Follow the returned guidePath with this result.
 
   **If:** Dispatch completed and facts remain unchanged
-  - Step 1: Follow afterBatchGuidePath.
+  - Follow afterBatchGuidePath.
 
 Never infer host capacity from silence.
 
 **If:** Exit 0 / `status: ok`
-- Step 1: Treat the tool call as successful.
+- Treat the tool call as successful.
 
 **Else:**
-- Step 1: Correct observed inputs or reconcile recorded state before replanning.
+- Correct observed inputs or reconcile recorded state before replanning.
