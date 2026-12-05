@@ -12,7 +12,7 @@ Run on explicit request or when an invoked Studio command needs initial setup. S
   - Follow [Codex event-driven setup](Extensions/Codex/README.md#setup-only-activation). Respect the explicit permission and restart/probe boundaries; resume only the affected stage when pending.
 
 - Step 4: Follow [Skills setup](Setup/Skills.md).
-- Step 5: Independently verify roots, inventory, README, workflow, Commands links, runtime, mappings, controls and skill configuration.
+- Step 5: Independently verify roots, inventory, README and command procedure links, runtime, mappings, controls and skill configuration.
 
   **If:** Core setup is incomplete according to SaveSetup or actual verification
   - Follow [GetSetupGuideIfNecessary](Tools/GetSetupGuideIfNecessary.md) for only the remaining work. Return after that procedure; do not repeat finalization.

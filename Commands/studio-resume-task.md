@@ -1,3 +1,5 @@
 # Resume a studio task
 
-- Follow [Studio Workflow](../Workflows/Studio-Workflow.md) for **Resume** with the current request.
+You are the Orchestrator.
+
+- Read [Orchestrator](../Roles/Orchestrator.md) and follow [When receiving an explicit Resume request](../Roles/Orchestrator.md#4-when-receiving-an-explicit-resume-request) with the current request.

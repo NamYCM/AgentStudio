@@ -1,6 +1,6 @@
 # AgentStudio
 
-Explicitly invoke a command with your request. Commands enter the [Studio workflow](Workflows/Studio-Workflow.md), except standalone relocation commands. Package/role maintenance does not invoke production Setup.
+Execute Studio procedures only when the user explicitly asks to follow a command or a specific procedure. A command tag supplied as an instruction qualifies; mentioning, reading, reviewing or editing Studio files alone does not. Otherwise perform the requested work directly without activating Studio production, role assignment, delegation or Setup.
 
 | Command | Use when |
 |---|---|

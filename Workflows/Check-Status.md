@@ -1,5 +1,10 @@
 # Check studio status
 
+**If:** No compatible Python 3.10+ interpreter
+- Follow [Python prerequisite](../Setup/Python.md) with explicit authorization for any installation. Stop if unavailable.
+
+Do not run production Setup or resume production.
+
 ## Assemble an evidenced snapshot
 
 - Step 1: Run [Get Status](../Tools/GetStatus.md) for the selected scope; use returned JSON record paths and current Status/Handoff references. Fetch linked brief, assignment, checkpoint, work-log and evidence sections only for missing, stale, contradictory or requested facts. Follow recorded paths rather than assuming a task layout.
@@ -8,10 +13,10 @@
 
 ## Run checkpoint
 
-- Save progress at meaningful boundaries.
+- Save reporting progress at meaningful boundaries.
 
   **If:** Interruption, unreliable context or change in task assignment
-  - Follow [Recovery](../Tools/ActionGuide/Orchestrator/Reconcile.md).
+  - Report the interruption and evidence gaps without recovering or modifying production assignments.
 
 ## Present and save
 
