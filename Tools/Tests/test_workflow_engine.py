@@ -79,6 +79,22 @@ class EngineTests(unittest.TestCase):
         self.call("submit_review", assignmentId=aid, verdict=verdict,
                   findings=["Observed behavior"], evidence=["review.md"], candidateRevision="revision-1")
 
+    def test_verified_native_wake_selects_end_turn(self):
+        path = self.store.root / "Setup.json"
+        setup = read(path)
+        setup["hostCapabilities"]["host"] = "Codex"
+        setup["codexEventWake"] = {"schemaVersion": 1, "state": "verified", "mode": "native",
+                                   "hostVersion": "test", "configScope": "user",
+                                   "consentReference": "test approval", "evidence": "live probe"}
+        atomic_write(path, setup)
+        self.start()
+        self.assertEqual(self.action()["afterBatch"], "END_TURN")
+        self.dispatch("PM-INITIAL")
+        self.assertEqual(self.action()["action"], "END_TURN")
+        setup["codexEventWake"].update(state="declined", mode="bounded")
+        atomic_write(path, setup)
+        self.assertEqual(self.action()["action"], "WAIT")
+
     def test_setup_ready_and_missing(self):
         self.assertEqual(self.call("get_setup_guide_if_necessary", projectRoot=str(self.project))["action"], "READY")
         self.assertEqual(self.call("get_setup_guide_if_necessary", projectRoot=str(self.project),

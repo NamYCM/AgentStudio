@@ -99,7 +99,10 @@ def plan_dispatch(snapshot):
         dispatch.append(candidate["id"])
         occupied_tickets.add(ticket)
 
-    after_batch = "ASK_OWNER" if owner else "YIELD" if active or dispatch else "STOP"
+    idle = snapshot.get("idleAction", "WAIT")
+    if idle not in ("WAIT", "END_TURN"):
+        raise ValueError("Invalid idleAction")
+    after_batch = "ASK_OWNER" if owner else idle if active or dispatch else "STOP"
     if dispatch:
         return {"action": "DISPATCH", "dispatch": dispatch, "afterBatch": after_batch,
                 "slots": slots, "deferred": deferred}

@@ -18,10 +18,10 @@ class OutputTests(unittest.TestCase):
         f = self.fixture
         f.plan(second=True)
         self.assertEqual(f.action(), {"status": "ok", "action": "DISPATCH", "guidePath": "Tools/ActionGuide/Orchestrator/Dispatch.md",
-                                     "dispatch": ["E1"], "afterBatch": "YIELD",
-                                     "afterBatchGuidePath": "Tools/ActionGuide/Orchestrator/Yield.md"})
+                                     "dispatch": ["E1"], "afterBatch": "WAIT",
+                                     "afterBatchGuidePath": "Tools/ActionGuide/Orchestrator/Wait.md"})
         f.dispatch("E1")
-        self.assertEqual(f.action(), {"status": "ok", "action": "YIELD", "guidePath": "Tools/ActionGuide/Orchestrator/Yield.md"})
+        self.assertEqual(f.action(), {"status": "ok", "action": "WAIT", "guidePath": "Tools/ActionGuide/Orchestrator/Wait.md"})
         self.assertEqual(f.action(ownerQuestionPending=True), {"status": "ok", "action": "ASK_OWNER", "guidePath": "Tools/ActionGuide/Orchestrator/AskOwner.md"})
         self.assertEqual(f.action(hostFailure=True), {"status": "ok", "action": "RECONCILE", "guidePath": "Tools/ActionGuide/Orchestrator/Reconcile.md",
                                                      "reason": "Explicit unresolved host failure"})
@@ -29,6 +29,16 @@ class OutputTests(unittest.TestCase):
         f.dispatch("Q1")
         f.review("Q1", "PASS")
         self.assertEqual(f.action(), {"status": "ok", "action": "ACCEPT_TICKET", "guidePath": "Tools/ActionGuide/Orchestrator/AcceptTicket.md", "ticketId": "T1"})
+
+    def test_deferred_owner_question_keeps_non_native_worker_waiting(self):
+        f = self.fixture
+        f.start()
+        f.dispatch("PM-INITIAL")
+        created = self.call("create_message", assignmentId="PM-INITIAL", messageType="QUESTION",
+                            content="Owner question", blocking=True)
+        mid = created["message"].split(" | ", 1)[1]
+        self.call("record_intake", outstandingQuestion={"messageId": mid, "content": "Owner question"})
+        self.assertEqual(f.action(deferredOwnerMessageIds=[mid])["action"], "WAIT")
 
     def test_message_and_acknowledgment_contracts(self):
         f = self.fixture
@@ -119,11 +129,11 @@ class OutputTests(unittest.TestCase):
 
     def test_projection_does_not_mutate_original_or_hide_errors(self):
         internal = {"status": "ok", "action": "DISPATCH", "dispatch": ["A"],
-                    "afterBatch": "YIELD", "slots": 3, "deferred": [{"id": "B", "reason": "capacity"}]}
+                    "afterBatch": "WAIT", "slots": 3, "deferred": [{"id": "B", "reason": "capacity"}]}
         expected = dict(internal)
         self.assertEqual(public_output("get_next_action", {}, internal),
-                         {"status": "ok", "action": "DISPATCH", "guidePath": "Tools/ActionGuide/Orchestrator/Dispatch.md", "dispatch": ["A"], "afterBatch": "YIELD",
-                          "afterBatchGuidePath": "Tools/ActionGuide/Orchestrator/Yield.md"})
+                         {"status": "ok", "action": "DISPATCH", "guidePath": "Tools/ActionGuide/Orchestrator/Dispatch.md", "dispatch": ["A"], "afterBatch": "WAIT",
+                          "afterBatchGuidePath": "Tools/ActionGuide/Orchestrator/Wait.md"})
         self.assertEqual(internal, expected)
         error = {"status": "error", "message": "Actual error"}
         self.assertEqual(public_output("register_agent", {}, error), error)

@@ -14,7 +14,7 @@ Stable ID `studio.orchestrator`. Global only. Keep the current host model.
 - Return to its invoking command.
 
 **Else if:** Routine progress
-- Follow [Yield](../Tools/ActionGuide/Orchestrator/Yield.md).
+- Follow [Next Action](#6-next-action) for the existing request.
 
 **Else if:** Explicit host failure
 - Follow [Next Action](#6-next-action) with hostFailure.

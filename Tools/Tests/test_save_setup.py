@@ -1,4 +1,4 @@
-"""Exercise the Setup writer without performing any real setup."""
+"""Setup repair and migration tests without real host setup."""
 import concurrent.futures
 import json
 from pathlib import Path
@@ -22,153 +22,173 @@ class SaveSetupTests(unittest.TestCase):
         self.engine = Engine(self.root)
         self.path = self.root / "Studio/Setup.json"
 
-    def save(self, patch):
-        return self.engine.run("save_setup", patch)
+    def save(self, section, observations, **kw):
+        return self.engine.run("save_setup", {"section": section, "observations": observations, **kw})
 
-    def gate(self):
-        return self.engine.run("get_setup_guide_if_necessary", {"projectRoot": str(self.project)})
+    def gate(self, **kw):
+        return self.engine.run("get_setup_guide_if_necessary", {"projectRoot": str(self.project), **kw})
 
-    def complete(self):
-        return {
-            "schemaVersion": 1, "policyVersion": "agent-tiers-skills-v2",
-            "revision": "agent-supplied-1", "verifiedAtUtc": "2026-12-02T08:00:00Z",
-            "consentReference": "owner-confirmation", "projectRoot": str(self.project),
-            "studioRoot": str(STUDIO), "documentRoot": str(self.root),
-            "tiers": {key: {"model": "test-model", "reasoningEffort": "medium"}
-                      for key in ("High", "Medium", "Low")},
-            "hostCapabilities": {"host": "test", "supportedControls": ["spawn", "wait"],
-                                 "evidence": "verified in fixture"},
-            "skillSetup": {"repository": "test-repo", "installationMethod": "test-method",
-                           "installationLocation": "test-path", "installedRevision": None,
-                           "allSkillsVerified": True, "configurationPaths": {"tracker": "tracker.md"},
-                           "setupSkillOutcome": "verified in fixture"},
-            "status": "complete", "blockers": [],
-        }
+    def project_setup(self):
+        self.save("project", {"projectRoot": str(self.project), "consentReference": "approved"})
 
-    def test_complete_creation_preserves_all_supplied_metadata(self):
-        fixture = self.complete()
-        result = self.save(fixture)
-        self.assertEqual(read(self.path), fixture)
-        self.assertEqual(result["revision"], fixture["revision"])
-        self.assertEqual(result["setupStatus"], "complete")
-        self.assertEqual(result["recordPath"], str(self.path))
+    def host_setup(self, host="test"):
+        self.save("host", {"hostCapabilities": {"host": host, "supportedControls": ["spawn", "wait"],
+                                                 "evidence": "fixture evidence"},
+                           "tiers": {tier: {"model": "model", "reasoningEffort": "medium"}
+                                     for tier in ("High", "Medium", "Low")}})
+
+    def skills_setup(self):
+        self.save("skills", {"repository": "repo", "installationMethod": "test",
+                             "installationLocation": "test", "allSkillsVerified": True,
+                             "configurationPaths": {"tracker": "tracker.md"}, "setupSkillOutcome": "verified"})
+
+    def complete(self, host="test"):
+        self.project_setup()
+        self.host_setup(host)
+        self.skills_setup()
+        if host != "Codex":
+            self.finalize()
+
+    def finalize(self):
+        self.save("finalization", {"verified": True, "evidence": "non-Git test project; Unity not applicable"})
+
+    def test_initial_setup_requires_finalization(self):
+        self.project_setup()
+        self.host_setup()
+        self.skills_setup()
+        self.assertIn("sections 2–4", self.gate()["guide"])
+        self.finalize()
         self.assertEqual(self.gate()["action"], "READY")
-        self.assertEqual(list(self.engine.store.locks.glob("*.json")), [])
 
-    def test_partial_update_preserves_other_values(self):
-        self.save(self.complete())
-        self.save({"tiers": {"Medium": {"model": "new-model"}}})
-        expected = self.complete()
-        expected["tiers"]["Medium"]["model"] = "new-model"
-        self.assertEqual(read(self.path), expected)
+    def test_new_project_full_guide(self):
+        self.assertEqual(self.gate()["guide"], "Read and follow Setup.md.")
+        self.assertFalse(self.path.exists())
 
-    def test_legacy_unknown_fields_preserved_but_new_unknowns_rejected(self):
-        old = self.complete()
-        old["historicalInstallation"] = {"oldRevision": "123"}
-        old["tiers"]["Medium"]["historicalDetail"] = "retained"
-        atomic_write(self.path, old)
-        self.save({"tiers": {"Medium": {"model": "new"}}})
-        expected = old
-        expected["tiers"]["Medium"]["model"] = "new"
-        self.assertEqual(read(self.path), expected)
-        before = self.path.read_bytes()
-        for patch in ({"unknown": "x"}, {"tiers": {"Medium": {"newField": "x"}}},
-                      {"tiers": {"Extra": {"model": "x"}}},
-                      {"hostCapabilities": {"typo": "x"}}):
-            with self.subTest(patch=patch), self.assertRaises(ValueError):
-                self.save(patch)
-            self.assertEqual(self.path.read_bytes(), before)
+    def test_generated_metadata_and_complete(self):
+        self.complete()
+        record = read(self.path)
+        self.assertEqual(record["schemaVersion"], 1)
+        self.assertEqual(record["status"], "complete")
+        self.assertTrue(record["revision"])
+        self.assertTrue(record["verifiedAtUtc"])
+        self.assertEqual(self.gate()["action"], "READY")
+        self.assertEqual(read(self.path), record)
 
-    def test_invalid_type_or_missing_complete_fields_rejected(self):
+    def test_missing_codex_field_only_returns_codex_guide(self):
+        self.complete("Codex")
+        output = self.gate()
+        self.assertIn("Extensions/Codex/README.md", output["guide"])
+        self.assertNotIn("Setup/Skills.md", output["guide"])
+        self.assertNotIn("Setup/HostConfiguration.md", output["guide"])
+        self.save("codexEventWake", {"state": "declined", "declineReason": "owner declined"})
+        self.finalize()
+        self.assertEqual(self.gate()["action"], "READY")
+        self.assertEqual(read(self.path)["codexEventWake"]["mode"], "bounded")
+
+    def test_multiple_issues_and_independent_repairs(self):
+        self.complete("Codex")
+        record = read(self.path)
+        del record["tiers"]["Medium"]["model"]
+        record["skillSetup"]["allSkillsVerified"] = False
+        record["historicalInstallation"] = {"revision": "old"}
+        atomic_write(self.path, record)
+        guide = self.gate()["guide"]
+        self.assertIn("Setup/HostConfiguration.md", guide)
+        self.assertIn("Extensions/Codex/README.md", guide)
+        self.assertIn("Setup/Skills.md", guide)
+        self.save("host", {"tiers": {"Medium": {"model": "updated"}}})
+        record = read(self.path)
+        self.assertEqual(record["status"], "incomplete")
+        self.assertEqual(record["historicalInstallation"], {"revision": "old"})
+        self.assertNotIn("Setup/HostConfiguration.md", self.gate()["guide"])
+        self.skills_setup()
+        self.save("codexEventWake", {"state": "unsupported", "declineReason": "unsupported",
+                                    "blocker": "feature absent"})
+        self.finalize()
+        self.assertEqual(self.gate()["action"], "READY")
+
+    def test_automatic_metadata_migration(self):
+        self.complete()
+        record = read(self.path)
+        for field in ("schemaVersion", "revision", "verifiedAtUtc", "policyVersion", "documentRoot"):
+            record.pop(field)
+        record["legacy"] = {"retained": True}
+        atomic_write(self.path, record)
+        self.assertEqual(self.gate()["action"], "READY")
+        migrated = read(self.path)
+        self.assertEqual(migrated["legacy"], {"retained": True})
+        self.assertEqual(migrated["documentRoot"], str(self.root))
+        self.assertTrue(migrated["revision"])
+
+    def test_legacy_record_without_codex_field_only_repairs_wake(self):
+        self.complete()
+        record = read(self.path)
+        record["hostCapabilities"]["host"] = "Codex"
+        record.pop("initialSetupPending")
+        record.pop("initialSetupFinalization")
+        atomic_write(self.path, record)
+        self.assertIn("Extensions/Codex/README.md", self.gate()["guide"])
+        self.assertNotIn("initial setup", self.gate()["guide"])
+        self.save("codexEventWake", {"state": "declined", "declineReason": "owner declined"})
+        self.assertEqual(self.gate()["action"], "READY")
+
+    def test_pending_and_verified_codex(self):
+        self.complete("Codex")
+        self.save("codexEventWake", {"state": "pending_restart", "consentReference": "approved",
+                                    "hostVersion": "1", "configScope": "user"})
         self.assertEqual(self.gate()["action"], "SETUP_REQUIRED")
-        for patch in ({"status": "complete"}, {"status": "invalid"}, {"schemaVersion": True},
-                      {"status": "incomplete", "tiers": []},
-                      {"status": "incomplete", "verifiedAtUtc": "yesterday"},
-                      {"status": "incomplete", "documentRoot": "relative"},
-                      {"status": "incomplete", "skillSetup": {"allSkillsVerified": "true"}}):
-            with self.subTest(patch=patch), self.assertRaises(ValueError):
-                self.save(patch)
-            self.assertFalse(self.path.exists())
-        self.save(self.complete())
-        before = self.path.read_bytes()
-        for patch in ({"skillSetup": {"allSkillsVerified": False}},
-                      {"tiers": {"High": {"model": ""}}},
-                      {"documentRoot": str(self.project / "other")}):
-            with self.subTest(patch=patch), self.assertRaises(ValueError):
-                self.save(patch)
-            self.assertEqual(self.path.read_bytes(), before)
-
-    def test_incomplete_codex_then_complete(self):
-        self.save({"status": "incomplete", "revision": "pending",
-                   "codexEventWake": {"schemaVersion": 1, "mode": "bounded", "state": "pending_restart",
-                                      "hostVersion": "1", "configScope": "user",
-                                      "consentReference": "approved"}})
-        self.assertEqual(self.gate()["action"], "SETUP_REQUIRED")
-        self.save({"codexEventWake": {"state": "pending_probe", "probeIds": ["worker-a", "worker-b"],
-                                      "invokingRequest": "test request"}})
         with self.assertRaises(ValueError):
-            self.save(self.complete())
-        with self.assertRaises(ValueError):
-            self.save({"codexEventWake": {"mode": "native"}})
-        self.save({"codexEventWake": {"mode": "native", "state": "verified",
-                                      "evidence": {"automaticWake": True}}})
-        fixture = self.complete()
-        fixture["hostCapabilities"]["host"] = "Codex"
-        self.save(fixture)
+            self.save("codexEventWake", {"state": "verified"})
+        self.save("codexEventWake", {"state": "verified", "hostVersion": "1", "configScope": "user",
+                                    "evidence": {"automaticWake": True}})
+        self.assertEqual(read(self.path)["codexEventWake"]["mode"], "native")
+        self.finalize()
         self.assertEqual(self.gate()["action"], "READY")
-        self.assertEqual(read(self.path)["codexEventWake"]["probeIds"], ["worker-a", "worker-b"])
+        self.assertIn("Setup/HostConfiguration.md", self.gate(hostControlsChanged=True)["guide"])
+        self.assertIn("Extensions/Codex/README.md", self.gate()["guide"])
 
-    def test_unity_status_is_independent(self):
-        self.save(self.complete())
-        self.save({"unitySetup": {"status": "incomplete", "projectPath": str(self.project),
-                                  "projectVersion": "2022.3", "blockers": ["Editor unavailable"],
-                                  "components": {"unityCli": {"available": False}}}})
-        self.assertEqual(read(self.path)["status"], "complete")
-        self.assertEqual(self.gate()["action"], "READY")
-
-    def test_corrupt_existing_record_not_overwritten(self):
+    def test_corrupt_record_preserved(self):
         self.path.parent.mkdir(parents=True)
         self.path.write_text("{bad json", encoding="utf-8")
         before = self.path.read_bytes()
-        self.assertEqual(self.gate()["action"], "SETUP_REQUIRED")
+        self.assertIn("without overwriting", self.gate()["guide"])
         with self.assertRaises(ValueError):
-            self.save(self.complete())
+            self.project_setup()
         self.assertEqual(self.path.read_bytes(), before)
 
-    def test_gate_shares_schema_validation(self):
-        fixture = self.complete()
-        fixture["tiers"]["High"]["model"] = 123
-        atomic_write(self.path, fixture)
-        self.assertEqual(self.gate()["action"], "SETUP_REQUIRED")
-        with self.assertRaises(ValueError):
-            self.save({"revision": "new"})
-        self.save({"tiers": {"High": {"model": "correct"}}})
+    def test_invalid_and_unknown_input_rejected(self):
+        self.complete()
+        before = self.path.read_bytes()
+        for observations in ({"unknown": True}, {"tiers": {"Extra": {"model": "x"}}},
+                             {"tiers": {"Medium": {"model": 123}}}):
+            with self.assertRaises(ValueError):
+                self.save("host", observations)
+            self.assertEqual(self.path.read_bytes(), before)
+
+    def test_concurrent_repairs(self):
+        self.complete()
+        def patch(tier):
+            self.save("host", {"tiers": {tier: {"model": tier}}})
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+            list(pool.map(patch, ("High", "Medium", "Low")))
+        record = read(self.path)
+        self.assertEqual([record["tiers"][t]["model"] for t in ("High", "Medium", "Low")],
+                         ["High", "Medium", "Low"])
+
+    def test_unity_independent(self):
+        self.complete()
+        self.save("unity", {"projectPath": str(self.project), "verified": False,
+                            "blockers": ["Editor unavailable"]})
+        self.assertEqual(read(self.path)["unitySetup"]["status"], "incomplete")
         self.assertEqual(self.gate()["action"], "READY")
 
-    def test_concurrent_patches_preserve_all_changes(self):
-        self.save(self.complete())
-        patches = [{"tiers": {"High": {"model": "high"}}},
-                   {"tiers": {"Medium": {"model": "medium"}}},
-                   {"tiers": {"Low": {"model": "low"}}},
-                   {"skillSetup": {"configurationPaths": {"domain": "domain.md"}}}]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            list(pool.map(self.save, patches))
-        final = read(self.path)
-        for tier in ("High", "Medium", "Low"):
-            self.assertEqual(final["tiers"][tier]["model"], tier.lower())
-        self.assertEqual(final["skillSetup"]["configurationPaths"],
-                         {"tracker": "tracker.md", "domain": "domain.md"})
-        self.assertEqual(list(self.engine.store.locks.glob("*.json")), [])
-
-    def test_cli_json_output(self):
-        args = [sys.executable, "-B", str(STUDIO / "Tools/save_setup.py"),
-                "--document-root", str(self.root)]
-        good = subprocess.run(args, input=json.dumps(self.complete()).encode(), capture_output=True)
-        self.assertEqual(good.returncode, 0, good.stderr)
-        self.assertEqual(json.loads(good.stdout)["status"], "ok")
-        bad = subprocess.run(args, input=b'{"invalid": 1}', capture_output=True)
-        self.assertNotEqual(bad.returncode, 0)
-        self.assertEqual(json.loads(bad.stdout)["status"], "error")
+    def test_cli(self):
+        args = [sys.executable, "-B", str(STUDIO / "Tools/save_setup.py"), "--document-root", str(self.root)]
+        data = {"section": "project", "observations": {"projectRoot": str(self.project),
+                                                       "consentReference": "approved"}}
+        result = subprocess.run(args, input=json.dumps(data).encode(), capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["status"], "ok")
 
 
 if __name__ == "__main__":

@@ -44,7 +44,7 @@
   - Follow [ASK_OWNER](AskOwner.md).
 
   **Else if:** An already-presented question remains pending
-  - Follow [YIELD](Yield.md) after independent event handling.
+  - Follow [Next Action](../../../Roles/Orchestrator.md#6-next-action) with the actual deferred owner-message IDs after independent event handling.
 
   **Else:**
   - Return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).

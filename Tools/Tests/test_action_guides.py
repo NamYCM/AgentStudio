@@ -16,14 +16,14 @@ class ActionGuideTests(unittest.TestCase):
     def test_all_action_paths_and_dispatch_continuation(self):
         self.assertEqual(set(ORCHESTRATOR_GUIDES), {
             "DISPATCH", "HANDLE_EVENT", "ACCEPT_PLAN", "ACCEPT_TICKET",
-            "SCHEDULE_REVISION", "ASK_OWNER", "YIELD", "RECONCILE",
+            "SCHEDULE_REVISION", "ASK_OWNER", "WAIT", "END_TURN", "RECONCILE",
             "MERGE", "COMPLETE", "STOP"})
         for action, expected in ORCHESTRATOR_GUIDES.items():
             with self.subTest(action=action):
                 output = public_output("get_next_action", {}, {"status": "ok", "action": action})
                 self.assertEqual(output["guidePath"], expected)
                 self.assertTrue((STUDIO / expected).is_file())
-        for after in ("YIELD", "ASK_OWNER", "STOP"):
+        for after in ("WAIT", "END_TURN", "ASK_OWNER", "STOP"):
             output = public_output("get_next_action", {}, {"status": "ok", "action": "DISPATCH",
                 "dispatch": ["A"], "afterBatch": after})
             self.assertEqual(output["afterBatchGuidePath"], action_guide(after))

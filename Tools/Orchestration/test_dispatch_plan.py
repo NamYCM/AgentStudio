@@ -29,13 +29,19 @@ def plan(**overrides):
 
 class DispatchPlanTests(unittest.TestCase):
     def test_pm_only(self):
-        self.assertEqual(plan(candidates=[candidate("pm")])["afterBatch"], "YIELD")
+        self.assertEqual(plan(candidates=[candidate("pm")])["afterBatch"], "WAIT")
         self.assertEqual(plan(candidates=[candidate("pm")])["dispatch"], ["pm"])
+
+    def test_verified_idle_action(self):
+        self.assertEqual(plan(idleAction="END_TURN", candidates=[candidate("pm")])["afterBatch"], "END_TURN")
+        self.assertEqual(plan(idleAction="END_TURN", activeWorkers=[active("A")])["action"], "END_TURN")
+        with self.assertRaises(ValueError):
+            plan(idleAction="UNKNOWN", activeWorkers=[active("A")])
 
     def test_two_independent(self):
         result = plan(candidates=[candidate("A"), candidate("B")])
         self.assertEqual(result["dispatch"], ["A", "B"])
-        self.assertEqual(result["afterBatch"], "YIELD")
+        self.assertEqual(result["afterBatch"], "WAIT")
 
     def test_studio_cap(self):
         self.assertEqual(plan(candidates=[candidate(x) for x in "ABCD"])["dispatch"], list("ABC"))
@@ -47,10 +53,10 @@ class DispatchPlanTests(unittest.TestCase):
         self.assertEqual(plan(activeWorkers=[active("X")], candidates=[candidate(x) for x in "ABC"])["dispatch"], list("AB"))
 
     def test_wait_while_active(self):
-        self.assertEqual(plan(activeWorkers=[active("A")])["action"], "YIELD")
+        self.assertEqual(plan(activeWorkers=[active("A")])["action"], "WAIT")
 
     def test_prerequisites_not_accepted(self):
-        self.assertEqual(plan(activeWorkers=[active("A")], candidates=[candidate("B", blockedBy=["A"])])["action"], "YIELD")
+        self.assertEqual(plan(activeWorkers=[active("A")], candidates=[candidate("B", blockedBy=["A"])])["action"], "WAIT")
 
     def test_prerequisites_accepted(self):
         self.assertEqual(plan(acceptedTickets=["A"], candidates=[candidate("B", blockedBy=["A"])])["dispatch"], ["B"])
@@ -66,7 +72,7 @@ class DispatchPlanTests(unittest.TestCase):
         self.assertEqual(result["dispatch"], [])
 
     def test_one_worker_per_ticket(self):
-        self.assertEqual(plan(activeWorkers=[active("A")], candidates=[candidate("B", ticketId="A")])["action"], "YIELD")
+        self.assertEqual(plan(activeWorkers=[active("A")], candidates=[candidate("B", ticketId="A")])["action"], "WAIT")
 
     def test_pending_event_before_dispatch(self):
         self.assertEqual(plan(pendingEvents=["handoff"], candidates=[candidate("B")])["action"], "HANDLE_EVENT")

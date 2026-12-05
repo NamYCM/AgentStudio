@@ -7,7 +7,7 @@ from role_registry import ROLES, role_id
 from action_guides import assignment_guide
 from history_recorder import HistoryRecorder
 from output_projection import public_output
-from setup_record import TIERS, save_setup, setup_errors
+from setup_record import TIERS, save_setup, readiness
 
 STUDIO = Path(__file__).resolve().parents[2]
 
@@ -75,17 +75,7 @@ class Engine:
 
     def get_setup_guide_if_necessary(self, d):
         project = Path(need(d, "projectRoot")).resolve()
-        try:
-            setup = read(self.store.root / "Setup.json", {})
-            reasons = setup_errors(setup, self.store.root.parent, STUDIO, project,
-                                   require_complete=True)
-        except (OSError, ValueError) as exc:
-            reasons = ["Cannot read Setup.json: " + str(exc)]
-        if d.get("hostControlsChanged"):
-            reasons.append("Host controls need verification")
-        if reasons:
-            return result(action="SETUP_REQUIRED", guidePath=str(STUDIO / "Setup.md"), reasons=reasons)
-        return result(action="READY")
+        return result(**readiness(self.store, STUDIO, project, bool(d.get("hostControlsChanged"))))
 
     def start_request(self, d):
         r = d["requestId"]
@@ -244,8 +234,14 @@ class Engine:
         received = set(d.get("eventMessageIds", []))
         pending = [m for p in sorted((self.store.request_dir(r) / "Messages").glob("*.json"))
                    if (m := read(p)).get("state") == "pending" and (m.get("targetRole") == "studio.orchestrator" or m["id"] in received)]
+        # An already-relayed owner question stays pending until its answer arrives.
+        presented = set(d.get("deferredOwnerMessageIds", []))
+        if presented and not intake.get("outstandingQuestion"):
+            raise ValueError("Deferred owner messages require a recorded outstanding question")
+        pending = [m for m in pending if m["id"] not in presented]
         if pending:
             return result(action="HANDLE_EVENT", messageIds=[m["id"] for m in pending])
+        owner_already_presented = bool(presented and intake.get("outstandingQuestion"))
         if intake.get("planReady") and req["state"] == "intake":
             return result(action="ACCEPT_PLAN")
         tickets = self.ticket_rows(r)
@@ -288,14 +284,24 @@ class Engine:
         workers += [{"id": "other:" + str(i), "ticketId": "other:" + str(i)}
                     for i in range(len(active) - len(local) + len(extra))]
         slots = need(d, "hostFreeSlots")
-        decision = plan_dispatch({"hostFreeSlots": slots, "activeWorkers": workers, "acceptedTickets": accepted,
+        setup = read(self.store.root / "Setup.json", {})
+        wake = setup.get("codexEventWake", {})
+        idle = "END_TURN" if (setup.get("status") == "complete" and
+                              setup.get("hostCapabilities", {}).get("host", "").lower() == "codex" and
+                              wake.get("state") == "verified" and wake.get("mode") == "native" and
+                              not wake.get("needsVerification")) else "WAIT"
+        decision = plan_dispatch({"idleAction": idle, "hostFreeSlots": slots, "activeWorkers": workers, "acceptedTickets": accepted,
                                   "candidates": candidates, "pendingEvents": [], "controllerActionPending": False,
-                                  "ownerQuestionPending": bool(intake.get("outstandingQuestion") or d.get("ownerQuestionPending")),
+                                  "ownerQuestionPending": not owner_already_presented and bool(
+                                      intake.get("outstandingQuestion") or d.get("ownerQuestionPending")),
                                   "hostFailure": False})
         if decision["action"] == "STOP" and local:
-            decision["action"] = "YIELD"
-        if decision["action"] == "YIELD" and not local and not decision["dispatch"]:
+            decision["action"] = idle
+        if decision["action"] == idle and not local and not decision["dispatch"]:
             decision.update(action="STOP", reason="No local active worker; capacity or blocked dependencies")
+        if decision["action"] == "STOP" and owner_already_presented:
+            # No worker can wake us; the owner answer will start a new turn.
+            decision["action"] = "END_TURN"
         return result(**decision)
 
     def local_assignments(self, r):

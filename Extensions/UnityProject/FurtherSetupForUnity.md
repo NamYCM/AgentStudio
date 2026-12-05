@@ -47,12 +47,12 @@ Reuse installed components and compatible versions. Mark verified components ava
 
 - Step 1: Create `<document-root>/LocalRoles/UnityProject/`. Copy bundled `UnityEngineer.md` and `UnityQA.md` over missing/different local copies; retain identical copies.
 - Step 2: Create missing `LocalRoles/Engineering.md` and `QA.md`, preserving existing content. Add missing relative links requiring each role to follow its corresponding `UnityProject/` guide for the selected project.
-- Step 3: Verify copied contents and links. Use [SaveSetup](../../Tools/SaveSetup.md) to save `unitySetup` with projectPath, projectVersion, consentReference, components, roleSynchronization, blockers and status. Do not edit Setup.json directly.
+- Step 3: Verify copied contents and links. Use [SaveSetup](../../Tools/SaveSetup.md) to save section unity with actual projectPath, projectVersion, consentReference, components, roleSynchronization, blockers and verified (true only when all Unity steps verify). Do not edit Setup.json directly.
 
 **If:** All Unity steps verify
-- Mark Unity setup complete.
+- Report Unity setup complete.
 
 **Else:**
-- Mark Unity setup incomplete.
+- Report Unity setup incomplete.
 
 Keep core setup status separate and activate available roles with explicit capability limits. On rerun, check every step and complete only missing installations/references or outdated copies.

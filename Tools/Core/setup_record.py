@@ -1,9 +1,10 @@
 """Setup.json contract shared by its writer and readiness check."""
 from datetime import datetime, timedelta
 import json
+import sys
 from pathlib import Path
 
-from json_store import atomic_write, read
+from json_store import atomic_write, read, now, new_id
 
 TIERS = ("High", "Medium", "Low")
 POLICY = "agent-tiers-skills-v2"
@@ -26,7 +27,8 @@ SCHEMA = {
     "studioRoot": "path",
     "documentRoot": "path",
     "tiers": {tier: TIER for tier in TIERS},
-    "hostCapabilities": {"host": TEXT, "supportedControls": EVIDENCE, "evidence": EVIDENCE},
+    "hostCapabilities": {"host": TEXT, "supportedControls": EVIDENCE, "evidence": EVIDENCE,
+                         "needsVerification": bool, "pythonRuntime": {"executable": TEXT, "version": TEXT}},
     "skillSetup": {
         "repository": TEXT, "installationMethod": TEXT, "installationLocation": TEXT,
         "installedRevision": OPTIONAL_TEXT, "allSkillsVerified": bool,
@@ -36,7 +38,7 @@ SCHEMA = {
         "schemaVersion": 1, "hostVersion": TEXT, "configScope": TEXT,
         "consentReference": TEXT, "declineReason": TEXT, "mode": ("native", "bounded"),
         "state": STATES, "evidence": EVIDENCE, "blocker": TEXT,
-        "probeIds": TEXTS, "invokingRequest": EVIDENCE,
+        "probeIds": TEXTS, "invokingRequest": EVIDENCE, "needsVerification": bool,
     },
     "unitySetup": {
         "projectPath": "path", "projectVersion": TEXT, "consentReference": TEXT,
@@ -45,6 +47,9 @@ SCHEMA = {
     },
     "status": ("complete", "incomplete"),
     "blockers": TEXTS,
+    "sectionBlockers": EVIDENCE,
+    "initialSetupPending": bool,
+    "initialSetupFinalization": {"evidence": EVIDENCE, "verified": bool},
 }
 
 
@@ -113,73 +118,261 @@ def required(record, fields, prefix=""):
             for key in fields if key not in record or not record[key]]
 
 
-def setup_errors(record, document_root, studio_root, project_root=None, require_complete=False):
-    """Validate stored known fields; preserve existing historical unknown fields."""
-    errors = shape_errors(record)
-    if errors:
-        return errors
-    # Exactly three named tiers are allowed, even in a legacy stored record.
-    if set(record.get("tiers", {})) - set(TIERS):
-        errors.append("tiers: only High, Medium and Low are supported")
-    if "status" not in record:
-        errors.append("status: required")
+# The repair order is code-owned. Values not derivable from observations are
+# never fabricated by a migration.
+GUIDES = {
+    "project": "Setup/ProjectConfiguration.md",
+    "host": "Setup/HostConfiguration.md",
+    "codexEventWake": "Extensions/Codex/README.md",
+    "skills": "Setup/Skills.md",
+}
+SECTIONS = {
+    "project": {"projectRoot": "path", "consentReference": TEXT},
+    "host": {"hostCapabilities": {"host": TEXT, "supportedControls": EVIDENCE, "evidence": EVIDENCE},
+             "tiers": SCHEMA["tiers"]},
+    "skills": SCHEMA["skillSetup"],
+    "codexEventWake": {k: v for k, v in SCHEMA["codexEventWake"].items()
+                       if k not in {"schemaVersion", "mode", "needsVerification"}},
+    "unity": {k: v for k, v in SCHEMA["unitySetup"].items() if k != "status"} | {"verified": bool},
+    "finalization": {"verified": bool, "evidence": EVIDENCE},
+}
+
+
+def obj(value):
+    return value if isinstance(value, dict) else {}
+
+
+def setup_issues(record, document_root, studio_root, project_root=None):
+    issues = {key: [] for key in GUIDES}
+    project = issues["project"]
+    project.extend(required(record, ("consentReference", "projectRoot", "studioRoot", "documentRoot")))
     for key, expected in (("documentRoot", document_root), ("studioRoot", studio_root),
                           ("projectRoot", project_root)):
-        if key in record and expected is not None and Path(record[key]).resolve() != Path(expected).resolve():
-            errors.append("Root changed: " + key)
-    wake = record.get("codexEventWake", {})
-    if wake.get("mode") == "native" and wake.get("state") != "verified":
-        errors.append("codexEventWake: native mode requires verified state")
-    if wake.get("state") == "verified" and wake.get("mode") != "native":
-        errors.append("codexEventWake: verified state requires native mode")
-    if require_complete and record.get("status") != "complete":
-        errors.append("Missing or incomplete Setup record")
-    if record.get("status") != "complete":
-        return errors
-    errors += required(record, ("schemaVersion", "policyVersion", "revision", "verifiedAtUtc",
-                                "consentReference", "projectRoot", "studioRoot", "documentRoot",
-                                "tiers", "hostCapabilities", "skillSetup"))
+        value = record.get(key)
+        if key in record and not matches(value, "path"):
+            project.append(key + ": invalid absolute path")
+        elif value and expected is not None and Path(value).resolve() != Path(expected).resolve():
+            project.append(key + ": root changed")
+    if "consentReference" in record and not nonempty_text(record["consentReference"]):
+        project.append("consentReference: invalid value")
+    host = obj(record.get("hostCapabilities"))
+    tiers = obj(record.get("tiers"))
+    host_issues = issues["host"]
+    host_issues.extend(shape_errors({"hostCapabilities": record.get("hostCapabilities", {}),
+                                    "tiers": record.get("tiers", {})}))
+    host_issues.extend(required(host, ("host", "supportedControls", "evidence"), "hostCapabilities."))
+    if host.get("needsVerification"):
+        host_issues.append("hostCapabilities: observed host change requires verification")
+    if set(tiers) - set(TIERS):
+        host_issues.append("tiers: only High, Medium and Low are supported")
     for tier in TIERS:
-        errors += required(record.get("tiers", {}).get(tier, {}), ("model", "reasoningEffort"),
-                           "tiers." + tier + ".")
-    host = record.get("hostCapabilities", {})
-    errors += required(host, ("host", "supportedControls", "evidence"), "hostCapabilities.")
-    skills = record.get("skillSetup", {})
-    errors += required(skills, ("repository", "installationMethod", "installationLocation",
-                                "configurationPaths", "setupSkillOutcome"), "skillSetup.")
-    if skills.get("allSkillsVerified") is not True:
-        errors.append("skillSetup.allSkillsVerified: must be true for complete setup")
-    if wake.get("state") in {"pending_restart", "pending_probe"}:
-        errors.append("Pending Codex setup")
-    if wake or host.get("host", "").lower() == "codex":
-        errors += required(wake, ("schemaVersion", "state", "mode"), "codexEventWake.")
+        host_issues.extend(required(obj(tiers.get(tier)), ("model", "reasoningEffort"), "tiers." + tier + "."))
+    wake = obj(record.get("codexEventWake"))
+    if str(host.get("host", "")).lower() == "codex":
+        wake_issues = issues["codexEventWake"]
+        wake_issues.extend(shape_errors({"codexEventWake": record.get("codexEventWake", {})}))
+        wake_issues.extend(required(wake, ("schemaVersion", "state", "mode"), "codexEventWake."))
+        if wake.get("needsVerification"):
+            wake_issues.append("codexEventWake: observed host change requires verification")
+        if wake.get("state") in ("pending_restart", "pending_probe"):
+            wake_issues.append("codexEventWake: resume " + wake["state"])
         if not (wake.get("consentReference") or wake.get("declineReason")):
-            errors.append("codexEventWake: consent reference or decline reason required")
+            wake_issues.append("codexEventWake: consent reference or decline reason required")
         if wake.get("state") == "verified":
-            errors += required(wake, ("hostVersion", "configScope", "evidence"), "codexEventWake.")
-        elif not (wake.get("evidence") or wake.get("blocker") or wake.get("declineReason")):
-            errors.append("codexEventWake: record evidence or blocker")
-    return errors
+            wake_issues.extend(required(wake, ("hostVersion", "configScope", "evidence"), "codexEventWake."))
+            if wake.get("mode") != "native":
+                wake_issues.append("codexEventWake: verified state requires native mode")
+        else:
+            if wake.get("mode") != "bounded":
+                wake_issues.append("codexEventWake: unverified state requires bounded mode")
+            if not (wake.get("evidence") or wake.get("blocker") or wake.get("declineReason")):
+                wake_issues.append("codexEventWake: record evidence or blocker")
+    skills = obj(record.get("skillSetup"))
+    skill_issues = issues["skills"]
+    skill_issues.extend(shape_errors({"skillSetup": record.get("skillSetup", {})}))
+    skill_issues.extend(required(skills, ("repository", "installationMethod", "installationLocation",
+                                          "configurationPaths", "setupSkillOutcome"), "skillSetup."))
+    if skills.get("allSkillsVerified") is not True:
+        skill_issues.append("skillSetup.allSkillsVerified: must be true")
+    for section, blockers in obj(record.get("sectionBlockers")).items():
+        if section in issues and isinstance(blockers, list):
+            issues[section].extend(str(x) for x in blockers)
+    return {section: list(dict.fromkeys(errors)) for section, errors in issues.items() if errors}
 
 
-def save_setup(store, patch, studio_root):
-    if not patch:
-        raise ValueError("Supply a nonempty Setup.json patch")
-    errors = shape_errors(patch, reject_unknown=True)
-    if errors:
-        raise ValueError("; ".join(errors))
+def setup_errors(record, document_root, studio_root, project_root=None, require_complete=False):
+    if not isinstance(record, dict):
+        return ["Setup: expected JSON object"]
+    return [error for errors in setup_issues(record, document_root, studio_root, project_root).values()
+            for error in errors]
+
+
+def generated_fields(record, document_root, studio_root, project_root=None):
+    """Derive only information available from code or existing verified facts."""
+    record = dict(record)
+    if type(record.get("schemaVersion")) is int and record["schemaVersion"] > SCHEMA["schemaVersion"]:
+        raise ValueError("Setup schema is newer than this Studio; preserve the record")
+    record["schemaVersion"] = SCHEMA["schemaVersion"]
+    record["policyVersion"] = POLICY
+    if "verifiedAtUtc" in record and not matches(record["verifiedAtUtc"], "utc"):
+        record.pop("verifiedAtUtc")
+    for key, value in (("documentRoot", document_root), ("studioRoot", studio_root),
+                       ("projectRoot", project_root)):
+        if key not in record and value is not None:
+            record[key] = str(Path(value).resolve())
+    host = record.get("hostCapabilities")
+    if isinstance(host, dict):
+        record["hostCapabilities"] = merge(host, {"pythonRuntime": {
+            "executable": sys.executable, "version": sys.version.split()[0]}})
+    wake = record.get("codexEventWake")
+    if isinstance(wake, dict) and wake.get("state") in STATES:
+        record["codexEventWake"] = merge(wake, {"schemaVersion": 1,
+            "mode": "native" if wake["state"] == "verified" else "bounded"})
+    if "sectionBlockers" not in record:
+        # Retain actual legacy blockers. A project repair can reconcile them.
+        old = record.get("blockers", [])
+        groups = {}
+        for blocker in old if isinstance(old, list) else []:
+            if not nonempty_text(blocker):
+                continue
+            low = blocker.lower()
+            if low.startswith("codexeventwake") or "pending codex setup" in low:
+                group = "codexEventWake"
+            elif low.startswith(("hostcapabilities", "tiers")):
+                group = "host"
+            elif low.startswith("skillsetup"):
+                group = "skills"
+            else:
+                group = "project"
+            groups.setdefault(group, []).append(blocker)
+        record["sectionBlockers"] = groups
+    return record
+
+
+def update_record(store, studio_root, *, project_root=None, section=None,
+                  observations=None, blockers=None, host_changed=False):
+    """The sole locked writer, shared by SaveSetup and automatic migration."""
     path = store.root / "Setup.json"
-    # Lock across read, merge, validation and replacement, not just write.
     with store.lock(path, "save-setup"):
+        is_new = not path.exists()
         previous = read(path, {})
         if not isinstance(previous, dict):
             raise ValueError("Existing Setup.json must be a JSON object; reconcile it first")
-        updated = merge(previous, patch)
-        errors = setup_errors(updated, store.root.parent, studio_root)
-        if errors:
-            raise ValueError("; ".join(errors))
-        # Reject nonstandard JSON values before the atomic write.
-        json.dumps(updated, allow_nan=False)
-        atomic_write(path, updated)
-    return {"status": "ok", "recordPath": str(path), "revision": updated.get("revision"),
-            "setupStatus": updated["status"]}
+        updated = generated_fields(previous, store.root.parent, studio_root, project_root)
+        if is_new:
+            updated["initialSetupPending"] = True
+        if host_changed:
+            host = obj(updated.get("hostCapabilities"))
+            updated["hostCapabilities"] = merge(host, {"needsVerification": True})
+            if str(host.get("host", "")).lower() == "codex" and isinstance(updated.get("codexEventWake"), dict):
+                updated["codexEventWake"] = merge(updated["codexEventWake"], {"needsVerification": True})
+        if section is not None:
+            if section not in SECTIONS or not isinstance(observations, dict):
+                raise ValueError("Supply a supported section and an observations object")
+            errors = shape_errors(observations, SECTIONS[section], reject_unknown=True)
+            if errors:
+                raise ValueError("; ".join(errors))
+            if blockers is not None and not matches(blockers, TEXTS):
+                raise ValueError("blockers: expected nonempty strings")
+            if not observations and blockers is None:
+                raise ValueError("Supply observations or reported blockers")
+            if section == "project":
+                updated = merge(updated, observations)
+                updated["studioRoot"] = str(studio_root.resolve())
+                updated["documentRoot"] = str(store.root.parent.resolve())
+            elif section == "host":
+                old_host = obj(updated.get("hostCapabilities")).get("host")
+                updated = merge(updated, observations)
+                if "hostCapabilities" in observations and observations["hostCapabilities"].get("evidence"):
+                    updated["hostCapabilities"]["needsVerification"] = False
+                if set(obj(observations.get("tiers"))) == set(TIERS):
+                    # A fully approved mapping replaces invalid tier names; retain
+                    # unsupported historical entries outside the active mapping.
+                    extra = {key: val for key, val in obj(updated.get("tiers")).items() if key not in TIERS}
+                    if extra:
+                        updated["historicalUnsupportedTiers"] = merge(
+                            obj(updated.get("historicalUnsupportedTiers")), extra)
+                        updated["tiers"] = {key: updated["tiers"][key] for key in TIERS}
+                if old_host and old_host != obj(updated.get("hostCapabilities")).get("host"):
+                    if isinstance(updated.get("codexEventWake"), dict):
+                        updated["codexEventWake"]["needsVerification"] = True
+            elif section == "skills":
+                updated["skillSetup"] = merge(obj(updated.get("skillSetup")), observations)
+            elif section == "codexEventWake":
+                if observations.get("state") == "verified":
+                    errors = required(observations, ("hostVersion", "configScope", "evidence"))
+                    if errors:
+                        raise ValueError("New verified wake requires actual fresh evidence: " + "; ".join(errors))
+                updated["codexEventWake"] = merge(obj(updated.get("codexEventWake")), observations)
+                if observations.get("state") in STATES:
+                    updated["codexEventWake"]["needsVerification"] = False
+            elif section == "unity":
+                supplied = dict(observations)
+                verified = supplied.pop("verified", None)
+                unity = merge(obj(updated.get("unitySetup")), supplied)
+                if verified is not None:
+                    unity["status"] = "complete" if verified else "incomplete"
+                if unity.get("status") == "complete":
+                    errors = required(unity, ("projectPath", "projectVersion", "consentReference",
+                                              "components", "roleSynchronization"))
+                    errors += required(obj(unity.get("components")), ("unityCli", "testFramework", "uloop"))
+                    if errors or unity.get("blockers"):
+                        raise ValueError("Incomplete Unity verification")
+                updated["unitySetup"] = unity
+            elif section == "finalization":
+                if observations.get("verified") is not True or not observations.get("evidence"):
+                    raise ValueError("Finalization requires actual verified outcome and evidence")
+                if setup_issues(updated, store.root.parent, studio_root, project_root):
+                    raise ValueError("Complete core setup before recording finalization")
+                if blockers:
+                    raise ValueError("Cannot record finalization with unresolved blockers")
+                updated["initialSetupFinalization"] = dict(observations)
+                updated["initialSetupPending"] = False
+            if section not in ("unity", "finalization"):
+                section_blockers = dict(obj(updated.get("sectionBlockers")))
+                if blockers is not None:
+                    section_blockers[section] = blockers
+                updated["sectionBlockers"] = section_blockers
+        updated = generated_fields(updated, store.root.parent, studio_root, project_root)
+        issues = setup_issues(updated, store.root.parent, studio_root, project_root)
+        updated["status"] = "incomplete" if issues else "complete"
+        updated["blockers"] = [error for errors in issues.values() for error in errors]
+        if updated != previous or not nonempty_text(updated.get("revision")) or (
+                not issues and not matches(updated.get("verifiedAtUtc"), "utc")):
+            updated["revision"] = new_id("setup")
+            if not issues:
+                updated["verifiedAtUtc"] = now()
+            json.dumps(updated, allow_nan=False)
+            atomic_write(path, updated)
+        return updated, issues
+
+
+def save_setup(store, data, studio_root):
+    if set(data) - {"section", "observations", "blockers"}:
+        raise ValueError("SaveSetup accepts section, observations and optional blockers only")
+    if "section" not in data:
+        raise ValueError("Missing setup section")
+    record, _ = update_record(store, studio_root, section=data["section"],
+                              observations=data.get("observations", {}), blockers=data.get("blockers"))
+    return {"status": "ok", "recordPath": str(store.root / "Setup.json"),
+            "revision": record["revision"], "setupStatus": record["status"]}
+
+
+def readiness(store, studio_root, project_root, host_changed=False):
+    path = store.root / "Setup.json"
+    if not path.exists():
+        return {"action": "SETUP_REQUIRED", "guide": "Read and follow Setup.md."}
+    try:
+        record, issues = update_record(store, studio_root, project_root=project_root, host_changed=host_changed)
+    except (OSError, ValueError) as exc:
+        return {"action": "SETUP_REQUIRED", "guide":
+                "Stop and reconcile the existing Setup.json without overwriting it: " + str(exc)}
+    finalization_pending = record.get("initialSetupPending") is True
+    if not issues and not finalization_pending:
+        return {"action": "READY"}
+    instructions = []
+    for section, errors in issues.items():
+        instructions.append("Read and follow " + GUIDES[section] + " to resolve: " + "; ".join(errors) + ".")
+    if finalization_pending:
+        instructions.append("After core setup verifies, follow Setup.md sections 2–4 only to finish initial setup. Do not repeat completed core stages.")
+    return {"action": "SETUP_REQUIRED", "guide": " ".join(instructions)}

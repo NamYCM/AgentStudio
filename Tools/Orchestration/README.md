@@ -11,4 +11,4 @@
   python -B Tools/Orchestration/plan.py Tools/Orchestration/example.json
   ```
 
-- Step 2: Verify the example selects ENGINE-A and ENGINE-B, defer INTEGRATE, and return YIELD as afterBatch.
+- Step 2: Verify the example selects ENGINE-A and ENGINE-B, defer INTEGRATE, and return WAIT as afterBatch.

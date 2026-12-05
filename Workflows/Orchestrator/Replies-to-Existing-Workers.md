@@ -26,4 +26,4 @@
   - Handle them through [Next Action](../../Roles/Orchestrator.md#6-next-action).
 
   **Else:**
-  - Follow [native yield/wait](../../Tools/ActionGuide/Orchestrator/Yield.md).
+  - Follow [Next Action](../../Roles/Orchestrator.md#6-next-action).
