@@ -1,6 +1,7 @@
 """Human-readable JSON storage; no external dependencies."""
 from contextlib import contextmanager
 from datetime import datetime, timezone
+import errno
 import hashlib
 import json
 import os
@@ -10,6 +11,9 @@ import socket
 import tempfile
 import time
 import uuid
+
+
+_WINDOWS = os.name == "nt"
 
 
 def now():
@@ -108,6 +112,16 @@ class Store:
             except FileExistsError:
                 if time.monotonic() >= deadline:
                     raise TimeoutError("Locked: " + relative + "; inspect " + str(lock))
+                time.sleep(0.1)
+            except PermissionError as exc:
+                # Windows may report EACCES while a competing lock file is
+                # being deleted. Do not depend on exists(): delete-pending
+                # files may already be invisible to that check. Only a
+                # successful exclusive open grants ownership.
+                if not _WINDOWS or exc.errno != errno.EACCES:
+                    raise
+                if time.monotonic() >= deadline:
+                    raise
                 time.sleep(0.1)
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as stream:
