@@ -1,13 +1,6 @@
 # Art registry CLI
 
-`art_registry.py` is a standard-library tool for approved ArtDoc
-reference metadata. It is portable with a copied or renamed Studio; all roots are
-explicit. It writes registry JSON only. It never edits Markdown, copies or
-deletes assets, generates previews, or determines approval.
-
-Use the project asset as the authoritative source. Only assets or batches
-explicitly approved by the human belong in the reference registry. An entry is
-not evidence that a later source edit is approved.
+Use the project asset as the authoritative source. Register only assets or batches explicitly approved by the human. Verify approval again after source edits. Follow the Art synchronization workflow for file operations.
 
 ## Layout and schema
 
@@ -49,9 +42,7 @@ Two files with case-only category names are an error.
 
 ## Commands
 
-Replace `python` and roots for the current environment. These examples work from
-the project root, but no command depends on the current directory beyond the
-explicit relative arguments.
+Use the current Python executable and resolved roots; the examples below run from the project root.
 
 ```powershell
 python AgentStudio/Tools/Art/art_registry.py --art-doc AgentWorkspace/ArtDoc add --category equipment --source-path Assets/UI/shield.png --brief "Approved blue shield" --function "Inventory equipment icon" --reference-path References/equipment/shield.png --reference-notes "Approved silhouette and palette" --tag shield --tag blue
@@ -83,44 +74,28 @@ python AgentStudio/Tools/Art/art_registry.py --art-doc AgentWorkspace/ArtDoc rem
   limits categories. Omitting both returns all records. Search never opens images
   or other asset contents; visually inspect candidates before reuse decisions.
 - `validate` checks every registry's schema and global source uniqueness.
-  `--check-files --project-root ...` additionally reads filesystem metadata to
-  report missing source/reference files and resolved targets escaping their root
-  through links. Both flags must be used together. It does not inspect file
-  formats or infer visual correctness. All commands load and validate all
-  registries before any mutation; an unrelated malformed category blocks writes.
+  Use `--check-files --project-root ...` together to check missing files and paths escaping their roots. Inspect actual file formats and visuals separately. Resolve any reported malformed registry before writing.
 
-Successful commands return ASCII-escaped JSON on stdout and exit `0`, preserving
-Unicode values even when Windows stdout uses a legacy code page. Registry files
-are UTF-8. Mutations return the
-category and complete affected record (including the removed record). Operational
-errors return JSON on stderr and exit `1`; invalid CLI usage exits `2` with
-argparse help. A missing Registry directory is treated as an empty registry and
-is created only by `add`. Read commands never bootstrap ArtDoc or write anything.
+**If:** Exit 0
+- Use the returned JSON record or search results.
+
+**Else:**
+- Correct reported errors before retrying.
 
 ## Approval and file operation ordering
 
 **If:** Adding, editing sources, renaming, transferring categories or deleting
 - Before the operation, follow [Art synchronization](../../Workflows/Art/Synchronize-Approved-References.md).
-It defines owner approval, copy/JSON ordering, checkpoints, rollback and shared-reference protection.
 
 **If:** Discovery, creation or unsupported previews
 - Follow the earlier steps in that workflow.
-There is no category-move command or cross-category transaction.
+Use the synchronization workflow for category transfers.
 
 ## Integrity and interrupted work
 
-This tool offers
-no locking or concurrent-writer guarantee. Every mutation validates inputs and
-existing data, writes complete UTF-8 JSON to a temporary file in Registry,
-flushes/fsyncs it, then uses `os.replace` for one-file atomic replacement. Registry
-symlinks and escaped registry targets are rejected. Failed validation leaves
-existing JSON byte-for-byte intact. Replacement errors leave the old file in
-place. Temporary JSON content uses `.art-registry-*.tmp` filenames and is cleaned
-on ordinary failure; sudden termination may leave these ignored files. The tool
-never cleans unrelated or abandoned files automatically.
+Serialize registry mutations; do not run concurrent writers. Do not delete unrelated or abandoned files without reconciliation.
 
 **If:** Interrupted operations or external changes
 - Follow [Art synchronization](../../Workflows/Art/Synchronize-Approved-References.md)
 and [completion checks](../../Workflows/Art/Verify-Art-Completion.md).
-External edits are not tracked automatically; `--check-files` detects missing or
-escaped files, not changed bytes, approval or appearance.
+Verify changed assets and their approval separately from `--check-files`.

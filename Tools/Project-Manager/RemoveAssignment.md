@@ -1,6 +1,6 @@
 # RemoveAssignment
 
-Supersede an unstarted assignment without deleting its history.
+Remove only unstarted assignments.
 
 ```powershell
 python -B "<studio-root>/Tools/Project-Manager/remove_assignment.py" --document-root "<document-root>" --input "<input-json-path>"
@@ -11,10 +11,7 @@ python -B "<studio-root>/Tools/Project-Manager/remove_assignment.py" --document-
 
 **Parameters:** requestId; assignmentId.
 
-**Result:** Returns status only. Preserve required independent review.
+Preserve required independent review.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Reconcile assignment state before retrying; preserve historical records.

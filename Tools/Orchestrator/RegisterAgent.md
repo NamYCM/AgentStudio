@@ -1,6 +1,6 @@
 # RegisterAgent
 
-Record the real native worker identity after successful spawn.
+Call after successful native spawn.
 
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/register_agent.py" --document-root "<document-root>" --input "<input-json-path>"
@@ -11,13 +11,10 @@ python -B "<studio-root>/Tools/Orchestrator/register_agent.py" --document-root "
 
 **Parameters:** requestId; assignmentId; workerId (actual host ID); sessionId (optional observed); observedSettings (optional model/effort evidence).
 
-**Result:** Returns status only. Do not invent settings.
+Do not invent settings.
 
 **If:** Event arrives before registration
 - Reconcile actual worker state.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Reconcile the reservation and actual worker identity before retrying.

@@ -1,7 +1,5 @@
 # RequestAssignmentChange
 
-Request PM reconciliation of assigned roles through Orchestrator.
-
 ```powershell
 python -B "<studio-root>/Tools/AllWorker/request_assignment_change.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,13 +9,9 @@ python -B "<studio-root>/Tools/AllWorker/request_assignment_change.py" --documen
 
 **Parameters:** requestId; assignmentId; content (needed change and reason); recommendation (proposed role/order).
 
-**Result:** Returns message (native notification).
-
-- Step 1: Notify controller.
+**If:** Exit 0 and status is `ok`
+- Step 1: Send the returned `message` to controller.
 - Step 2: Pause affected work until PM reconciles.
-
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
 
 **Else:**
 - Reconcile whether the request was recorded before retrying.

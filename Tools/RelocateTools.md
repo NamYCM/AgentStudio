@@ -6,7 +6,7 @@
   python -B "<studio-root>/Tools/relocate_tools.py" --studio-root "<studio-root>"
   ```
 
-- Step 2: Review the JSON result. It contains `moves`, `usage` (actual role stems inferred from links), and `overrides`. Review conditional reads, delegation boundaries, role extensions and non-link references against the current repository. The scanner traverses Python-selected action guides from the shared mapping; `Tools/ActionGuide/` is not relocated.
+- Step 2: Review `moves`, `usage` and `overrides` against conditional reads, delegation boundaries, role extensions and non-link references. Do not relocate `Tools/ActionGuide/`.
 
   **If:** Inference misses/overcounts actual role use
   - Create a UTF-8 JSON object mapping tool IDs to exact role stems (empty array for no roles) and supply `--overrides "<path>"`.
@@ -20,6 +20,7 @@
   python -B "<studio-root>/Tools/relocate_tools.py" --studio-root "<studio-root>" --apply "<preview-json-path>"
   ```
 
-Apply recomputes the plan, rejects collisions/stale mappings and updates linked paths, root-relative references, the catalog and portable CLI wrapper imports. It does not commit/push or guarantee semantic discovery of arbitrary dynamic references.
+  **If:** Apply reports collisions or stale mappings
+  - Resolve them and review a new preview before retrying.
 
 - Step 5: Verify all references, run tests, check the diff, and rerun preview with the same overrides for a no-op. Report pinned/ambiguous tools and unresolved references.

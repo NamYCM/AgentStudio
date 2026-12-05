@@ -1,7 +1,5 @@
 # ScheduleRevision
 
-Insert correction and independent re-review after rejection.
-
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/schedule_revision.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,13 +9,10 @@ python -B "<studio-root>/Tools/Orchestrator/schedule_revision.py" --document-roo
 
 **Parameters:** requestId; ticketId; responsibleRole; task (failed criteria, evidence and correction scope); ownerAuthorization (explicit owner decision required from third rejection onward).
 
-**Result:** Returns new assignmentIds. Keep unaffected tickets running;
+- Keep unaffected tickets running.
 
 **If:** Material assignment/scope change
 - PM reconciles the change.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Reconcile the ticket's ordered assignments and review history before retrying; avoid duplicate revisions.

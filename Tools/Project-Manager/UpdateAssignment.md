@@ -1,6 +1,6 @@
 # UpdateAssignment
 
-Change a pending or blocked assignment after reconciliation.
+Change only pending or blocked assignments after reconciliation.
 
 ```powershell
 python -B "<studio-root>/Tools/Project-Manager/update_assignment.py" --document-root "<document-root>" --input "<input-json-path>"
@@ -11,10 +11,7 @@ python -B "<studio-root>/Tools/Project-Manager/update_assignment.py" --document-
 
 **Parameters:** requestId; assignmentId; any changed role, task, tier, tierReason, inputs, expectedOutput, review.
 
-**Result:** Returns status only. Do not alter completed history.
+Do not alter completed history.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Correct the fields or reconcile assignment state before retrying.

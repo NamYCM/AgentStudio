@@ -1,7 +1,5 @@
 # SubmitWorkPlan
 
-Save the initial PM handoff and ordered assignment records.
-
 ```powershell
 python -B "<studio-root>/Tools/Project-Manager/submit_work_plan.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,18 +9,14 @@ python -B "<studio-root>/Tools/Project-Manager/submit_work_plan.py" --document-r
 
 **Parameters:** requestId; specPath; handoffPath; disciplineAssessment; tickets (array). Each ticket: id, title, blockedBy (IDs), accountableRole, criteria, documentPath, integrationOwner (optional), assignments (ordered array). Each assignment: role, task, optional id, tier, tierReason, review (true for independent review, QA default), inputs, expectedOutput.
 
-**Result:** Returns message, recordPath and ticketRecords (ID to exact JSON path).
+Owner confirmation and internal decisions must already be recorded.
 
-- Step 1: Send the generated PLAN_SUBMITTED notification.
+**If:** Exit 0 and status is `ok`
+- Step 1: Send the returned `message` (PLAN_SUBMITTED).
 - Step 2: Insert actual relative Markdown links to the returned ticketRecords and request recordPath; use stable JSON pointers such as /assignmentOrder for specific fields.
 
   **If:** External tracker tickets
   - Keep links in the local handoff.
-
-Owner confirmation and internal decisions must already be recorded.
-
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
 
 **Else:**
 - Reconcile plan readiness and written records before retrying; do not accept a partially written plan.

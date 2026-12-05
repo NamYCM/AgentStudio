@@ -1,6 +1,6 @@
 # Legacy dispatch planner
 
-Retained for standalone diagnostics and existing tests, not for recorded production assignments. Production uses [GetNextAction](../Orchestrator/GetNextAction.md); do not reconstruct dispatch snapshots or run the legacy CLI in the live workflow.
+Use only for standalone diagnostics. For production, follow [GetNextAction](../Orchestrator/GetNextAction.md). Do not reconstruct dispatch snapshots.
 
 - To exercise the legacy CLI independently, pass a snapshot matching [example.json](example.json) as a positional JSON file path or pipe UTF-8 JSON on stdin:
 
@@ -16,4 +16,3 @@ Use a compatible Python interpreter; no AgentStudio Setup is required.
 **Else:**
 - Inspect the error and correct the snapshot.
 
-This command does not reserve workers or mutate workflow records.

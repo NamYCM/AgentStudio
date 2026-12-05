@@ -1,7 +1,5 @@
 # InsertAssignment
 
-Insert a role into a ticket's ordered handoffs.
-
 ```powershell
 python -B "<studio-root>/Tools/Project-Manager/insert_assignment.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,10 +9,7 @@ python -B "<studio-root>/Tools/Project-Manager/insert_assignment.py" --document-
 
 **Parameters:** requestId; ticketId; role; task; optional assignmentId, before or after (existing assignment ID, omit to append), review, tier, tierReason, inputs, expectedOutput.
 
-**Result:** Returns assignmentId. Reconcile affected scope, criteria and reviews before telling controller to resume.
+- Reconcile affected scope, criteria and reviews before telling controller to resume. Use the returned assignmentId.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Reconcile the ticket order and assignment record before retrying; avoid duplicate inserts.

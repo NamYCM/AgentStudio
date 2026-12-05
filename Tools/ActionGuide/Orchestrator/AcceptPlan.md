@@ -6,7 +6,7 @@
   **If:** Gaps remain
   - Step 1: Set planReady false with [RecordIntake](../../Orchestrator/RecordIntake.md).
   - Step 2: Return corrections to the same PM (recover it if unavailable).
-  - Step 3: Follow [Yield](Yield.md).
+  - Step 3: Return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).
 
   **Else:**
   - Step 1: Run AcceptWorkPlan.

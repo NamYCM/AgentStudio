@@ -1,6 +1,6 @@
 # RecordMerge
 
-Record verified integration and selected cleanup, then mark Done.
+Call only after the merge guide is satisfied.
 
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/record_merge.py" --document-root "<document-root>" --input "<input-json-path>"
@@ -11,10 +11,5 @@ python -B "<studio-root>/Tools/Orchestrator/record_merge.py" --document-root "<d
 
 **Parameters:** requestId; evidence (per-repository integration/cleanup results or verified non-Git applicability).
 
-**Result:** Returns COMPLETE. Only call after the merge guide is satisfied.
-
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Reconcile recorded integration and request state before retrying.

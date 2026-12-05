@@ -1,6 +1,6 @@
 # StartRequest
 
-Create a new authorized Implement request and a fresh PM assignment.
+Call only for a new authorized Implement request. Resume existing IDs explicitly.
 
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/start_request.py" --document-root "<document-root>" --input "<input-json-path>"
@@ -11,14 +11,8 @@ python -B "<studio-root>/Tools/Orchestrator/start_request.py" --document-root "<
 
 **Parameters:** requestId; request (owner's current text); projectRoot (absolute path); references (optional array of authorized references).
 
-**Result:** Returns requestId and recordPath.
-
-- Continue with Get Next Action.
-
-Existing IDs require explicit resume.
-
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
+**If:** Exit 0 and status is `ok`
+- Continue with Get Next Action using the returned requestId.
 
 **Else:**
 - Reconcile existing request and intake records before retrying; resume an existing request explicitly.

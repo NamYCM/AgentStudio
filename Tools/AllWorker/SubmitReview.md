@@ -1,7 +1,5 @@
 # SubmitReview
 
-Record an independent review verdict and evidence.
-
 ```powershell
 python -B "<studio-root>/Tools/AllWorker/submit_review.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,10 +9,8 @@ python -B "<studio-root>/Tools/AllWorker/submit_review.py" --document-root "<doc
 
 **Parameters:** requestId; assignmentId; verdict (PASS, REJECT or UNVERIFIED); findings (criterion-by-criterion results); evidence (array); candidateRevision (actual reviewed revision).
 
-**Result:** Returns notification and recordPath. REJECT counts one independent failure; third rejection pauses ticket. UNVERIFIED does not spend a review attempt.
-
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
+**If:** Exit 0 and status is `ok`
+- Return the generated review notification via native final response.
 
 **Else:**
 - Reconcile review state, ticket and notifications before retrying; do not count a rejection twice.

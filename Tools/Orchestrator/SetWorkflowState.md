@@ -1,7 +1,5 @@
 # SetWorkflowState
 
-Record an explicit scoped owner pause, cancellation or resume.
-
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/set_workflow_state.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,15 +9,10 @@ python -B "<studio-root>/Tools/Orchestrator/set_workflow_state.py" --document-ro
 
 **Parameters:** requestId; optional ticketId; state (paused, cancelled, delivery, intake, in_progress); reason (owner authority and scope).
 
-**Result:** Returns status only.
-
 **If:** Native stop/pause authorized
 - Apply it separately.
 
 Accepted/cancelled work requires reopening or new scope; preserve review count.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Reconcile recorded state and authorized native operations before retrying.

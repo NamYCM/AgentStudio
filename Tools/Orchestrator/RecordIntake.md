@@ -1,6 +1,6 @@
 # RecordIntake
 
-Persist intake decisions at the actual stage boundary.
+Record decisions at the actual intake stage boundary.
 
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/record_intake.py" --document-root "<document-root>" --input "<input-json-path>"
@@ -11,13 +11,8 @@ python -B "<studio-root>/Tools/Orchestrator/record_intake.py" --document-root "<
 
 **Parameters:** requestId; optional stage, planReady (controller may clear after returning plan gaps), confirmed (owner confirmation), testingSeams, ticketBreakdown, outstandingQuestion, answerAwaitingDelivery, summary, delegatedAuthority, decision (one record).
 
-**Result:** Returns recordPath.
-
 - Step 1: Record owner answer before forwarding.
 - Step 2: After verified delivery, clear answerAwaitingDelivery. Use null to clear question/answer. Never invent consent.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Inspect the intake record before retrying; never duplicate an owner decision.

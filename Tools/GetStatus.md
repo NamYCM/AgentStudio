@@ -1,7 +1,5 @@
 # GetStatus
 
-Return compact recorded status without starting production.
-
 ```powershell
 python -B "<studio-root>/Tools/get_status.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,10 +9,7 @@ python -B "<studio-root>/Tools/get_status.py" --document-root "<document-root>" 
 
 **Parameters:** requestId (optional; omit for all).
 
-**Result:** Returns requests with ticket/dependency/worker summaries and record paths. Distinguish recorded from observed host status.
+- Use the returned status and relevant record paths. Distinguish recorded from observed host status.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Correct the scope or reconcile unavailable records; report gaps without resuming work.

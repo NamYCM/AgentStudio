@@ -1,7 +1,5 @@
 # UpdateTicketDependencies
 
-Replace one ticket's prerequisite IDs, checking the graph.
-
 ```powershell
 python -B "<studio-root>/Tools/Project-Manager/update_ticket_dependencies.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,10 +9,7 @@ python -B "<studio-root>/Tools/Project-Manager/update_ticket_dependencies.py" --
 
 **Parameters:** requestId; ticketId; blockedBy (array; empty allowed).
 
-**Result:** Returns status only. Pause affected work until reconciliation is complete.
+Pause affected work until reconciliation is complete.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Correct invalid dependencies or reconcile the ticket state before retrying.

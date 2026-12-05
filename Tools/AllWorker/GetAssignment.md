@@ -1,7 +1,5 @@
 # GetAssignment
 
-Retrieve the compact context necessary to perform a recorded assignment.
-
 ```powershell
 python -B "<studio-root>/Tools/AllWorker/get_assignment.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,18 +9,17 @@ python -B "<studio-root>/Tools/AllWorker/get_assignment.py" --document-root "<do
 
 **Parameters:** requestId; assignmentId.
 
-**Result:** Returns assignment (id, task; optional ticketId, inputs, expectedOutput, purpose, checkpoint and recovery), recordPath and available specPath. Ticket assignments also receive assignment.review (true means independent review; false means delivery), ticket title, criteria, documentPath, any blockers/integration owner, and priorResults with compact preceding summaries/verdicts and record paths. Relevant rejection findings, evidence and candidate revision are included for correction/re-review; reviewers receive available previous candidate revisions. Request-level assignments receive the original request and any references instead of ticket context. Recorded PM assignments also receive guidePath (relative to Studio root). Absent or empty optional fields are omitted. Operational identity, model and scheduling metadata are not part of worker output.
-
-**If:** guidePath returned
-- Follow that selected procedure.
-
-Read only relevant linked records/documents.
-
-**If:** Interrupted work with saved checkpoint
-- Use the checkpoint to reconcile interrupted work.
-
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
+**If:** Nonzero exit or status is not `ok`
+- Correct IDs or reconcile missing records; do not proceed without assignment context.
 
 **Else:**
-- Correct IDs or reconcile missing records; do not proceed without assignment context.
+- Use the returned assignment and applicable request/ticket context. Read only relevant linked records/documents.
+
+  **If:** Interrupted work with saved checkpoint
+  - Use the checkpoint to reconcile interrupted work.
+
+  **If:** guidePath returned
+  - Follow it relative to Studio root.
+
+  **Else:**
+  - Follow the assigned role workflow; use assignment.review to distinguish independent review from delivery.

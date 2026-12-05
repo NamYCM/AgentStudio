@@ -1,7 +1,5 @@
 # GetReplyMessage
 
-Save meaningful AI-authored or exact owner reply and construct native notification.
-
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/get_reply_message.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,14 +9,10 @@ python -B "<studio-root>/Tools/Orchestrator/get_reply_message.py" --document-roo
 
 **Parameters:** requestId; messageId (original); content (answer); targetRole (recipient role if needed); assignmentId (optional sender); recommendation (optional).
 
-**Result:** Returns message (native notification) and recipient when known.
-
-- Step 1: Send to the existing worker using native messaging.
-- Step 2: Reconcile delivery.
+**If:** Exit 0 and status is `ok`
+- Step 1: Send the returned `message` to the existing worker (use the returned recipient when present).
+- Step 2: Verify delivery.
 - Step 3: Mark the original message handled only afterward.
-
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
 
 **Else:**
 - Reconcile the stored reply and actual delivery before retrying.

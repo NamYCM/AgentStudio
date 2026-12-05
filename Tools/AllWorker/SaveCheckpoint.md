@@ -1,7 +1,5 @@
 # SaveCheckpoint
 
-Save a meaningful progress/recovery snapshot in the assignment record.
-
 ```powershell
 python -B "<studio-root>/Tools/AllWorker/save_checkpoint.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,10 +9,7 @@ python -B "<studio-root>/Tools/AllWorker/save_checkpoint.py" --document-root "<d
 
 **Parameters:** requestId; assignmentId; checkpoint (object containing actual verified/saved work, remaining work, pending operations, evidence and next safe action).
 
-**Result:** Returns recordPath. Unknown operations remain unknown until inspected.
+- Inspect unknown operations before reporting their outcome.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Reconcile the saved checkpoint before retrying; do not assume progress was persisted.

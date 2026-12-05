@@ -1,7 +1,5 @@
 # GetAssignmentRecovery
 
-Read only the operational context needed to reconcile an interrupted worker.
-
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/get_assignment_recovery.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,10 +9,7 @@ python -B "<studio-root>/Tools/Orchestrator/get_assignment_recovery.py" --docume
 
 **Parameters:** requestId; assignmentId.
 
-**Result:** Returns assignmentId, state, current workerId (null if unregistered), sessionId when a current registered worker has one, checkpoint when saved, and previous attempts (worker identity, state, reason, timestamp when present; no repeated checkpoint snapshots). No task, ticket criteria, spec or prior deliverables are returned. Verify actual worker/process liveness and pending operations before using Recover Assignment; missing identity or silence does not prove the worker stopped.
+- Use returned worker identity, state, checkpoint and prior attempts to reconcile. Verify actual worker/process liveness and pending operations before using Recover Assignment; missing identity or silence does not prove the worker stopped.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Correct IDs or reconcile missing records; do not infer worker liveness from missing data.

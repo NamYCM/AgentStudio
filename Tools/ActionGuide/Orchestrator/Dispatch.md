@@ -5,7 +5,7 @@ Execute the returned DISPATCH batch; do not open delegated role documents.
 - Step 1: Process the ordered batch while facts remain unchanged.
 
   **For each:** Selected assignment ID
-  - Step 1: Run [Get Spawn Sub Agent Message](../../Orchestrator/GetSpawnSubAgentMessage.md). This reserves a slot and builds role paths, model/effort and exact message without reading role rules.
+  - Step 1: Run [Get Spawn Sub Agent Message](../../Orchestrator/GetSpawnSubAgentMessage.md).
   - Step 2: Invoke the native isolated spawn with the returned parameters.
 
     **If:** Failure or uncertainty

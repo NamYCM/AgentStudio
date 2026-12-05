@@ -1,6 +1,6 @@
 # AcceptTicket
 
-Record controller acceptance of a completed independently reviewed ticket.
+Call only after required independent PASS and all assigned handoffs.
 
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/accept_ticket.py" --document-root "<document-root>" --input "<input-json-path>"
@@ -11,10 +11,5 @@ python -B "<studio-root>/Tools/Orchestrator/accept_ticket.py" --document-root "<
 
 **Parameters:** requestId; ticketId; evidence (review reference or structured evidence).
 
-**Result:** Returns status only. Only after required independent PASS and all assigned handoffs.
-
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Reconcile ticket state and review evidence before retrying.

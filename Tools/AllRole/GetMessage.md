@@ -1,7 +1,5 @@
 # GetMessage
 
-Retrieve one message; optionally mark handled after verified handling.
-
 ```powershell
 python -B "<studio-root>/Tools/AllRole/get_message.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,10 +9,8 @@ python -B "<studio-root>/Tools/AllRole/get_message.py" --document-root "<documen
 
 **Parameters:** requestId; messageId; handled (optional true only after action/delivery).
 
-**Result:** When reading, returns message content, type, routing, state and available recommendation/reply reference. A true blocking flag is included; absence means false. The supplied message ID identifies the record. With handled: true, returns only status after recording verified handling. Use stored content, not the notification alone.
+**If:** Reading a message successfully
+- Use the returned message content, routing and state, not the notification alone. Treat an absent blocking flag as false.
 
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Reconcile message state before retrying a handled update.

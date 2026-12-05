@@ -1,6 +1,6 @@
 # Dispatch planner
 
-`dispatch_plan.py` is the deterministic planner used by the Python workflow engine. Recorded production uses [GetNextAction](../Orchestrator/GetNextAction.md). The legacy [CLI](Invoke-Plan.md) remains available only for standalone diagnostics.
+For production, follow [GetNextAction](../Orchestrator/GetNextAction.md). For standalone diagnostics, use [Invoke-Plan](Invoke-Plan.md).
 
 ## Test
 

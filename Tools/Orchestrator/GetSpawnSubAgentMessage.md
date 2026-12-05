@@ -1,6 +1,6 @@
 # GetSpawnSubAgentMessage
 
-Reserve one selected assignment and construct its exact native spawn payload; do not open role documents.
+Do not open delegated role documents.
 
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/get_spawn_sub_agent_message.py" --document-root "<document-root>" --input "<input-json-path>"
@@ -11,16 +11,8 @@ python -B "<studio-root>/Tools/Orchestrator/get_spawn_sub_agent_message.py" --do
 
 **Parameters:** requestId; assignmentId; individualName (optional).
 
-**Result:** Returns name, model, reasoningEffort, freshContext and message. The message supplies role paths, roots, IDs and worker guide, not task/request/reference content.
-
-- Step 1: Invoke native isolated spawn once using those values.
-- Step 2: Register Agent with the selected assignment ID and actual worker ID.
-
-**If:** Dispatch fails
-- Reconcile before releasing the reservation.
-
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
+**If:** Exit 0 and status is `ok`
+- Use the returned name, model, reasoningEffort, freshContext and message for native dispatch. Follow the invoking dispatch procedure.
 
 **Else:**
 - Reconcile the reservation and actual native spawn state before retrying.

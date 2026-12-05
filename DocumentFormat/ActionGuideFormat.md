@@ -38,6 +38,10 @@ Use `**For each:**` for iteration and `**While:**` for conditional repetition, w
 - Step 3: Register the agent.
 ```
 
+## Agent-facing tool guides
+
+Write only instructions the agent needs to execute: prerequisites, invocation, input fields, required use of returned values, and actionable failure handling. Omit internal algorithms, storage implementation, migration details, output inventories not used by the caller, and no-op success instructions. Follow returned guides instead of repeating code-owned decision rules. Do not repeat action sequences already defined by the invoking procedure.
+
 ## Preserve behavior
 
 Separate execution order from conditions without changing action order, authority, dependencies, links, approval boundaries, recovery or verification. Keep conditional reads selective. Do not repeat a procedure already defined in its authoritative guide. Preserve code blocks, examples, schemas and data tables. Flag genuinely ambiguous behavior for clarification instead of inventing a decision. Review the resulting control flow and link targets during maintenance; no separate formatting validator is required.

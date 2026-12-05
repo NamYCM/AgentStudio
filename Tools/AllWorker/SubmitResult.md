@@ -1,6 +1,6 @@
 # SubmitResult
 
-Record a non-review worker's completed handoff.
+For non-review handoffs only; independent reviewers use Submit Review.
 
 ```powershell
 python -B "<studio-root>/Tools/AllWorker/submit_result.py" --document-root "<document-root>" --input "<input-json-path>"
@@ -11,12 +11,8 @@ python -B "<studio-root>/Tools/AllWorker/submit_result.py" --document-root "<doc
 
 **Parameters:** requestId; assignmentId; result (object: summary, outputs, evidence, limitations, changedFiles and role-specific information).
 
-**Result:** Returns message and recordPath.
-
-- Return message via native final response. Independent reviews use Submit Review.
-
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
+**If:** Exit 0 and status is `ok`
+- Return the generated `message` via native final response.
 
 **Else:**
 - Reconcile assignment state and result before retrying.

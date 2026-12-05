@@ -1,7 +1,5 @@
 # AcceptWorkPlan
 
-Publish the reviewed PM handoff for delivery.
-
 ```powershell
 python -B "<studio-root>/Tools/Orchestrator/accept_work_plan.py" --document-root "<document-root>" --input "<input-json-path>"
 ```
@@ -11,10 +9,5 @@ python -B "<studio-root>/Tools/Orchestrator/accept_work_plan.py" --document-root
 
 **Parameters:** requestId. Before calling, validate scope, spec, tickets, criteria, role coverage, owner confirmation, testing seams and independent reviews; return gaps to PM.
 
-**Result:** Returns GET_NEXT_ACTION.
-
-**If:** Exit 0 / `status: ok`
-- Treat the tool call as successful.
-
-**Else:**
+**If:** Nonzero exit or status is not `ok`
 - Reconcile request, intake and PM state before retrying.
