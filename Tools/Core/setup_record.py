@@ -53,6 +53,10 @@ SCHEMA = {
 }
 
 
+def is_codex_host(host):
+    return isinstance(host, str) and "codex" in host.casefold()
+
+
 def nonempty_text(value):
     return isinstance(value, str) and bool(value.strip())
 
@@ -168,7 +172,7 @@ def setup_issues(record, document_root, studio_root, project_root=None):
     for tier in TIERS:
         host_issues.extend(required(obj(tiers.get(tier)), ("model", "reasoningEffort"), "tiers." + tier + "."))
     wake = obj(record.get("codexEventWake"))
-    if str(host.get("host", "")).lower() == "codex":
+    if is_codex_host(host.get("host")):
         wake_issues = issues["codexEventWake"]
         wake_issues.extend(shape_errors({"codexEventWake": record.get("codexEventWake", {})}))
         wake_issues.extend(required(wake, ("schemaVersion", "state", "mode"), "codexEventWake."))
@@ -264,7 +268,7 @@ def update_record(store, studio_root, *, project_root=None, section=None,
         if host_changed:
             host = obj(updated.get("hostCapabilities"))
             updated["hostCapabilities"] = merge(host, {"needsVerification": True})
-            if str(host.get("host", "")).lower() == "codex" and isinstance(updated.get("codexEventWake"), dict):
+            if is_codex_host(host.get("host")) and isinstance(updated.get("codexEventWake"), dict):
                 updated["codexEventWake"] = merge(updated["codexEventWake"], {"needsVerification": True})
         if section is not None:
             if section not in SECTIONS or not isinstance(observations, dict):

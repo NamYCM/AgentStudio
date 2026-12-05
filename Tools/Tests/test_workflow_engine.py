@@ -82,16 +82,34 @@ class EngineTests(unittest.TestCase):
     def test_verified_native_wake_selects_end_turn(self):
         path = self.store.root / "Setup.json"
         setup = read(path)
-        setup["hostCapabilities"]["host"] = "Codex"
+        setup["hostCapabilities"]["host"] = "Codex CLI"
         setup["codexEventWake"] = {"schemaVersion": 1, "state": "verified", "mode": "native",
                                    "hostVersion": "test", "configScope": "user",
                                    "consentReference": "test approval", "evidence": "live probe"}
         atomic_write(path, setup)
         self.start()
-        self.assertEqual(self.action()["afterBatch"], "END_TURN")
+        for host in ("Codex", "Codex CLI", "OpenAI Codex App", "CODEX IDE"):
+            with self.subTest(host=host):
+                setup["hostCapabilities"]["host"] = host
+                atomic_write(path, setup)
+                self.assertEqual(self.action()["afterBatch"], "END_TURN")
         self.dispatch("PM-INITIAL")
-        self.assertEqual(self.action()["action"], "END_TURN")
-        setup["codexEventWake"].update(state="declined", mode="bounded")
+        for host in ("Codex", "Codex CLI", "OpenAI Codex App", "CODEX IDE"):
+            with self.subTest(host=host):
+                setup["hostCapabilities"]["host"] = host
+                atomic_write(path, setup)
+                self.assertEqual(self.action()["action"], "END_TURN")
+        setup["hostCapabilities"]["host"] = "Claude Code"
+        atomic_write(path, setup)
+        self.assertEqual(self.action()["action"], "WAIT")
+        setup["hostCapabilities"]["host"] = "Codex CLI"
+        setup["codexEventWake"]["needsVerification"] = True
+        atomic_write(path, setup)
+        self.assertEqual(self.action()["action"], "WAIT")
+        setup["codexEventWake"].update(state="declined", mode="bounded", needsVerification=False)
+        atomic_write(path, setup)
+        self.assertEqual(self.action()["action"], "WAIT")
+        del setup["codexEventWake"]
         atomic_write(path, setup)
         self.assertEqual(self.action()["action"], "WAIT")
 

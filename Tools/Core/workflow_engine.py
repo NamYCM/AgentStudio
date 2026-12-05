@@ -7,7 +7,7 @@ from role_registry import ROLES, role_id
 from action_guides import assignment_guide
 from history_recorder import HistoryRecorder
 from output_projection import public_output
-from setup_record import TIERS, save_setup, readiness
+from setup_record import TIERS, save_setup, readiness, is_codex_host
 
 STUDIO = Path(__file__).resolve().parents[2]
 
@@ -287,7 +287,7 @@ class Engine:
         setup = read(self.store.root / "Setup.json", {})
         wake = setup.get("codexEventWake", {})
         idle = "END_TURN" if (setup.get("status") == "complete" and
-                              setup.get("hostCapabilities", {}).get("host", "").lower() == "codex" and
+                              is_codex_host(setup.get("hostCapabilities", {}).get("host")) and
                               wake.get("state") == "verified" and wake.get("mode") == "native" and
                               not wake.get("needsVerification")) else "WAIT"
         decision = plan_dispatch({"idleAction": idle, "hostFreeSlots": slots, "activeWorkers": workers, "acceptedTickets": accepted,

@@ -11,6 +11,7 @@ STUDIO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(STUDIO / "Tools/Core"))
 from json_store import atomic_write, read
 from workflow_engine import Engine
+from setup_record import is_codex_host
 
 
 class SaveSetupTests(unittest.TestCase):
@@ -46,7 +47,7 @@ class SaveSetupTests(unittest.TestCase):
         self.project_setup()
         self.host_setup(host)
         self.skills_setup()
-        if host != "Codex":
+        if not is_codex_host(host):
             self.finalize()
 
     def finalize(self):
@@ -131,6 +132,37 @@ class SaveSetupTests(unittest.TestCase):
         self.assertNotIn("initial setup", self.gate()["guide"])
         self.save("codexEventWake", {"state": "declined", "declineReason": "owner declined"})
         self.assertEqual(self.gate()["action"], "READY")
+
+    def test_codex_host_detection(self):
+        for host in ("Codex", "Codex CLI", "OpenAI Codex App", "CODEX IDE"):
+            with self.subTest(host=host):
+                self.assertTrue(is_codex_host(host))
+        for host in ("Claude Code", "test", "", None, 123, {"host": "Codex"}):
+            with self.subTest(host=host):
+                self.assertFalse(is_codex_host(host))
+
+    def test_legacy_codex_host_names_require_wake_repair(self):
+        self.complete()
+        original = read(self.path)
+        for host in ("Codex CLI", "OpenAI Codex App", "CODEX IDE"):
+            with self.subTest(host=host):
+                record = dict(original)
+                record["hostCapabilities"] = {**original["hostCapabilities"], "host": host}
+                atomic_write(self.path, record)
+                output = self.gate()
+                self.assertEqual(output["action"], "SETUP_REQUIRED")
+                self.assertIn("Extensions/Codex/README.md", output["guide"])
+                self.assertNotIn("Setup/HostConfiguration.md", output["guide"])
+                self.assertNotIn("Setup/Skills.md", output["guide"])
+                self.save("codexEventWake", {"state": "verified", "hostVersion": "1",
+                          "configScope": "user", "consentReference": "approved",
+                          "evidence": {"automaticWake": True}})
+                self.assertEqual(self.gate()["action"], "READY")
+                self.assertEqual(read(self.path)["hostCapabilities"]["host"], host)
+                output = self.gate(hostControlsChanged=True)
+                self.assertEqual(output["action"], "SETUP_REQUIRED")
+                self.assertIn("Extensions/Codex/README.md", output["guide"])
+                self.assertTrue(read(self.path)["codexEventWake"]["needsVerification"])
 
     def test_pending_and_verified_codex(self):
         self.complete("Codex")
