@@ -22,7 +22,7 @@ Supply section, observations (actual verified facts and approved choices), and o
 | unity | projectPath, projectVersion, consentReference, components (unityCli, testFramework, uloop evidence), roleSynchronization, blockers, verified (boolean representing actual Unity verification) |
 | finalization | verified (true only after applicable Setup.md sections 2–4 verify), evidence (actual outcome or documented non-applicability) |
 
-Evidence is a nonempty string, object or array. For codexEventWake state verified, supply actual hostVersion, configScope and evidence containing wakeOnAgentMessages: true from the effective feature check.
+For skills, allSkillsVerified refers to the [required skills](../Setup/Skills.md#required-skills). Evidence is a nonempty string, object or array. For codexEventWake state verified, supply actual hostVersion, configScope and evidence containing wakeOnAgentMessages: true from the effective feature check.
 
 Example partial repair (substitute actual approved model):
 

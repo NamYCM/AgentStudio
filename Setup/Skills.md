@@ -1,17 +1,27 @@
 # Skills setup
 
-Repair only the requested missing or incomplete skill fields. Do not reinstall or refresh already verified skills during an ordinary readiness repair; manual full Setup may check for updates.
+## Required skills
 
-- Step 1: Follow current installation instructions at [mattpocock/skills](https://github.com/mattpocock/skills). Discover host-supported installation methods and paths.
-- Step 2: Install **all skills**, including shared dependencies and `setup-matt-pocock-skills`. Reuse existing installations; avoid duplicate methods and preserve user customizations.
-- Step 3: Run `setup-matt-pocock-skills` to configure tracker, triage labels and domain documents. Reuse confirmed choices; preserve its required questions and draft confirmation.
-- Step 4: Apply project destination rules over upstream defaults. Generated configuration, specs, tickets, glossary and ADRs use the resolved document root unless explicitly authorized elsewhere. Update agent-instruction files only where project rules permit; record actual paths for consumers.
-- Step 5: Verify skills are readable/discoverable and configuration is complete.
+- `setup-matt-pocock-skills`
+- `grill-with-docs`
+- `grilling`
+- `domain-modeling`
+- `to-spec`
+- `to-tickets`
+
+## Execute
+
+- Step 1: Identify the host and existing installation scope. Reuse readable required skills. Install only missing required skills from [mattpocock/skills](https://github.com/mattpocock/skills), including their bundled files, using selective installation. For manual Setup, check/refresh only this set. Do not uninstall other installed skills.
+
+  Use the host-supported selective installer or `npx skills@latest add mattpocock/skills --skill <missing-skill-names> -a <actual-agent>` with actual names and scope. Do not install the full plugin or use an unfiltered update.
+
+- Step 2: If project skill configuration is missing or incomplete, run `setup-matt-pocock-skills` for tracker and domain docs. Reuse confirmed choices and its required confirmations. Preserve or configure the ready-for-agent label mapping used by to-spec and to-tickets even if upstream skips triage configuration. Use the resolved document root for configuration, specs, tickets, glossary and ADRs unless explicitly authorized elsewhere. Update agent-instruction files only where project rules permit.
+- Step 3: Verify the required skills are discoverable/readable and configuration is complete.
 
   **If:** Activation requires a new session
   - Record the blocker and keep setup incomplete.
-- Step 6: Explicit manual Setup reruns check/refresh installation and configuration. Ordinary commands neither check skill versions nor reinstall/update skills.
 
-  **If:** Required skill becomes unavailable during use
-  - Block affected work and request manual Setup.
-- Step 7: Use [SaveSetup](../Tools/SaveSetup.md) with section skills and the actual installation and configuration evidence. Supply unresolved blockers, or an empty blockers array after verification.
+- Step 4: Use [SaveSetup](../Tools/SaveSetup.md) with section skills, actual installation/configuration evidence and allSkillsVerified true only when the required set is verified. Supply unresolved blockers or an empty blockers array after verification.
+
+**If:** A required skill becomes unavailable during use
+- Block affected work and request manual Setup.
