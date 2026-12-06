@@ -354,7 +354,7 @@ class EngineTests(unittest.TestCase):
                                 input=b"{}", capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(set(json.loads(result.stdout)), {"NextAction"})
-        self.assertTrue(json.loads(result.stdout)["NextAction"].endswith("[]"))
+        self.assertTrue(json.loads(result.stdout)["NextAction"].endswith("(empty)"))
         self.start()
         script = STUDIO / catalog["get_assignment_recovery"]["script"]
         result = subprocess.run([sys.executable, "-B", str(script), "--document-root", str(self.root),
@@ -362,7 +362,7 @@ class EngineTests(unittest.TestCase):
                                 input=b"", capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(set(json.loads(result.stdout)), {"NextAction"})
-        self.assertIn('"state":"pending"', json.loads(result.stdout)["NextAction"])
+        self.assertIn("state: pending", json.loads(result.stdout)["NextAction"])
         result = subprocess.run([sys.executable, "-B", str(script), "--document-root", str(self.root),
                                  "--request-id", self.request, "--assignment-id", "MISSING"],
                                 input=b"", capture_output=True)

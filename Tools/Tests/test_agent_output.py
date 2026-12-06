@@ -57,7 +57,7 @@ class AgentOutputTests(unittest.TestCase):
         self.assertIn(raw["message"], action)
         self.assertIn(raw["recipient"], action)
         self.assertIn(self.catalog["get_message"]["guide"], action)
-        self.assertIn('"deliveredReplyId":"' + rid + '"', action)
+        self.assertIn("deliveredReplyId: " + rid, action)
         self.assertIn("After verified delivery", action)
         _, action = self.call("get_message", messageId=original, handled=True,
                               deliveredReplyId=rid)
@@ -72,7 +72,7 @@ class AgentOutputTests(unittest.TestCase):
         self.assertEqual(action, NEXT)
         raw, action = self.action()
         self.assertEqual(raw["dispatch"], ["PM-INITIAL"])
-        self.assertEqual(action, 'Execute Tools/ActionGuide/Orchestrator/Dispatch.md for assignment IDs ["PM-INITIAL"].')
+        self.assertEqual(action, 'Execute Tools/ActionGuide/Orchestrator/Dispatch.md for assignment IDs: PM-INITIAL.')
         self.assertNotIn("afterBatch", raw)
         raw, action = self.call("get_spawn_sub_agent_message", assignmentId="PM-INITIAL")
         self.assertIn("Model: test-model\nReasoning effort: medium\nFresh context: true", action)
@@ -90,7 +90,7 @@ class AgentOutputTests(unittest.TestCase):
         _, action = self.call("get_assignment", assignmentId="PM-INITIAL")
         self.assertIn("Intake.md", action)
         self.assertIn("GD then Engineer then QA", action)
-        self.assertNotIn('"recordPath"', action)
+        self.assertNotIn("recordPath:", action)
 
         owner = self.message("PM-INITIAL", "Confirm scope")
         raw, action = self.action()
@@ -106,7 +106,7 @@ class AgentOutputTests(unittest.TestCase):
         self.assertEqual(raw["action"], "END_TURN")
         self.assertIn("End the current turn immediately", action)
         _, action = self.call("get_message", messageId=rid)
-        self.assertIn("apply this reply", action)
+        self.assertIn("apply the reply below", action)
         self.call("get_message", messageId=rid, handled=True)
 
         internal = self.message("PM-INITIAL", "Approve testing and tickets")
@@ -122,12 +122,14 @@ class AgentOutputTests(unittest.TestCase):
                                                        {"id":"E1","role":"engineering","task":"Wait"},
                                                        {"id":"Q1","role":"qa","task":"Verify"}]}])
         self.assertIn("PLAN_SUBMITTED", action)
+        self.assertIn("ticketRecords:\n  T1:", action)
+        self.assertNotIn('{"recordPath":', action)
         self.assertEqual(self.action()[0]["action"], "ACCEPT_PLAN")
         self.assertEqual(self.call("accept_work_plan")[1], NEXT)
         for aid in ("GD1", "E1", "Q1"):
             raw, action = self.action()
             self.assertEqual(raw["dispatch"], [aid])
-            self.assertEqual(action, 'Execute Tools/ActionGuide/Orchestrator/Dispatch.md for assignment IDs ["' + aid + '"].')
+            self.assertEqual(action, 'Execute Tools/ActionGuide/Orchestrator/Dispatch.md for assignment IDs: ' + aid + '.')
             self.f.dispatch(aid)
             raw, action = self.action(hostActiveWorkerIds=["worker-" + aid])
             self.assertEqual(raw["action"], "END_TURN")
@@ -145,7 +147,10 @@ class AgentOutputTests(unittest.TestCase):
         self.assertIn("Complete.md", self.call("record_merge", evidence={"nonGit":True})[1])
         _, action = self.call("build_final_report")
         self.assertIn("Success", action)
-        self.assertIn("PASS", action)
+        self.assertIn("verdict: PASS", action)
+        self.assertIn("tickets:", action)
+        self.assertIn("recordPath:", action)
+        self.assertNotIn('{"requestId":', action)
 
     def test_dispatch_replans_when_worker_sends_message_during_registration(self):
         self.native_setup()
@@ -167,7 +172,7 @@ class AgentOutputTests(unittest.TestCase):
         self.call("register_agent", assignmentId="E1", workerId="engineer")
         raw, action = self.action()
         self.assertEqual(raw["dispatch"], ["Q1"])
-        self.assertEqual(action, 'Execute Tools/ActionGuide/Orchestrator/Dispatch.md for assignment IDs ["Q1"].')
+        self.assertEqual(action, 'Execute Tools/ActionGuide/Orchestrator/Dispatch.md for assignment IDs: Q1.')
 
     def test_reply_completion_preserves_unrelated_question(self):
         self.native_setup()
@@ -194,6 +199,40 @@ class AgentOutputTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.call("get_message", messageId=first, handled=True, deliveredReplyId=rid)
         self.assertEqual(read(self.f.store.message(self.f.request, first))["state"], "pending")
+
+    def test_readable_outputs_preserve_needed_values(self):
+        self.native_setup()
+        self.f.start()
+        self.f.dispatch("PM-INITIAL")
+        question = "First line\nSecond line with \"quotes\" and C:\\Game"
+        mid = self.message("PM-INITIAL", question)
+        _, action = self.call("get_message", messageId=mid)
+        self.assertIn("content:\n  First line\n  Second line with \"quotes\" and C:\\Game", action)
+        self.assertIn("blocking: true", action)
+        self.assertNotIn('{"senderAssignmentId":', action)
+        _, action = self.call("record_intake", answerAwaitingDelivery={
+            "messageId": mid, "content": question})
+        self.assertIn("messageId: " + mid, action)
+        self.assertIn("content:\n  First line\n  Second line", action)
+        raw, action = self.call("get_reply_message", messageId=mid, content=question)
+        self.assertIn(raw["message"], action)
+        self.assertIn("handled: true", action)
+        self.assertNotIn('{"requestId":', action)
+        _, action = self.call("get_assignment", assignmentId="PM-INITIAL")
+        self.assertIn("task: Perform PM intake", action)
+        self.assertNotIn('{"assignment":', action)
+        _, action = self.call("get_status")
+        self.assertIn("requestId: " + self.f.request, action)
+        self.assertIn("workerId: worker-PM-INITIAL", action)
+        _, action = self.call("get_assignment_recovery", assignmentId="PM-INITIAL")
+        self.assertIn("workerId: worker-PM-INITIAL", action)
+        self.call("save_checkpoint", assignmentId="PM-INITIAL",
+                  checkpoint={"nextAction": "Resume confirmed work"})
+        _, action = self.call("get_assignment", assignmentId="PM-INITIAL")
+        self.assertTrue(action.startswith("Use the saved checkpoint before executing the assignment."))
+        self.assertIn("nextAction: Resume confirmed work", action)
+        _, action = self.call("list_locks")
+        self.assertTrue(action.endswith("(empty)"))
 
     def test_cli_success_and_error_are_single_field(self):
         script = test_workflow_engine.STUDIO / self.catalog["get_status"]["script"]

@@ -1,7 +1,5 @@
 """Agent-facing output contracts. Internal results are recorded before projection."""
 
-import json
-
 from action_guides import action_guide
 
 ACK_ONLY = {
@@ -149,8 +147,53 @@ REGISTER = "Tools/Orchestrator/RegisterAgent.md"
 RECONCILE = "Tools/ActionGuide/Orchestrator/Reconcile.md"
 
 
-def compact(value):
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+def scalar_text(value):
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return str(value)
+
+
+def data_lines(value, indent=0):
+    """Readable labeled data, without encoding another JSON object."""
+    pad = " " * indent
+    lines = []
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if isinstance(item, (dict, list)) and item:
+                lines.append(pad + str(key) + ":")
+                lines.extend(data_lines(item, indent + 2))
+            elif isinstance(item, (dict, list)):
+                lines.append(pad + str(key) + ": (empty)")
+            elif isinstance(item, str) and "\n" in item:
+                lines.append(pad + str(key) + ":")
+                lines.extend(data_lines(item, indent + 2))
+            else:
+                lines.append(pad + str(key) + ": " + scalar_text(item))
+    elif isinstance(value, list):
+        for item in value:
+            if isinstance(item, (dict, list)) and item:
+                child = data_lines(item, indent + 2)
+                lines.append(pad + "- " + child[0][indent + 2:])
+                lines.extend(child[1:])
+            elif isinstance(item, (dict, list)):
+                lines.append(pad + "- (empty)")
+            else:
+                parts = scalar_text(item).split("\n")
+                lines.append(pad + "- " + parts[0])
+                lines.extend(pad + "  " + part for part in parts[1:])
+    else:
+        lines.extend(pad + part for part in scalar_text(value).split("\n"))
+    return lines or [pad + "(empty)"]
+
+
+def data_text(value):
+    return "\n".join(data_lines(value))
+
+
+def ids_text(values):
+    return ", ".join(values)
 
 
 def instruction(text):
@@ -173,7 +216,7 @@ def agent_output(operation, data, output):
     if operation == "save_setup":
         text = "Core setup " + output["setupStatus"] + ". Execute the next step of the guide."
         if data.get("section") == "finalization":
-            text += " Setup record: " + compact(output["recordPath"]) + "; revision: " + compact(output["revision"]) + "."
+            text += "\nSetup record: " + str(output["recordPath"]) + "\nRevision: " + str(output["revision"])
         return instruction(text)
 
     if operation == "get_next_action":
@@ -182,17 +225,17 @@ def agent_output(operation, data, output):
             return instruction("End the current turn immediately without waiting or polling. Do not mark the request complete.")
         text = "Execute " + output["guidePath"]
         if action == "DISPATCH":
-            text += " for assignment IDs " + compact(output["dispatch"]) + "."
+            text += " for assignment IDs: " + ids_text(output["dispatch"]) + "."
         elif action == "HANDLE_EVENT":
-            text += " for message IDs " + compact(output["messageIds"]) + "."
+            text += " for message IDs: " + ids_text(output["messageIds"]) + "."
         elif action in ("ACCEPT_TICKET", "SCHEDULE_REVISION"):
-            text += " for ticket " + compact(output["ticketId"]) + "."
+            text += " for ticket " + output["ticketId"] + "."
         else:
             text += "."
         if output.get("reason"):
             text += " Reason: " + output["reason"] + "."
         if output.get("deferred"):
-            text += " Deferred assignments: " + compact(output["deferred"]) + "."
+            text += "\nDeferred assignments:\n" + data_text(output["deferred"])
         return instruction(text)
 
     if operation in {"start_request", "accept_work_plan", "accept_ticket", "schedule_revision"}:
@@ -202,9 +245,9 @@ def agent_output(operation, data, output):
     if operation == "record_intake":
         answer = data.get("answerAwaitingDelivery")
         if isinstance(answer, dict) and answer.get("messageId") and answer.get("content") is not None:
-            return instruction("Execute " + GET_REPLY + " with " + compact({
+            return instruction("Execute " + GET_REPLY + " with:\n" + data_text({
                 "requestId": data["requestId"], "messageId": answer["messageId"],
-                "content": answer["content"]}) + ".")
+                "content": answer["content"]}))
         if "outstandingQuestion" in data and data["outstandingQuestion"] is None and "answerAwaitingDelivery" in data and data["answerAwaitingDelivery"] is None:
             return instruction(REPLY_NEXT)
         return instruction(DONE)
@@ -222,61 +265,62 @@ def agent_output(operation, data, output):
             "If spawn is uncertain or fails, execute " + RECONCILE + " instead.")
     if operation == "get_reply_message":
         if not output.get("recipient"):
-            return instruction("Execute " + RECONCILE + " to recover the original worker before sending the saved reply " + compact(output["message"]) + ".")
+            return instruction("Execute " + RECONCILE + " to recover the original worker before sending the saved reply:\n" + output["message"])
         reply_id = output["message"].split(" | ", 1)[1]
         mark = {"requestId": data["requestId"], "messageId": data["messageId"],
                 "handled": True, "deliveredReplyId": reply_id}
-        return instruction("Send " + compact(output["message"]) + " to existing native worker " +
-                           compact(output["recipient"]) + ". Verify delivery. After verified delivery, execute " +
-                           GET_MESSAGE + " with " + compact(mark) +
-                           ". If delivery is uncertain or fails, execute " + RECONCILE + " before marking handled or retrying.")
+        return instruction("Send this native notification to existing worker " + output["recipient"] + ":\n" +
+                           output["message"] + "\n\nAfter verified delivery, execute " +
+                           GET_MESSAGE + " with:\n" + data_text(mark) +
+                           "\n\nIf delivery is uncertain or fails, execute " + RECONCILE + " before marking handled or retrying.")
     if operation == "get_message":
         if data.get("handled"):
             return instruction(REPLY_NEXT if data.get("deliveredReplyId") else DONE)
         msg = output["message"]
         if msg.get("state") == "handled":
-            return instruction("Use this handled message as recorded context; continue the invoking guide: " + compact(msg))
+            return instruction("Use this handled message as recorded context; continue the invoking guide:\n" + data_text(msg))
         if msg.get("type") == "REPLY" and msg.get("targetRole") != "studio.orchestrator":
-            return instruction("If you are the addressed worker, apply this reply, then execute " + GET_MESSAGE +
-                               " with " + compact({"requestId": data["requestId"], "messageId": data["messageId"], "handled": True}) +
-                               ". Continue the assignment; otherwise use it only as recorded context. Reply: " + compact(msg))
-        return instruction("Handle this message using the invoking guide: " + compact(msg))
+            return instruction("If you are the addressed worker, apply the reply below, then execute " + GET_MESSAGE +
+                               " with:\n" + data_text({"requestId": data["requestId"], "messageId": data["messageId"], "handled": True}) +
+                               "\nContinue the assignment; otherwise use the reply only as recorded context.\n\nReply:\n" + data_text(msg))
+        return instruction("Handle this message using the invoking guide:\n" + data_text(msg))
 
     if operation in NOTIFICATIONS:
-        text = "Send " + compact(output["message"]) + " to the parent/controller using native messaging."
+        text = "Send this native notification to the parent/controller:\n" + output["message"] + "\n\n"
         if operation == "report_blocker":
-            text += " Pause dependent work, preserve the checkpoint and continue independent work if available."
+            text += "Pause dependent work, preserve the checkpoint and continue independent work if available. "
         elif operation == "request_assignment_change":
-            text += " Pause affected work until PM reconciles."
-        return instruction(text + " Continue the invoking guide.")
+            text += "Pause affected work until PM reconciles. "
+        return instruction(text + "Continue the invoking guide.")
     if operation in {"submit_result", "submit_review"}:
-        return instruction("Return " + compact(output["message"]) + " as the native final response.")
+        return instruction("Return this native final response:\n" + output["message"])
     if operation == "submit_work_plan":
-        return instruction("Insert relative Markdown links to these saved records in the handoff/tickets: " +
-                           compact(select(output, ("recordPath", "ticketRecords"))) +
-                           ". Then return " + compact(output["message"]) + " as the native final response.")
+        return instruction("Insert relative Markdown links to these saved records in the handoff/tickets:\n" +
+                           data_text(select(output, ("recordPath", "ticketRecords"))) +
+                           "\n\nReturn this native final response:\n" + output["message"])
     if operation == "get_assignment":
         task = dict(output["assignment"])
         task.pop("id", None)  # already supplied by the caller
         context = {"assignment": task, **select(output, ("request", "references", "specPath", "ticket", "priorResults"))}
         guide = output.get("guidePath")
         text = "Execute " + guide if guide else "Execute the assigned role workflow"
-        return instruction(text + " using this assignment context: " + compact(context) +
-                           ". Use the saved checkpoint if present. Continue the invoking worker procedure afterward.")
+        recovery = "Use the saved checkpoint before executing the assignment.\n" if task.get("checkpoint") else ""
+        return instruction(recovery + text + " using the context below. Continue the worker procedure afterward.\n\n" +
+                           data_text(context))
     if operation == "build_final_report":
-        return instruction("Report delivered behavior, artifact links, acceptance evidence, limitations, blockers and next action/owner. Distinguish authored work from independently accepted work. Report playable integrated outcomes for milestones and request decisions only for reserved matters. Use this report: " +
-                           compact({k: v for k, v in output.items() if k != "status"}) + ".")
+        return instruction("Use this report to complete the invoking guide:\n" +
+                           data_text({k: v for k, v in output.items() if k != "status"}))
     if operation == "get_status":
-        return instruction("Use these recorded requests to continue the invoking status/recovery procedure; verify live state separately: " + compact(output["requests"]))
+        return instruction("Use these recorded requests to continue the invoking guide:\n" + data_text(output["requests"]))
     if operation == "list_locks":
-        return instruction("Inspect these locks and verify owner liveness before removal: " + compact(output["locks"]))
+        return instruction("Continue the invoking guide using these locks:\n" + data_text(output["locks"]))
     if operation == "get_assignment_recovery":
-        return instruction("Reconcile this worker's actual liveness and pending operations before reuse or replacement: " +
-                           compact(select(output, ("state", "workerId", "sessionId", "checkpoint", "attempts"))))
+        return instruction("Continue the recovery guide using this recorded worker state:\n" +
+                           data_text(select(output, ("state", "workerId", "sessionId", "checkpoint", "attempts"))))
     if operation == "recover_assignment":
         return instruction(DONE)
     if operation in {"create_helper_assignment", "insert_assignment"}:
-        return instruction("Done. Use assignment ID " + compact(output["assignmentId"]) +
+        return instruction("Done. Use assignment ID " + output["assignmentId"] +
                            "; execute the next step of the guide.")
     if operation in ACK_ONLY or operation == "save_checkpoint":
         return instruction(DONE)
