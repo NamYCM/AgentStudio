@@ -5,7 +5,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import sys
-from Core.action_guides import guides_for_role
+from Core.action_guides import guides_for_role, STANDALONE_WORKER_COMMUNICATION_GUIDE
 
 LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\n]+)\)")
 ROOT = Path(__file__).resolve().parent.parent
@@ -84,17 +84,13 @@ def reachability(root, texts):
                 if dest and dest.endswith(".md"):
                     if dest.startswith("Roles/") and dest != role:
                         continue
+                    if dest == STANDALONE_WORKER_COMMUNICATION_GUIDE and path.endswith("/spawn_sub_agent.md"):
+                        continue  # delegated reading, not the spawning parent's
                     visit(dest, frag)
         visit(role)
         # Runtime-selected guides are conditional role dependencies, not movable tool pairs.
         for guide in guides_for_role(name):
             visit(guide)
-        # The generated recorded-worker spawn payload supplies this section
-        # independently of role Markdown links. Count it for worker roles.
-        if name != "Orchestrator":
-            for p in texts:
-                if p.startswith("Workflows/") and Path(p).name == "spawn_sub_agent.md":
-                    visit(p, "worker-communication")
         # Applicable extension documents count with their parent role.
         extension = {"Engineering": "UnityEngineer.md", "QA": "UnityQA.md"}.get(name)
         if extension:

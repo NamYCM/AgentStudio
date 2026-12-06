@@ -128,7 +128,8 @@ class EngineTests(unittest.TestCase):
         self.assertIn("Engineering.md", payload["message"])
         self.assertIn("LocalRoles", payload["message"])
         self.assertNotIn("GetAssignment.md", payload["message"])
-        self.assertIn("spawn_sub_agent.md#worker-communication", payload["message"])
+        self.assertIn(str(STUDIO / "Workflows/AllWorker/Worker-Communication.md"), payload["message"])
+        self.assertNotIn("spawn_sub_agent.md", payload["message"])
         self.assertNotIn("Task:", payload["message"])
         self.complete("E1")
         self.assertEqual(self.action()["dispatch"], ["Q1"])
@@ -381,10 +382,14 @@ class RelocationTests(unittest.TestCase):
             write("Roles/Orchestrator.md", "# Orchestrator\n")
             write("Roles/Engineering.md", "# Engineering\n")
             write("Roles/QA.md", "# QA\n")
+            write("Workflows/AllWorker/Worker-Communication.md",
+                  "# Worker communication\n\n"
+                  "[GetAssignment](../../Tools/AllRole/GetAssignment.md)\n")
             write("Workflows/Orchestrator/spawn_sub_agent.md",
-                  "# Spawn\n\n## Worker communication\n"
-                  "[GetAssignment](../../Tools/AllRole/GetAssignment.md)\n"
-                  "\n## Standalone worker communication\n")
+                  "# Spawn\n\n## Standalone helpers\n"
+                  "[Standalone](../AllWorker/Standalone-Worker-Communication.md)\n")
+            write("Workflows/AllWorker/Standalone-Worker-Communication.md",
+                  "# Standalone worker communication\n")
             write("Tools/AllRole/GetAssignment.md", "# GetAssignment\n")
             write("Tools/AllRole/get_assignment.py", "")
             atomic_write(root / "Tools/Core/tool_catalog.json", {"get_assignment": {
@@ -398,7 +403,7 @@ class RelocationTests(unittest.TestCase):
             })
             apply(root, plan)
             self.assertEqual(preview(root)["moves"], {})
-            # New workers automatically receive worker-communication.
+            # New workers automatically receive Worker-Communication.md.
             write("Roles/Future-Worker.md", "# Future Worker\n")
             self.assertEqual(preview(root)["usage"]["get_assignment"],
                              ["Engineering", "Future-Worker", "QA"])

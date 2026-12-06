@@ -2,6 +2,8 @@
 from pathlib import Path
 
 STUDIO_ROOT = Path(__file__).resolve().parents[2]
+WORKER_COMMUNICATION_GUIDE = "Workflows/AllWorker/Worker-Communication.md"
+STANDALONE_WORKER_COMMUNICATION_GUIDE = "Workflows/AllWorker/Standalone-Worker-Communication.md"
 ORCHESTRATOR_GUIDES = {
     "DISPATCH": "Tools/ActionGuide/Orchestrator/Dispatch.md",
     "HANDLE_EVENT": "Tools/ActionGuide/Orchestrator/HandleEvent.md",
@@ -39,10 +41,15 @@ def assignment_guide(assignment):
     return checked_path(PM_GUIDES[key])
 
 
+def worker_communication_guide():
+    return checked_path(WORKER_COMMUNICATION_GUIDE)
+
+
 def guides_for_role(role_name):
     """Dependency discovery uses the same paths as the runtime."""
     if role_name == "Orchestrator":
         return tuple(ORCHESTRATOR_GUIDES.values())
+    worker_guides = (WORKER_COMMUNICATION_GUIDE, STANDALONE_WORKER_COMMUNICATION_GUIDE)
     if role_name == "Project-Manager":
-        return tuple(PM_GUIDES.values())
-    return ()
+        return tuple(PM_GUIDES.values()) + worker_guides
+    return worker_guides

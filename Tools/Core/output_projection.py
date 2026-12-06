@@ -209,10 +209,17 @@ def agent_output(operation, data, output):
             return instruction(REPLY_NEXT)
         return instruction(DONE)
     if operation == "get_spawn_sub_agent_message":
-        return instruction("Spawn an isolated native worker using these exact parameters:\n" +
-                           compact(select(output, ("name", "model", "reasoningEffort", "freshContext", "message"))) +
-                           "\nAfter successful spawn, execute " + REGISTER +
-                           " for assignment " + compact(data["assignmentId"]) + " with the actual worker ID and observed settings. If spawn is uncertain or fails, execute " + RECONCILE + " instead.")
+        return instruction(
+            "Spawn a native subagent with:\n"
+            "Name: " + output["name"] + "\n"
+            "Model: " + output["model"] + "\n"
+            "Reasoning effort: " + output["reasoningEffort"] + "\n"
+            "Fresh context: " + ("true" if output["freshContext"] else "false") +
+            "\n\nMessage to subagent (send verbatim):\n" + output["message"] +
+            "\n\nAfter successful spawn, execute " + REGISTER +
+            " for assignment " + data["assignmentId"] +
+            " with the actual worker ID and observed settings.\n"
+            "If spawn is uncertain or fails, execute " + RECONCILE + " instead.")
     if operation == "get_reply_message":
         if not output.get("recipient"):
             return instruction("Execute " + RECONCILE + " to recover the original worker before sending the saved reply " + compact(output["message"]) + ".")

@@ -4,9 +4,11 @@ import tempfile
 import unittest
 
 import test_workflow_engine
-from action_guides import ORCHESTRATOR_GUIDES, PM_GUIDES, action_guide, assignment_guide
+from action_guides import (ORCHESTRATOR_GUIDES, PM_GUIDES, action_guide, assignment_guide,
+                           WORKER_COMMUNICATION_GUIDE, STANDALONE_WORKER_COMMUNICATION_GUIDE,
+                           guides_for_role, worker_communication_guide)
 from output_projection import public_output
-from relocate_tools import preview, apply
+from relocate_tools import preview, apply, reachability, files
 from json_store import atomic_write
 
 STUDIO = Path(__file__).resolve().parents[2]
@@ -45,6 +47,18 @@ class ActionGuideTests(unittest.TestCase):
         self.assertIsNone(assignment_guide({"role": "engineering", "id": "E1"}))
         for path in PM_GUIDES.values():
             self.assertTrue((STUDIO / path).is_file())
+
+    def test_worker_guides_are_independent_delegated_reads(self):
+        self.assertEqual(worker_communication_guide(), WORKER_COMMUNICATION_GUIDE)
+        reached, roles = reachability(STUDIO, files(STUDIO))
+        for guide in (WORKER_COMMUNICATION_GUIDE, STANDALONE_WORKER_COMMUNICATION_GUIDE):
+            self.assertTrue((STUDIO / guide).is_file())
+            self.assertEqual(reached[guide], roles - {"Orchestrator"})
+            self.assertNotIn(guide, guides_for_role("Orchestrator"))
+        spawn = (STUDIO / "Workflows/Orchestrator/spawn_sub_agent.md").read_text(encoding="utf-8")
+        self.assertNotIn("## Worker communication", spawn)
+        self.assertNotIn("## Standalone worker communication", spawn)
+        self.assertIn("Standalone-Worker-Communication.md", spawn)
 
     def test_repository_tool_relocation_is_stable(self):
         plan = preview(STUDIO)

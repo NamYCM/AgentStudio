@@ -4,7 +4,7 @@ import json
 import sys
 from json_store import Store, identifier, new_id, now, read
 from role_registry import ROLES, role_id
-from action_guides import assignment_guide
+from action_guides import assignment_guide, worker_communication_guide
 from history_recorder import HistoryRecorder
 from output_projection import public_output
 from setup_record import TIERS, save_setup, readiness, is_codex_host
@@ -343,12 +343,11 @@ class Engine:
         parts = [
             "Read and follow your global role: " + str(global_path),
             "Read the local supplement if present: " + str(local_path) if eligible else "This role is global only.",
-            "Record paths actually read and report missing required sources or conflicts.",
             "Studio root: " + str(STUDIO),
             "Project root: " + req["projectRoot"],
             "Document root: " + str(self.store.root.parent),
             "Request ID: " + r + "; assignment ID: " + a["id"],
-            "Follow the worker steps in " + str(next(iter(sorted((STUDIO / "Workflows").rglob("spawn_sub_agent.md"))))) + "#worker-communication",
+            "Follow " + str(STUDIO / worker_communication_guide()) + ".",
         ]
         if a.get("checkpoint"):
             parts.append("Recovery: use the saved checkpoint in your assignment; reconcile unverified operations.")
