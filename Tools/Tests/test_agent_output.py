@@ -72,14 +72,16 @@ class AgentOutputTests(unittest.TestCase):
         self.assertEqual(action, NEXT)
         raw, action = self.action()
         self.assertEqual(raw["dispatch"], ["PM-INITIAL"])
-        self.assertIn("PM-INITIAL", action)
-        self.assertIn("EndTurn.md", action)
-        self.assertIn(self.catalog["get_next_action"]["guide"], action)
+        self.assertEqual(action, 'Execute Tools/ActionGuide/Orchestrator/Dispatch.md for assignment IDs ["PM-INITIAL"].')
+        self.assertNotIn("afterBatch", raw)
         raw, action = self.call("get_spawn_sub_agent_message", assignmentId="PM-INITIAL")
         self.assertIn("test-model", action)
         self.assertIn(self.catalog["register_agent"]["guide"], action)
         _, action = self.call("register_agent", assignmentId="PM-INITIAL", workerId="pm")
         self.assertEqual(action, DONE)
+        raw, action = self.action(hostActiveWorkerIds=["pm"])
+        self.assertEqual(raw["action"], "END_TURN")
+        self.assertIn("End the current turn immediately", action)
         _, action = self.call("get_assignment", assignmentId="PM-INITIAL")
         self.assertIn("Intake.md", action)
         self.assertIn("GD then Engineer then QA", action)
@@ -120,9 +122,11 @@ class AgentOutputTests(unittest.TestCase):
         for aid in ("GD1", "E1", "Q1"):
             raw, action = self.action()
             self.assertEqual(raw["dispatch"], [aid])
-            self.assertIn(aid, action)
-            self.assertIn("EndTurn.md", action)
+            self.assertEqual(action, 'Execute Tools/ActionGuide/Orchestrator/Dispatch.md for assignment IDs ["' + aid + '"].')
             self.f.dispatch(aid)
+            raw, action = self.action(hostActiveWorkerIds=["worker-" + aid])
+            self.assertEqual(raw["action"], "END_TURN")
+            self.assertIn("End the current turn immediately", action)
             if aid == "Q1":
                 _, action = self.call("submit_review", assignmentId=aid, verdict="PASS",
                                       findings=["Success"], evidence=["test"], candidateRevision="test")
@@ -137,6 +141,28 @@ class AgentOutputTests(unittest.TestCase):
         _, action = self.call("build_final_report")
         self.assertIn("Success", action)
         self.assertIn("PASS", action)
+
+    def test_dispatch_replans_when_worker_sends_message_during_registration(self):
+        self.native_setup()
+        self.f.start()
+        self.assertEqual(self.action()[0]["dispatch"], ["PM-INITIAL"])
+        self.call("get_spawn_sub_agent_message", assignmentId="PM-INITIAL")
+        mid = self.message("PM-INITIAL", "Question before registration")
+        self.call("register_agent", assignmentId="PM-INITIAL", workerId="pm")
+        raw, action = self.action(hostActiveWorkerIds=["pm"], eventMessageIds=[mid])
+        self.assertEqual(raw["action"], "HANDLE_EVENT")
+        self.assertIn(mid, action)
+
+    def test_dispatch_replans_when_worker_completes_before_registration(self):
+        self.native_setup()
+        self.f.plan()
+        self.assertEqual(self.action()[0]["dispatch"], ["E1"])
+        self.call("get_spawn_sub_agent_message", assignmentId="E1")
+        self.call("submit_result", assignmentId="E1", result={"summary": "Finished immediately"})
+        self.call("register_agent", assignmentId="E1", workerId="engineer")
+        raw, action = self.action()
+        self.assertEqual(raw["dispatch"], ["Q1"])
+        self.assertEqual(action, 'Execute Tools/ActionGuide/Orchestrator/Dispatch.md for assignment IDs ["Q1"].')
 
     def test_reply_completion_preserves_unrelated_question(self):
         self.native_setup()

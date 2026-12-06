@@ -294,7 +294,7 @@ class Engine:
                                   "candidates": candidates, "pendingEvents": [], "controllerActionPending": False,
                                   "ownerQuestionPending": not owner_already_presented and bool(
                                       intake.get("outstandingQuestion") or d.get("ownerQuestionPending")),
-                                  "hostFailure": False})
+                                  "hostFailure": False}, include_after_batch=False)
         if decision["action"] == "STOP" and local:
             decision["action"] = idle
         if decision["action"] == idle and not local and not decision["dispatch"]:

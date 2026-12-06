@@ -36,7 +36,7 @@ def _boolean(value, label):
     return value
 
 
-def plan_dispatch(snapshot):
+def plan_dispatch(snapshot, *, include_after_batch=True):
     """Return an action and ordered batch without mutating the input."""
     snapshot = _object(snapshot, "snapshot")
     free = snapshot.get("hostFreeSlots")
@@ -102,8 +102,13 @@ def plan_dispatch(snapshot):
     idle = snapshot.get("idleAction", "WAIT")
     if idle not in ("WAIT", "END_TURN"):
         raise ValueError("Invalid idleAction")
-    after_batch = "ASK_OWNER" if owner else idle if active or dispatch else "STOP"
     if dispatch:
-        return {"action": "DISPATCH", "dispatch": dispatch, "afterBatch": after_batch,
-                "slots": slots, "deferred": deferred}
-    return {"action": after_batch, "dispatch": dispatch, "slots": slots, "deferred": deferred}
+        result = {"action": "DISPATCH", "dispatch": dispatch,
+                  "slots": slots, "deferred": deferred}
+        # Legacy standalone diagnostics retain their original output contract.
+        # Production replans after registration instead of predicting a continuation.
+        if include_after_batch:
+            result["afterBatch"] = "ASK_OWNER" if owner else idle
+        return result
+    action = "ASK_OWNER" if owner else idle if active else "STOP"
+    return {"action": action, "dispatch": dispatch, "slots": slots, "deferred": deferred}

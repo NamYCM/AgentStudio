@@ -92,7 +92,8 @@ class EngineTests(unittest.TestCase):
             with self.subTest(host=host):
                 setup["hostCapabilities"]["host"] = host
                 atomic_write(path, setup)
-                self.assertEqual(self.action()["afterBatch"], "END_TURN")
+                self.assertEqual(self.action()["dispatch"], ["PM-INITIAL"])
+                self.assertNotIn("afterBatch", self.action())
         self.dispatch("PM-INITIAL")
         for host in ("Codex", "Codex CLI", "OpenAI Codex App", "CODEX IDE"):
             with self.subTest(host=host):

@@ -13,7 +13,7 @@ STUDIO = Path(__file__).resolve().parents[2]
 
 
 class ActionGuideTests(unittest.TestCase):
-    def test_all_action_paths_and_dispatch_continuation(self):
+    def test_all_action_paths_and_dispatch_replanning(self):
         self.assertEqual(set(ORCHESTRATOR_GUIDES), {
             "DISPATCH", "HANDLE_EVENT", "ACCEPT_PLAN", "ACCEPT_TICKET",
             "SCHEDULE_REVISION", "ASK_OWNER", "WAIT", "END_TURN", "RECONCILE",
@@ -23,10 +23,13 @@ class ActionGuideTests(unittest.TestCase):
                 output = public_output("get_next_action", {}, {"status": "ok", "action": action})
                 self.assertEqual(output["guidePath"], expected)
                 self.assertTrue((STUDIO / expected).is_file())
-        for after in ("WAIT", "END_TURN", "ASK_OWNER", "STOP"):
-            output = public_output("get_next_action", {}, {"status": "ok", "action": "DISPATCH",
-                "dispatch": ["A"], "afterBatch": after})
-            self.assertEqual(output["afterBatchGuidePath"], action_guide(after))
+        output = public_output("get_next_action", {}, {"status": "ok", "action": "DISPATCH",
+            "dispatch": ["A"], "afterBatch": "WAIT"})
+        self.assertEqual(output, {"status": "ok", "action": "DISPATCH",
+                                 "guidePath": action_guide("DISPATCH"), "dispatch": ["A"]})
+        guide = (STUDIO / action_guide("DISPATCH")).read_text(encoding="utf-8")
+        self.assertIn("Step 2: Run [GetNextAction]", guide)
+        self.assertNotIn("facts remain unchanged", guide)
 
     def test_pm_assignment_guides(self):
         fixture = test_workflow_engine.EngineTests()

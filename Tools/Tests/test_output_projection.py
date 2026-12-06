@@ -18,8 +18,7 @@ class OutputTests(unittest.TestCase):
         f = self.fixture
         f.plan(second=True)
         self.assertEqual(f.action(), {"status": "ok", "action": "DISPATCH", "guidePath": "Tools/ActionGuide/Orchestrator/Dispatch.md",
-                                     "dispatch": ["E1"], "afterBatch": "WAIT",
-                                     "afterBatchGuidePath": "Tools/ActionGuide/Orchestrator/Wait.md"})
+                                     "dispatch": ["E1"]})
         f.dispatch("E1")
         self.assertEqual(f.action(), {"status": "ok", "action": "WAIT", "guidePath": "Tools/ActionGuide/Orchestrator/Wait.md"})
         self.assertEqual(f.action(ownerQuestionPending=True), {"status": "ok", "action": "ASK_OWNER", "guidePath": "Tools/ActionGuide/Orchestrator/AskOwner.md"})
@@ -132,8 +131,7 @@ class OutputTests(unittest.TestCase):
                     "afterBatch": "WAIT", "slots": 3, "deferred": [{"id": "B", "reason": "capacity"}]}
         expected = dict(internal)
         self.assertEqual(public_output("get_next_action", {}, internal),
-                         {"status": "ok", "action": "DISPATCH", "guidePath": "Tools/ActionGuide/Orchestrator/Dispatch.md", "dispatch": ["A"], "afterBatch": "WAIT",
-                          "afterBatchGuidePath": "Tools/ActionGuide/Orchestrator/Wait.md"})
+                         {"status": "ok", "action": "DISPATCH", "guidePath": "Tools/ActionGuide/Orchestrator/Dispatch.md", "dispatch": ["A"]})
         self.assertEqual(internal, expected)
         error = {"status": "error", "message": "Actual error"}
         self.assertEqual(public_output("register_agent", {}, error), error)

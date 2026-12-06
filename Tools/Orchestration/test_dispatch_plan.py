@@ -43,6 +43,15 @@ class DispatchPlanTests(unittest.TestCase):
         self.assertEqual(result["dispatch"], ["A", "B"])
         self.assertEqual(result["afterBatch"], "WAIT")
 
+    def test_production_omits_predicted_continuation(self):
+        result = plan_dispatch(snapshot(candidates=[candidate("A"), candidate("B")],
+                                        idleAction="END_TURN"), include_after_batch=False)
+        self.assertEqual(result["dispatch"], ["A", "B"])
+        self.assertNotIn("afterBatch", result)
+        result = plan_dispatch(snapshot(activeWorkers=[active("A"), active("B")],
+                                        idleAction="END_TURN"), include_after_batch=False)
+        self.assertEqual(result["action"], "END_TURN")
+
     def test_studio_cap(self):
         self.assertEqual(plan(candidates=[candidate(x) for x in "ABCD"])["dispatch"], list("ABC"))
 
