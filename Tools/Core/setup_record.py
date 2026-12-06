@@ -8,7 +8,9 @@ from json_store import atomic_write, read, now, new_id
 
 TIERS = ("High", "Medium", "Low")
 POLICY = "agent-tiers-skills-v2"
-STATES = ("verified", "declined", "unsupported", "pending_restart", "pending_probe", "failed")
+STATES = ("verified", "declined", "unsupported", "pending_restart", "failed")
+# Retain support for reading old pending probes, but do not accept new ones.
+LEGACY_WAKE_STATES = STATES + ("pending_probe",)
 # Evidence payloads intentionally retain host-specific details. Their enclosing
 # fields are fixed; arbitrary new fields elsewhere are rejected on input.
 TEXT = "text"
@@ -37,7 +39,7 @@ SCHEMA = {
     "codexEventWake": {
         "schemaVersion": 1, "hostVersion": TEXT, "configScope": TEXT,
         "consentReference": TEXT, "declineReason": TEXT, "mode": ("native", "bounded"),
-        "state": STATES, "evidence": EVIDENCE, "blocker": TEXT,
+        "state": LEGACY_WAKE_STATES, "evidence": EVIDENCE, "blocker": TEXT,
         "probeIds": TEXTS, "invokingRequest": EVIDENCE, "needsVerification": bool,
     },
     "unitySetup": {
@@ -127,7 +129,7 @@ def required(record, fields, prefix=""):
 GUIDES = {
     "project": "Setup/ProjectConfiguration.md",
     "host": "Setup/HostConfiguration.md",
-    "codexEventWake": "Extensions/Codex/README.md",
+    "codexEventWake": "Extensions/Codex/ActiveWakeOnAgentMessages.md",
     "skills": "Setup/Skills.md",
 }
 SECTIONS = {
@@ -135,8 +137,9 @@ SECTIONS = {
     "host": {"hostCapabilities": {"host": TEXT, "supportedControls": EVIDENCE, "evidence": EVIDENCE},
              "tiers": SCHEMA["tiers"]},
     "skills": SCHEMA["skillSetup"],
-    "codexEventWake": {k: v for k, v in SCHEMA["codexEventWake"].items()
-                       if k not in {"schemaVersion", "mode", "needsVerification"}},
+    "codexEventWake": {**{k: v for k, v in SCHEMA["codexEventWake"].items()
+                          if k not in {"schemaVersion", "mode", "needsVerification", "probeIds", "invokingRequest"}},
+                       "state": STATES},
     "unity": {k: v for k, v in SCHEMA["unitySetup"].items() if k != "status"} | {"verified": bool},
     "finalization": {"verified": bool, "evidence": EVIDENCE},
 }
@@ -178,10 +181,13 @@ def setup_issues(record, document_root, studio_root, project_root=None):
         wake_issues.extend(required(wake, ("schemaVersion", "state", "mode"), "codexEventWake."))
         if wake.get("needsVerification"):
             wake_issues.append("codexEventWake: observed host change requires verification")
-        if wake.get("state") in ("pending_restart", "pending_probe"):
-            wake_issues.append("codexEventWake: resume " + wake["state"])
-        if not (wake.get("consentReference") or wake.get("declineReason")):
-            wake_issues.append("codexEventWake: consent reference or decline reason required")
+        if wake.get("state") == "pending_restart":
+            wake_issues.append("codexEventWake: restart required")
+            wake_issues.extend(required(wake, ("consentReference",), "codexEventWake."))
+        if wake.get("state") == "pending_probe":
+            wake_issues.append("codexEventWake: check effective feature flag")
+        if wake.get("state") == "declined":
+            wake_issues.extend(required(wake, ("declineReason",), "codexEventWake."))
         if wake.get("state") == "verified":
             wake_issues.extend(required(wake, ("hostVersion", "configScope", "evidence"), "codexEventWake."))
             if wake.get("mode") != "native":
@@ -229,7 +235,7 @@ def generated_fields(record, document_root, studio_root, project_root=None):
         record["hostCapabilities"] = merge(host, {"pythonRuntime": {
             "executable": sys.executable, "version": sys.version.split()[0]}})
     wake = record.get("codexEventWake")
-    if isinstance(wake, dict) and wake.get("state") in STATES:
+    if isinstance(wake, dict) and wake.get("state") in LEGACY_WAKE_STATES:
         record["codexEventWake"] = merge(wake, {"schemaVersion": 1,
             "mode": "native" if wake["state"] == "verified" else "bounded"})
     if "sectionBlockers" not in record:
@@ -305,11 +311,13 @@ def update_record(store, studio_root, *, project_root=None, section=None,
             elif section == "codexEventWake":
                 if observations.get("state") == "verified":
                     errors = required(observations, ("hostVersion", "configScope", "evidence"))
-                    if errors:
-                        raise ValueError("New verified wake requires actual fresh evidence: " + "; ".join(errors))
+                    if errors or obj(observations.get("evidence")).get("wakeOnAgentMessages") is not True:
+                        raise ValueError("Verified wake requires hostVersion, configScope and evidence.wakeOnAgentMessages=true from the feature check")
                 updated["codexEventWake"] = merge(obj(updated.get("codexEventWake")), observations)
                 if observations.get("state") in STATES:
                     updated["codexEventWake"]["needsVerification"] = False
+                    for key in ("probeIds", "invokingRequest"):
+                        updated["codexEventWake"].pop(key, None)
             elif section == "unity":
                 supplied = dict(observations)
                 verified = supplied.pop("verified", None)

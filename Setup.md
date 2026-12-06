@@ -9,7 +9,7 @@ Run on explicit request or when an invoked Studio command needs initial setup. S
 - Step 3: Follow [Host configuration](Setup/HostConfiguration.md).
 
   **If:** Actual host is Codex
-  - Follow [Codex event-driven setup](Extensions/Codex/README.md#setup-only-activation). Respect the explicit permission and restart/probe boundaries; resume only the affected stage when pending.
+  - Follow [ActiveWakeOnAgentMessages](Extensions/Codex/ActiveWakeOnAgentMessages.md).
 
 - Step 4: Follow [Skills setup](Setup/Skills.md).
 - Step 5: Independently verify roots, inventory, README and command procedure links, runtime, mappings, controls and skill configuration.

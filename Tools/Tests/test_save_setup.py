@@ -78,7 +78,7 @@ class SaveSetupTests(unittest.TestCase):
     def test_missing_codex_field_only_returns_codex_guide(self):
         self.complete("Codex")
         output = self.gate()
-        self.assertIn("Extensions/Codex/README.md", output["guide"])
+        self.assertIn("Extensions/Codex/ActiveWakeOnAgentMessages.md", output["guide"])
         self.assertNotIn("Setup/Skills.md", output["guide"])
         self.assertNotIn("Setup/HostConfiguration.md", output["guide"])
         self.save("codexEventWake", {"state": "declined", "declineReason": "owner declined"})
@@ -95,7 +95,7 @@ class SaveSetupTests(unittest.TestCase):
         atomic_write(self.path, record)
         guide = self.gate()["guide"]
         self.assertEqual(guide, "Step 1: Execute to install Setup/HostConfiguration.md\n"
-                                "Step 2: Execute to install Extensions/Codex/README.md\n"
+                                "Step 2: Execute to install Extensions/Codex/ActiveWakeOnAgentMessages.md\n"
                                 "Step 3: Execute to install Setup/Skills.md\n"
                                 "Step 4: After core setup verifies, follow Setup.md sections 2–4 only to finish initial setup. Do not repeat completed core stages.")
         self.save("host", {"tiers": {"Medium": {"model": "updated"}}})
@@ -129,7 +129,7 @@ class SaveSetupTests(unittest.TestCase):
         record.pop("initialSetupPending")
         record.pop("initialSetupFinalization")
         atomic_write(self.path, record)
-        self.assertEqual(self.gate()["guide"], "Execute to install Extensions/Codex/README.md")
+        self.assertEqual(self.gate()["guide"], "Execute to install Extensions/Codex/ActiveWakeOnAgentMessages.md")
         self.save("codexEventWake", {"state": "declined", "declineReason": "owner declined"})
         self.assertEqual(self.gate()["action"], "READY")
 
@@ -142,13 +142,13 @@ class SaveSetupTests(unittest.TestCase):
         output = self.gate()
         self.assertEqual(output["action"], "SETUP_REQUIRED")
         self.assertEqual(output["guide"],
-                         "Step 1: Execute to install Extensions/Codex/README.md\n"
+                         "Step 1: Execute to install Extensions/Codex/ActiveWakeOnAgentMessages.md\n"
                          "Step 2: Execute to install Setup/Skills.md")
         record = read(self.path)
         self.assertTrue(any("codexEventWake.schemaVersion" in error for error in record["blockers"]))
         self.assertIn("skillSetup.allSkillsVerified: must be true", record["blockers"])
         self.skills_setup()
-        self.assertEqual(self.gate()["guide"], "Execute to install Extensions/Codex/README.md")
+        self.assertEqual(self.gate()["guide"], "Execute to install Extensions/Codex/ActiveWakeOnAgentMessages.md")
 
     def test_codex_host_detection(self):
         for host in ("Codex", "Codex CLI", "OpenAI Codex App", "CODEX IDE"):
@@ -168,18 +168,46 @@ class SaveSetupTests(unittest.TestCase):
                 atomic_write(self.path, record)
                 output = self.gate()
                 self.assertEqual(output["action"], "SETUP_REQUIRED")
-                self.assertIn("Extensions/Codex/README.md", output["guide"])
+                self.assertIn("Extensions/Codex/ActiveWakeOnAgentMessages.md", output["guide"])
                 self.assertNotIn("Setup/HostConfiguration.md", output["guide"])
                 self.assertNotIn("Setup/Skills.md", output["guide"])
                 self.save("codexEventWake", {"state": "verified", "hostVersion": "1",
                           "configScope": "user", "consentReference": "approved",
-                          "evidence": {"automaticWake": True}})
+                          "evidence": {"wakeOnAgentMessages": True}})
                 self.assertEqual(self.gate()["action"], "READY")
                 self.assertEqual(read(self.path)["hostCapabilities"]["host"], host)
                 output = self.gate(hostControlsChanged=True)
                 self.assertEqual(output["action"], "SETUP_REQUIRED")
-                self.assertIn("Extensions/Codex/README.md", output["guide"])
+                self.assertIn("Extensions/Codex/ActiveWakeOnAgentMessages.md", output["guide"])
                 self.assertTrue(read(self.path)["codexEventWake"]["needsVerification"])
+
+    def test_pre_enabled_flag_repairs_legacy_pending_probe(self):
+        self.complete()
+        record = read(self.path)
+        record["hostCapabilities"]["host"] = "Codex CLI"
+        record["codexEventWake"] = {"state": "pending_probe", "probeIds": ["old-a", "old-b"],
+                                    "invokingRequest": "old request"}
+        atomic_write(self.path, record)
+        self.assertEqual(self.gate()["guide"],
+                         "Execute to install Extensions/Codex/ActiveWakeOnAgentMessages.md")
+        self.save("codexEventWake", {"state": "verified", "hostVersion": "1",
+                                    "configScope": "user",
+                                    "evidence": {"wakeOnAgentMessages": True}}, blockers=[])
+        self.assertEqual(self.gate()["action"], "READY")
+        wake = read(self.path)["codexEventWake"]
+        self.assertEqual(wake["mode"], "native")
+        self.assertNotIn("probeIds", wake)
+        self.assertNotIn("invokingRequest", wake)
+        self.assertNotIn("consentReference", wake)
+
+    def test_reject_new_probe_and_false_flag(self):
+        self.complete("Codex")
+        with self.assertRaises(ValueError):
+            self.save("codexEventWake", {"state": "pending_probe"})
+        with self.assertRaises(ValueError):
+            self.save("codexEventWake", {"state": "verified", "hostVersion": "1",
+                                        "configScope": "user",
+                                        "evidence": {"wakeOnAgentMessages": False}})
 
     def test_pending_and_verified_codex(self):
         self.complete("Codex")
@@ -189,12 +217,12 @@ class SaveSetupTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.save("codexEventWake", {"state": "verified"})
         self.save("codexEventWake", {"state": "verified", "hostVersion": "1", "configScope": "user",
-                                    "evidence": {"automaticWake": True}})
+                                    "evidence": {"wakeOnAgentMessages": True}})
         self.assertEqual(read(self.path)["codexEventWake"]["mode"], "native")
         self.finalize()
         self.assertEqual(self.gate()["action"], "READY")
         self.assertIn("Setup/HostConfiguration.md", self.gate(hostControlsChanged=True)["guide"])
-        self.assertIn("Extensions/Codex/README.md", self.gate()["guide"])
+        self.assertIn("Extensions/Codex/ActiveWakeOnAgentMessages.md", self.gate()["guide"])
 
     def test_corrupt_record_preserved(self):
         self.path.parent.mkdir(parents=True)

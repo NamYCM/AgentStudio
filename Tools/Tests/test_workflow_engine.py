@@ -79,13 +79,13 @@ class EngineTests(unittest.TestCase):
         self.call("submit_review", assignmentId=aid, verdict=verdict,
                   findings=["Observed behavior"], evidence=["review.md"], candidateRevision="revision-1")
 
-    def test_verified_native_wake_selects_end_turn(self):
+    def test_enabled_wake_flag_selects_end_turn(self):
         path = self.store.root / "Setup.json"
         setup = read(path)
         setup["hostCapabilities"]["host"] = "Codex CLI"
         setup["codexEventWake"] = {"schemaVersion": 1, "state": "verified", "mode": "native",
                                    "hostVersion": "test", "configScope": "user",
-                                   "consentReference": "test approval", "evidence": "live probe"}
+                                   "evidence": {"wakeOnAgentMessages": True}}
         atomic_write(path, setup)
         self.start()
         for host in ("Codex", "Codex CLI", "OpenAI Codex App", "CODEX IDE"):

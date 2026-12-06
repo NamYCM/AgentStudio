@@ -18,11 +18,11 @@ Supply section, observations (actual verified facts and approved choices), and o
 | project | projectRoot (absolute), consentReference |
 | host | hostCapabilities (host, supportedControls, evidence), tiers (High, Medium, Low; each model and reasoningEffort) |
 | skills | repository, installationMethod, installationLocation, installedRevision (optional string or null), allSkillsVerified (boolean), configurationPaths (path map), setupSkillOutcome (evidence) |
-| codexEventWake | state (verified, declined, unsupported, pending_restart, pending_probe, failed), hostVersion, configScope, consentReference or declineReason, evidence or blocker, optional probeIds and invokingRequest |
+| codexEventWake | state (verified, declined, unsupported, pending_restart, failed), hostVersion, configScope, evidence or blocker, consentReference for enabling/restart, declineReason for decline |
 | unity | projectPath, projectVersion, consentReference, components (unityCli, testFramework, uloop evidence), roleSynchronization, blockers, verified (boolean representing actual Unity verification) |
 | finalization | verified (true only after applicable Setup.md sections 2–4 verify), evidence (actual outcome or documented non-applicability) |
 
-Evidence is a nonempty string, object or array. For native wake verification supply fresh actual hostVersion, configScope and evidence, never infer from the flag alone.
+Evidence is a nonempty string, object or array. For codexEventWake state verified, supply actual hostVersion, configScope and evidence containing wakeOnAgentMessages: true from the effective feature check.
 
 Example partial repair (substitute actual approved model):
 
