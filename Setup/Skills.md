@@ -22,6 +22,3 @@
   - Record the blocker and keep setup incomplete.
 
 - Step 4: Use [SaveSetup](../Tools/SaveSetup.md) with section skills, actual installation/configuration evidence and allSkillsVerified true only when the required set is verified. Supply unresolved blockers or an empty blockers array after verification.
-
-**If:** A required skill becomes unavailable during use
-- Block affected work and request manual Setup.
