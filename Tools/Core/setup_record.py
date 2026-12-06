@@ -365,7 +365,7 @@ def save_setup(store, data, studio_root):
 def readiness(store, studio_root, project_root, host_changed=False):
     path = store.root / "Setup.json"
     if not path.exists():
-        return {"action": "SETUP_REQUIRED", "guide": "Read and follow Setup.md."}
+        return {"action": "SETUP_REQUIRED", "guide": "Execute to install Setup.md"}
     try:
         record, issues = update_record(store, studio_root, project_root=project_root, host_changed=host_changed)
     except (OSError, ValueError) as exc:
@@ -374,9 +374,9 @@ def readiness(store, studio_root, project_root, host_changed=False):
     finalization_pending = record.get("initialSetupPending") is True
     if not issues and not finalization_pending:
         return {"action": "READY"}
-    instructions = []
-    for section, errors in issues.items():
-        instructions.append("Read and follow " + GUIDES[section] + " to resolve: " + "; ".join(errors) + ".")
+    instructions = [f"Execute to install {GUIDES[section]}" for section in issues]
     if finalization_pending:
         instructions.append("After core setup verifies, follow Setup.md sections 2–4 only to finish initial setup. Do not repeat completed core stages.")
-    return {"action": "SETUP_REQUIRED", "guide": " ".join(instructions)}
+    if len(instructions) > 1:
+        instructions = [f"Step {i}: {instruction}" for i, instruction in enumerate(instructions, 1)]
+    return {"action": "SETUP_REQUIRED", "guide": "\n".join(instructions)}

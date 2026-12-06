@@ -62,7 +62,7 @@ class SaveSetupTests(unittest.TestCase):
         self.assertEqual(self.gate()["action"], "READY")
 
     def test_new_project_full_guide(self):
-        self.assertEqual(self.gate()["guide"], "Read and follow Setup.md.")
+        self.assertEqual(self.gate()["guide"], "Execute to install Setup.md")
         self.assertFalse(self.path.exists())
 
     def test_generated_metadata_and_complete(self):
@@ -94,9 +94,10 @@ class SaveSetupTests(unittest.TestCase):
         record["historicalInstallation"] = {"revision": "old"}
         atomic_write(self.path, record)
         guide = self.gate()["guide"]
-        self.assertIn("Setup/HostConfiguration.md", guide)
-        self.assertIn("Extensions/Codex/README.md", guide)
-        self.assertIn("Setup/Skills.md", guide)
+        self.assertEqual(guide, "Step 1: Execute to install Setup/HostConfiguration.md\n"
+                                "Step 2: Execute to install Extensions/Codex/README.md\n"
+                                "Step 3: Execute to install Setup/Skills.md\n"
+                                "Step 4: After core setup verifies, follow Setup.md sections 2–4 only to finish initial setup. Do not repeat completed core stages.")
         self.save("host", {"tiers": {"Medium": {"model": "updated"}}})
         record = read(self.path)
         self.assertEqual(record["status"], "incomplete")
@@ -128,10 +129,26 @@ class SaveSetupTests(unittest.TestCase):
         record.pop("initialSetupPending")
         record.pop("initialSetupFinalization")
         atomic_write(self.path, record)
-        self.assertIn("Extensions/Codex/README.md", self.gate()["guide"])
-        self.assertNotIn("initial setup", self.gate()["guide"])
+        self.assertEqual(self.gate()["guide"], "Execute to install Extensions/Codex/README.md")
         self.save("codexEventWake", {"state": "declined", "declineReason": "owner declined"})
         self.assertEqual(self.gate()["action"], "READY")
+
+    def test_compact_ordered_repair_guide(self):
+        self.complete()
+        record = read(self.path)
+        record["hostCapabilities"]["host"] = "Codex CLI"
+        record["skillSetup"]["allSkillsVerified"] = False
+        atomic_write(self.path, record)
+        output = self.gate()
+        self.assertEqual(output["action"], "SETUP_REQUIRED")
+        self.assertEqual(output["guide"],
+                         "Step 1: Execute to install Extensions/Codex/README.md\n"
+                         "Step 2: Execute to install Setup/Skills.md")
+        record = read(self.path)
+        self.assertTrue(any("codexEventWake.schemaVersion" in error for error in record["blockers"]))
+        self.assertIn("skillSetup.allSkillsVerified: must be true", record["blockers"])
+        self.skills_setup()
+        self.assertEqual(self.gate()["guide"], "Execute to install Extensions/Codex/README.md")
 
     def test_codex_host_detection(self):
         for host in ("Codex", "Codex CLI", "OpenAI Codex App", "CODEX IDE"):
