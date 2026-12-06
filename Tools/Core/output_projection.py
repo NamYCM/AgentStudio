@@ -221,8 +221,6 @@ def agent_output(operation, data, output):
 
     if operation == "get_next_action":
         action = output["action"]
-        if action == "END_TURN":
-            return instruction("End the current turn immediately without waiting or polling. Do not mark the request complete.")
         text = "Execute " + output["guidePath"]
         if action == "DISPATCH":
             text += " for assignment IDs: " + ids_text(output["dispatch"]) + "."

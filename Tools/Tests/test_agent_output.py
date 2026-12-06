@@ -86,7 +86,7 @@ class AgentOutputTests(unittest.TestCase):
         self.assertEqual(action, DONE)
         raw, action = self.action(hostActiveWorkerIds=["pm"])
         self.assertEqual(raw["action"], "END_TURN")
-        self.assertIn("End the current turn immediately", action)
+        self.assertEqual(action, "Execute Tools/ActionGuide/Orchestrator/EndTurn.md.")
         _, action = self.call("get_assignment", assignmentId="PM-INITIAL")
         self.assertIn("Intake.md", action)
         self.assertIn("GD then Engineer then QA", action)
@@ -104,7 +104,7 @@ class AgentOutputTests(unittest.TestCase):
         self.assertTrue(intake["confirmed"])
         raw, action = self.action()
         self.assertEqual(raw["action"], "END_TURN")
-        self.assertIn("End the current turn immediately", action)
+        self.assertEqual(action, "Execute Tools/ActionGuide/Orchestrator/EndTurn.md.")
         _, action = self.call("get_message", messageId=rid)
         self.assertIn("apply the reply below", action)
         self.call("get_message", messageId=rid, handled=True)
@@ -133,7 +133,7 @@ class AgentOutputTests(unittest.TestCase):
             self.f.dispatch(aid)
             raw, action = self.action(hostActiveWorkerIds=["worker-" + aid])
             self.assertEqual(raw["action"], "END_TURN")
-            self.assertIn("End the current turn immediately", action)
+            self.assertEqual(action, "Execute Tools/ActionGuide/Orchestrator/EndTurn.md.")
             if aid == "Q1":
                 _, action = self.call("submit_review", assignmentId=aid, verdict="PASS",
                                       findings=["Success"], evidence=["test"], candidateRevision="test")
