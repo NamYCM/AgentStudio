@@ -9,7 +9,7 @@ python -B "<studio-root>/Tools/Orchestrator/get_assignment_recovery.py" --docume
 
 **Parameters:** requestId; assignmentId.
 
-- Use returned worker identity, state, checkpoint and prior attempts to reconcile. Verify actual worker/process liveness and pending operations before using Recover Assignment; missing identity or silence does not prove the worker stopped.
+Missing identity or silence does not prove the worker stopped.
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Correct IDs or reconcile missing records; do not infer worker liveness from missing data.

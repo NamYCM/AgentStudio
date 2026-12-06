@@ -9,5 +9,4 @@
   - Step 3: Return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).
 
   **Else:**
-  - Step 1: Run AcceptWorkPlan.
-  - Step 2: Return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).
+  - Run AcceptWorkPlan.

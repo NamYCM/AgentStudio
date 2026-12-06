@@ -13,5 +13,5 @@ python -B "<studio-root>/Tools/Project-Manager/remove_assignment.py" --document-
 
 Preserve required independent review.
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Reconcile assignment state before retrying; preserve historical records.

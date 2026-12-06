@@ -11,8 +11,7 @@ python -B "<studio-root>/Tools/Orchestrator/record_intake.py" --document-root "<
 
 **Parameters:** requestId; optional stage, planReady (controller may clear after returning plan gaps), confirmed (owner confirmation), testingSeams, ticketBreakdown, outstandingQuestion, answerAwaitingDelivery, summary, delegatedAuthority, decision (one record).
 
-- Step 1: Record owner answer before forwarding.
-- Step 2: After verified delivery, clear answerAwaitingDelivery. Use null to clear question/answer. Never invent consent.
+Record owner answers before forwarding. Store outstandingQuestion and answerAwaitingDelivery as objects with messageId and content; use null to clear a reconciled question/answer. Never invent consent.
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Inspect the intake record before retrying; never duplicate an owner decision.

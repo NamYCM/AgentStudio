@@ -13,5 +13,5 @@ python -B "<studio-root>/Tools/Project-Manager/update_assignment.py" --document-
 
 Do not alter completed history.
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Correct the fields or reconcile assignment state before retrying.

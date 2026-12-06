@@ -14,5 +14,5 @@ python -B "<studio-root>/Tools/Orchestrator/set_workflow_state.py" --document-ro
 
 Accepted/cancelled work requires reopening or new scope; preserve review count.
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Reconcile recorded state and authorized native operations before retrying.

@@ -11,5 +11,5 @@ python -B "<studio-root>/Tools/AllWorker/save_checkpoint.py" --document-root "<d
 
 - Inspect unknown operations before reporting their outcome.
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Reconcile the saved checkpoint before retrying; do not assume progress was persisted.

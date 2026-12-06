@@ -9,8 +9,5 @@ python -B "<studio-root>/Tools/AllWorker/submit_review.py" --document-root "<doc
 
 **Parameters:** requestId; assignmentId; verdict (PASS, REJECT or UNVERIFIED); findings (criterion-by-criterion results); evidence (array); candidateRevision (actual reviewed revision).
 
-**If:** Exit 0 and status is `ok`
-- Return the generated review notification via native final response.
-
-**Else:**
+**If:** Nonzero exit
 - Reconcile review state, ticket and notifications before retrying; do not count a rejection twice.

@@ -20,8 +20,8 @@
 
 - Step 4: Select the continuation.
 
-  **If:** Returned RECONCILE action
+  **If:** Invoked by GetNextAction
   - After successful reconciliation, return to [Next Action](../../../Roles/Orchestrator.md#6-next-action); otherwise report the blocker.
 
   **Else if:** Called by another procedure
-  - Return to that caller.
+  - Resume the invoking instruction from the reconciled state.

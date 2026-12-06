@@ -9,7 +9,5 @@ python -B "<studio-root>/Tools/get_status.py" --document-root "<document-root>" 
 
 **Parameters:** requestId (optional; omit for all).
 
-- Use the returned status and relevant record paths. Distinguish recorded from observed host status.
-
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Correct the scope or reconcile unavailable records; report gaps without resuming work.

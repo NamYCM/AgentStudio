@@ -11,8 +11,5 @@ python -B "<studio-root>/Tools/Orchestrator/create_helper_assignment.py" --docum
 
 **Parameters:** requestId; role; task; purpose; optional tier, inputs, expectedOutput.
 
-**If:** Exit 0 and status is `ok`
-- Dispatch the returned assignmentId through Get Next Action.
-
-**Else:**
+**If:** Nonzero exit
 - Reconcile helper records before retrying; do not create duplicate helpers.

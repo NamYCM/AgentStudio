@@ -40,7 +40,7 @@ Use `**For each:**` for iteration and `**While:**` for conditional repetition, w
 
 ## Agent-facing tool guides
 
-Write only instructions the agent needs to execute: prerequisites, invocation, input fields, required use of returned values, and actionable failure handling. Omit internal algorithms, storage implementation, migration details, output inventories not used by the caller, and no-op success instructions. Follow returned guides instead of repeating code-owned decision rules. Do not repeat action sequences already defined by the invoking procedure.
+Write only instructions the agent needs to execute: prerequisites, invocation, input fields, required use of returned values, and actionable failure handling. Omit internal algorithms, storage implementation, migration details, output inventories not used by the caller, and no-op success instructions. Workflow CLI tools return a single string field NextAction. Execute that instruction; for a generic completion instruction resume the invoking guide. Nonzero exit means failure. Retain structured output only for machine-readable utility contracts. Include only caller-needed data inside NextAction. Remove duplicated continuation steps and output-field references from calling guides; preserve independent requirements and failure safeguards.
 
 ## Preserve behavior
 

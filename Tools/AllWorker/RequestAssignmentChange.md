@@ -9,9 +9,5 @@ python -B "<studio-root>/Tools/AllWorker/request_assignment_change.py" --documen
 
 **Parameters:** requestId; assignmentId; content (needed change and reason); recommendation (proposed role/order).
 
-**If:** Exit 0 and status is `ok`
-- Step 1: Send the returned `message` to controller.
-- Step 2: Pause affected work until PM reconciles.
-
-**Else:**
+**If:** Nonzero exit
 - Reconcile whether the request was recorded before retrying.

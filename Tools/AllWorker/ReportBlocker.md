@@ -9,10 +9,5 @@ python -B "<studio-root>/Tools/AllWorker/report_blocker.py" --document-root "<do
 
 **Parameters:** requestId; assignmentId; content (what is blocked, source/evidence and decision/action needed); recommendation (optional); targetRole (default Orchestrator).
 
-**If:** Exit 0 and status is `ok`
-- Step 1: Pause dependent work.
-- Step 2: Send the returned `message` to controller.
-- Step 3: Preserve checkpoint. Continue independent work if available.
-
-**Else:**
+**If:** Nonzero exit
 - Reconcile whether the blocker was recorded before retrying.

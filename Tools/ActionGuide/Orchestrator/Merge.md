@@ -74,4 +74,4 @@ On the final required PASS, use the reviewer's verdict as the completion evidenc
 - Step 9: Handle the recorded action continuation.
 
   **If:** Recorded MERGE action
-  - Run [RecordMerge](../../Orchestrator/RecordMerge.md) only after integration and selected cleanup are verified; return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).
+  - Run [RecordMerge](../../Orchestrator/RecordMerge.md) only after integration and selected cleanup are verified.

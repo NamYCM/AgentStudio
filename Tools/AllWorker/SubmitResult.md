@@ -11,8 +11,5 @@ python -B "<studio-root>/Tools/AllWorker/submit_result.py" --document-root "<doc
 
 **Parameters:** requestId; assignmentId; result (object: summary, outputs, evidence, limitations, changedFiles and role-specific information).
 
-**If:** Exit 0 and status is `ok`
-- Return the generated `message` via native final response.
-
-**Else:**
+**If:** Nonzero exit
 - Reconcile assignment state and result before retrying.

@@ -1,29 +1,9 @@
 # Replies to existing workers
 
-- Step 1: Prepare delivery.
+**If:** Intake
+- Run [RecordIntake](../../Tools/Orchestrator/RecordIntake.md) to save the complete answer and actual decisions before delivery. Store answerAwaitingDelivery as an object with messageId (original message ID) and content (exact answer).
 
-  **If:** Intake
-  - Run [RecordIntake](../../Tools/Orchestrator/RecordIntake.md) to save the complete owner answer before delivery, with its original message ID and answerAwaitingDelivery. Record actual owner confirmation and internal decisions when applicable. Do not infer unanswered decisions.
+**Else:**
+- Run [GetReplyMessage](../../Tools/Orchestrator/GetReplyMessage.md) with the original message ID and meaningful internal reply or exact owner answer.
 
-- Step 2: Run [GetReplyMessage](../../Tools/Orchestrator/GetReplyMessage.md) with the original message ID and meaningful internal reply or exact owner answer. Send the returned notification to the existing native worker, without planner/spawn-slot checks.
-
-  **If:** Delivery failure
-  - Reconcile message and worker state before retrying.
-
-- Step 3: After verified delivery, run [GetMessage](../../Tools/AllRole/GetMessage.md) with handled: true for the original message.
-
-  **If:** Intake
-  - Clear outstandingQuestion and answerAwaitingDelivery with RecordIntake after verified delivery; preserve the saved decisions.
-
-  The receiver reads the reply and marks it handled after applying.
-
-- Step 4: Select the continuation.
-
-  **If:** Invoked during HANDLE_EVENT
-  - Return to that procedure.
-
-  **Else if:** Independent actionable events remain
-  - Handle them through [Next Action](../../Roles/Orchestrator.md#6-next-action).
-
-  **Else:**
-  - Follow [Next Action](../../Roles/Orchestrator.md#6-next-action).
+Use verified native delivery for [GetMessage](../../Tools/AllRole/GetMessage.md) completion.

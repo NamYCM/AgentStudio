@@ -11,4 +11,3 @@
   - Obtain explicit owner direction.
 
 - Step 3: Run [ScheduleRevision](../../Orchestrator/ScheduleRevision.md) with the correction scope.
-- Step 4: Return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).

@@ -7,11 +7,11 @@
 
 - Step 2: Handle owner decisions, including a complete PM question round or confirmation.
 
-  **If:** Another owner question is outstanding
+  **If:** A different owner question is outstanding
   - Leave this message pending.
 
   **Else if:** An owner decision is ready to handle
-  - Persist the question and original message ID using [RecordIntake](../../Orchestrator/RecordIntake.md) before relaying it.
+  - Persist outstandingQuestion as an object with messageId and content using [RecordIntake](../../Orchestrator/RecordIntake.md) before relaying it. Reuse the saved question if already recorded but not yet relayed.
 
   Route reserved decisions, all uncertainties required by the assigned discipline, and reference promotion to the owner. Answer on the owner's behalf only with explicit delegation.
 
@@ -19,7 +19,7 @@
 
   **If:** Internal intake decision
   - Step 1: Record the testing seams and ticket breakdown with RecordIntake.
-  - Step 2: Return corrections or decisions to PM.
+  - Step 2: Follow [Replies to existing workers](../../../Workflows/Orchestrator/Replies-to-Existing-Workers.md) to return corrections or decisions to PM.
 
   **If:** Assignment change or spec update
   - Route to PM.
@@ -31,7 +31,7 @@
 
 - Step 4: Handle worker replies and handoffs.
 
-  **If:** Live worker reply
+  **If:** Another worker reply is required
   - Follow [Replies to existing workers](../../../Workflows/Orchestrator/Replies-to-Existing-Workers.md).
 
   **If:** Result or review notification

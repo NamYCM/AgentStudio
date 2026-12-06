@@ -11,8 +11,5 @@ python -B "<studio-root>/Tools/Orchestrator/start_request.py" --document-root "<
 
 **Parameters:** requestId; request (owner's current text); projectRoot (absolute path); references (optional array of authorized references).
 
-**If:** Exit 0 and status is `ok`
-- Continue with Get Next Action using the returned requestId.
-
-**Else:**
+**If:** Nonzero exit
 - Reconcile existing request and intake records before retrying; resume an existing request explicitly.

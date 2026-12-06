@@ -11,12 +11,7 @@ python -B "<studio-root>/Tools/Project-Manager/submit_work_plan.py" --document-r
 
 Owner confirmation and internal decisions must already be recorded.
 
-**If:** Exit 0 and status is `ok`
-- Step 1: Send the returned `message` (PLAN_SUBMITTED).
-- Step 2: Insert actual relative Markdown links to the returned ticketRecords and request recordPath; use stable JSON pointers such as /assignmentOrder for specific fields.
+Use stable JSON pointers such as /assignmentOrder for specific fields; keep external tracker links in the local handoff.
 
-  **If:** External tracker tickets
-  - Keep links in the local handoff.
-
-**Else:**
+**If:** Nonzero exit
 - Reconcile plan readiness and written records before retrying; do not accept a partially written plan.

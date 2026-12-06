@@ -11,8 +11,5 @@ python -B "<studio-root>/Tools/Orchestrator/get_spawn_sub_agent_message.py" --do
 
 **Parameters:** requestId; assignmentId; individualName (optional).
 
-**If:** Exit 0 and status is `ok`
-- Use the returned name, model, reasoningEffort, freshContext and message for native dispatch. Follow the invoking dispatch procedure.
-
-**Else:**
+**If:** Nonzero exit
 - Reconcile the reservation and actual native spawn state before retrying.

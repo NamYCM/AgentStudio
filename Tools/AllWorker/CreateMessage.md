@@ -9,8 +9,5 @@ python -B "<studio-root>/Tools/AllWorker/create_message.py" --document-root "<do
 
 **Parameters:** requestId; assignmentId (optional sender); targetRole (defaults to Orchestrator); messageType; content (meaningful question, clarification or decision); recommendation (optional); blocking (boolean); replyTo (optional message ID).
 
-**If:** Exit 0 and status is `ok`
-- Send the returned `message` to parent/controller. Preserve full owner-facing questions when relaying.
-
-**Else:**
+**If:** Nonzero exit
 - Reconcile the message record before retrying; a failed call may have stored it.

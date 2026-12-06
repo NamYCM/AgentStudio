@@ -11,5 +11,5 @@ python -B "<studio-root>/Tools/Orchestrator/record_merge.py" --document-root "<d
 
 **Parameters:** requestId; evidence (per-repository integration/cleanup results or verified non-Git applicability).
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Reconcile recorded integration and request state before retrying.

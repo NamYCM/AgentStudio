@@ -1,21 +1,7 @@
 # Orchestrator dispatch
 
-Execute the returned DISPATCH batch; do not open delegated role documents.
+Do not open delegated role documents.
 
-- Step 1: Process the ordered batch while facts remain unchanged.
+**For each:** Assignment ID in the returned batch, while facts remain unchanged
+- Run [GetSpawnSubAgentMessage](../../Orchestrator/GetSpawnSubAgentMessage.md) and execute its NextAction, including [RegisterAgent](../../Orchestrator/RegisterAgent.md).
 
-  **For each:** Selected assignment ID
-  - Step 1: Run [Get Spawn Sub Agent Message](../../Orchestrator/GetSpawnSubAgentMessage.md).
-  - Step 2: Invoke the native isolated spawn with the returned parameters.
-
-    **If:** Failure or uncertainty
-    - Follow [Recovery](Reconcile.md); do not repeat an uncertain spawn.
-  - Step 3: Run [Register Agent](../../Orchestrator/RegisterAgent.md) with the real worker ID and observed settings.
-
-- Step 2: Select the continuation.
-
-  **If:** Facts changed
-  - Return to [Next Action](../../../Roles/Orchestrator.md#6-next-action).
-
-  **Else:**
-  - Follow the returned afterBatchGuidePath using the same tool result.

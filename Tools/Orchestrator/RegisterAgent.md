@@ -16,5 +16,5 @@ Do not invent settings.
 **If:** Event arrives before registration
 - Reconcile actual worker state.
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Reconcile the reservation and actual worker identity before retrying.

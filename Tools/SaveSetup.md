@@ -30,10 +30,7 @@ Example partial repair (substitute actual approved model):
 {"section":"host","observations":{"tiers":{"Medium":{"model":"actual-approved-model"}}},"blockers":[]}
 ```
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Resolve the reported error before retrying; do not overwrite malformed records.
-
-**Else:**
-- Use the returned `setupStatus` for subsequent setup instructions.
 
 Use [GetSetupGuideIfNecessary](GetSetupGuideIfNecessary.md) for readiness.

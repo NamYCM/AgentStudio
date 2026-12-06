@@ -11,5 +11,5 @@ python -B "<studio-root>/Tools/Orchestrator/accept_ticket.py" --document-root "<
 
 **Parameters:** requestId; ticketId; evidence (review reference or structured evidence).
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Reconcile ticket state and review evidence before retrying.

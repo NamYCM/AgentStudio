@@ -14,5 +14,5 @@ python -B "<studio-root>/Tools/Orchestrator/schedule_revision.py" --document-roo
 **If:** Material assignment/scope change
 - PM reconciles the change.
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Reconcile the ticket's ordered assignments and review history before retrying; avoid duplicate revisions.

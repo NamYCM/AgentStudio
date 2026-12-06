@@ -29,15 +29,7 @@
 Every recorded worker receives this section in its generated spawn message; these instructions apply regardless of discipline. Do not duplicate the entry point in individual role rules.
 
 - Step 1: Run [Get Assignment](../../Tools/AllWorker/GetAssignment.md) before performing role work to obtain the task and applicable request or ticket inputs. Read only applicable sources. Record paths actually read in the checkpoint or result. Missing or conflicting required rules block affected work.
-- Step 2: Perform the assignment.
-
-  **If:** Get Assignment returns guidePath
-  - Follow that guide relative to the Studio root.
-
-  **Else:**
-  - Perform the assigned role workflow.
-
-  At meaningful saved boundaries run [Save Checkpoint](../../Tools/AllWorker/SaveCheckpoint.md); do not spend separate turns on routine progress.
+- Step 2: At meaningful saved boundaries during the assignment, run [Save Checkpoint](../../Tools/AllWorker/SaveCheckpoint.md); do not spend separate turns on routine progress.
 - Step 3: Handle interruptions when applicable.
 
   **If:** A blocker/decision forces a pause
@@ -45,8 +37,8 @@ Every recorded worker receives this section in its generated spawn message; thes
 
     **If:** Role change
     - Use [Request Assignment Change](../../Tools/AllWorker/RequestAssignmentChange.md).
-  - Step 2: Send the returned notification to the parent using native messaging. Pause only dependent work.
-  - Step 3: When a reply arrives run [Get Message](../../Tools/AllRole/GetMessage.md), apply the answer and mark handled.
+  - Step 2: Pause only dependent work.
+  - Step 3: When a reply arrives run [Get Message](../../Tools/AllRole/GetMessage.md).
 - Step 4: On completion, submit only if needed.
 
   **If:** The selected procedure already submitted the result or plan
@@ -58,7 +50,7 @@ Every recorded worker receives this section in its generated spawn message; thes
   **Else:**
   - Run [Submit Result](../../Tools/AllWorker/SubmitResult.md).
 
-  Return the generated notification as the native final response. Do not reproduce detailed records in chat.
+  Do not reproduce detailed records in chat.
 
 ## Standalone worker communication
 

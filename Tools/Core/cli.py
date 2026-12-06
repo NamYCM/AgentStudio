@@ -4,18 +4,24 @@ import json
 from pathlib import Path
 import sys
 from workflow_engine import Engine
+from output_projection import agent_output, error_instruction
+
+
+class AgentArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise ValueError(message)
 
 
 def main(operation):
-    parser = argparse.ArgumentParser(description=operation)
+    parser = AgentArgumentParser(description=operation)
     parser.add_argument("--document-root", required=True)
     parser.add_argument("--request-id")
     parser.add_argument("--ticket-id")
     parser.add_argument("--assignment-id")
     parser.add_argument("--message-id")
     parser.add_argument("--input", help="UTF-8 JSON file; omit for JSON on stdin")
-    args = parser.parse_args()
     try:
+        args = parser.parse_args()
         raw = Path(args.input).read_text(encoding="utf-8-sig") if args.input else (
             "" if sys.stdin.isatty() else sys.stdin.read())
         data = json.loads(raw) if raw.strip() else {}
@@ -28,8 +34,8 @@ def main(operation):
                     raise ValueError("Conflicting input: " + key)
                 data[key] = value
         output = Engine(args.document_root).run(operation, data)
-        print(json.dumps(output, ensure_ascii=True, separators=(",", ":")))
+        print(json.dumps(agent_output(operation, data, output), ensure_ascii=True, separators=(",", ":")))
         return 0
     except (OSError, ValueError, KeyError, TypeError, StopIteration) as exc:
-        print(json.dumps({"status": "error", "message": str(exc)}, ensure_ascii=True))
+        print(json.dumps(error_instruction(operation, exc), ensure_ascii=True))
         return 1

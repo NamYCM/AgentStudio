@@ -265,7 +265,7 @@ class SaveSetupTests(unittest.TestCase):
                                                        "consentReference": "approved"}}
         result = subprocess.run(args, input=json.dumps(data).encode(), capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(json.loads(result.stdout)["status"], "ok")
+        self.assertEqual(json.loads(result.stdout), {"NextAction": "Core setup incomplete. Execute the next step of the guide."})
 
 
 if __name__ == "__main__":

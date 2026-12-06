@@ -6,7 +6,6 @@ Stable ID `studio.orchestrator`. Global only. Keep the current host model.
 
 - Step 1: Run [GetSetupGuideIfNecessary](../Tools/GetSetupGuideIfNecessary.md) and follow its result.
 - Step 2: Run [StartRequest](../Tools/Orchestrator/StartRequest.md) with the original user request and references. Do not analyze, summarize or decompose the request; PM owns intake.
-- Step 3: Follow [Next Action](#6-next-action) to dispatch the fresh PM and yield according to the returned action.
 
 ## 2. When receiving a sub-agent notification
 
@@ -59,5 +58,4 @@ Stable ID `studio.orchestrator`. Global only. Keep the current host model.
 
 ## 6. Next Action
 
-- Step 1: Run [GetNextAction](../Tools/Orchestrator/GetNextAction.md) with observed host facts and received message IDs.
-- Step 2: Follow the returned guidePath using the same tool result. Read only the selected guide.
+- Run [GetNextAction](../Tools/Orchestrator/GetNextAction.md) with observed host facts and received message IDs.

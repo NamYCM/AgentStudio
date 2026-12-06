@@ -9,7 +9,7 @@ python -B "<studio-root>/Tools/Project-Manager/insert_assignment.py" --document-
 
 **Parameters:** requestId; ticketId; role; task; optional assignmentId, before or after (existing assignment ID, omit to append), review, tier, tierReason, inputs, expectedOutput.
 
-- Reconcile affected scope, criteria and reviews before telling controller to resume. Use the returned assignmentId.
+- Reconcile affected scope, criteria and reviews before telling controller to resume.
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Reconcile the ticket order and assignment record before retrying; avoid duplicate inserts.

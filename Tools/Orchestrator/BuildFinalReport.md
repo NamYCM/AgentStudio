@@ -9,7 +9,5 @@ python -B "<studio-root>/Tools/Orchestrator/build_final_report.py" --document-ro
 
 **Parameters:** requestId.
 
-- Use returned results and relevant record paths for reporting. Distinguish authored deliverables from accepted work; identify limitations and blockers.
-
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Correct the request ID or reconcile missing records; report unavailable evidence.

@@ -11,8 +11,5 @@ python -B "<studio-root>/Tools/Project-Manager/update_ticket.py" --document-root
 
 **Parameters:** requestId; ticketId; only changed title, criteria, documentPath, integrationOwner, accountableRole or assignmentOrder (all existing IDs; preserve completed order).
 
-**If:** Exit 0 and status is `ok`
-- Update canonical documents and notify controller.
-
-**Else:**
+**If:** Nonzero exit
 - Correct fields or reconcile the ticket before retrying.

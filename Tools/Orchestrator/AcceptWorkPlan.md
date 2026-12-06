@@ -9,5 +9,5 @@ python -B "<studio-root>/Tools/Orchestrator/accept_work_plan.py" --document-root
 
 **Parameters:** requestId. Before calling, validate scope, spec, tickets, criteria, role coverage, owner confirmation, testing seams and independent reviews; return gaps to PM.
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Reconcile request, intake and PM state before retrying.

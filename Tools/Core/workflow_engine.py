@@ -629,6 +629,13 @@ class Engine:
     def get_message(self, d):
         p = self.store.message(d["requestId"], need(d, "messageId"))
         m = read(p)
+        delivered = d.get("deliveredReplyId")
+        if delivered:
+            if not d.get("handled"):
+                raise ValueError("deliveredReplyId requires handled=true after verified native delivery")
+            reply = read(self.store.message(d["requestId"], delivered))
+            if reply.get("type") != "REPLY" or reply.get("replyTo") != m["id"]:
+                raise ValueError("Delivered reply does not match the original message")
         if d.get("handled"):
             m["state"] = "handled"
             self.save(p, m)
@@ -640,6 +647,23 @@ class Engine:
                     if a["state"] == "waiting":
                         a["state"] = "working"
                         self.save(ap, a)
+            if delivered:
+                # A confirmed reply completes the original message and its
+                # matching intake decision. Never clear another owner's question.
+                ip = self.store.intake(d["requestId"])
+                intake = read(ip)
+                question = intake.get("outstandingQuestion")
+                answer = intake.get("answerAwaitingDelivery")
+                question_id = question.get("messageId") if isinstance(question, dict) else None
+                answer_id = answer.get("messageId") if isinstance(answer, dict) else None
+                if question_id == m["id"]:
+                    intake["outstandingQuestion"] = None
+                    if answer_id in (None, m["id"]):
+                        intake["answerAwaitingDelivery"] = None
+                    self.save(ip, intake)
+                elif answer_id == m["id"]:
+                    intake["answerAwaitingDelivery"] = None
+                    self.save(ip, intake)
         return result(message=m, recordPath=str(p))
 
     def get_reply_message(self, d):

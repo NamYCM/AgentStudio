@@ -20,5 +20,5 @@
 ## Assignment and handoff
 
 - Step 1: Use [Role assignment](../../../Workflows/Project-Manager/Role-Assignment.md) to choose disciplines, deliverables, dependencies, ordered roles and independent reviews. Write canonical spec and ticket docs; link each ticket to its Ticket.json under the resolved document root. Use the [PM handoff](../../../Templates/PM-Handoff.md) for scope and provenance.
-- Step 2: Run [Submit Work Plan](../../Project-Manager/SubmitWorkPlan.md) after confirmed scope and internal decisions; use returned record paths to complete Markdown links, then return generated notification. Verify coverage, blocker IDs, roles and criteria.
+- Step 2: Run [Submit Work Plan](../../Project-Manager/SubmitWorkPlan.md) after confirming scope, internal decisions, coverage, blocker IDs, roles and criteria.
 

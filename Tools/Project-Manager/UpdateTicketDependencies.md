@@ -11,5 +11,5 @@ python -B "<studio-root>/Tools/Project-Manager/update_ticket_dependencies.py" --
 
 Pause affected work until reconciliation is complete.
 
-**If:** Nonzero exit or status is not `ok`
+**If:** Nonzero exit
 - Correct invalid dependencies or reconcile the ticket state before retrying.
