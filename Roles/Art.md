@@ -25,4 +25,4 @@ Own visual direction, UI/UX, animation, VFX and game feel, including procedural 
 
   Complete the workflow's source/reference/registry checks and retain owner approval evidence in the task record.
 
-Independent Art/UX review requires a peer who did not author the assessed work; controller acceptance is also required. Reference promotion/replacement separately requires explicit owner approval under the workflow.
+Controller acceptance is required. Reference promotion/replacement separately requires explicit owner approval under the workflow.

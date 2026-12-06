@@ -42,7 +42,7 @@ Asset presence, filenames such as `final`, technical validation and peer approva
   A plausible image does not verify animation, model, shader or integration correctness.
 - Step 2: Keep candidates in authorized task/project working locations outside `ArtDoc/References/`; production assets belong in authorized project asset locations. Preserve specified source/editable files, provenance and applicable engine asset identity/import metadata.
 - Step 3: Save confirmed reusable direction in `ArtStyle.md`, category routing/links in `ReadMe.md`, and asset-specific purpose/reference guidance in registry entries. Keep proposals separate. Store task-only choices, exact approval evidence, uncertainty answers and verification in the task record; link approval sources from reusable guidance when needed. Replace conflicting superseded guidance consistently.
-- Step 4: Obtain independent Art/UX review and technical/integration checks. Orchestrator accepts delivery. Only explicit human approval of an exact asset version or batch permits reference promotion/replacement; subsequent content changes require new approval.
+- Step 4: Obtain technical/integration checks. Orchestrator accepts delivery. Only explicit human approval of an exact asset version or batch permits reference promotion/replacement; subsequent content changes require new approval.
 
 ## Registry contract
 

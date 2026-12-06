@@ -11,4 +11,4 @@
 - Step 2: Pause only dependent work; continue independent work.
 - Step 3: Record confirmed reusable guidance under the [Art context workflow](Art-Context.md).
 
-Owner approval of a specific asset/version or batch is required to promote or replace approved references; independent review and Orchestrator delivery acceptance do not substitute for that approval. Settled execution choices within approved guidance do not require repeated questions.
+Owner approval of a specific asset/version or batch is required to promote or replace approved references; Orchestrator delivery acceptance does not substitute for that approval. Settled execution choices within approved guidance do not require repeated questions.

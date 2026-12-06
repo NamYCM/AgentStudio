@@ -53,4 +53,4 @@ Before evaluating or answering, read the index if present, the relevant modules 
 
 - Deliver design evaluation/improvements, scoped `GDDoc/` coverage or link-only stubs to complete authoritative specs, canonical updates, measurable acceptance/playtest criteria, dependencies and pending decisions.
 - Apply the checks in the selected procedures.
-- Provide observable checks and expected playtest evidence. Fun/balance remain unvalidated without evidence; obtain independent design-quality review.
+- Provide observable checks and expected playtest evidence. Fun/balance remain unvalidated without evidence.

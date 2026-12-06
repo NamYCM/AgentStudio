@@ -19,4 +19,4 @@
 
   Complete canonical updates before dependent implementation/acceptance; unresolved decisions/document changes stay pending.
 
-Design reasoning supports a recommendation. Claims that fun or balance is validated require recorded playtest or other relevant evidence; name the scenario, measurement and limitations. Independent design-quality review and functional QA cover their respective criteria.
+Design reasoning supports a recommendation. Claims that fun or balance is validated require recorded playtest or other relevant evidence; name the scenario, measurement and limitations.
