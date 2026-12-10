@@ -1,22 +1,21 @@
 # Engineer and Artist session commits
 
-At session end, commit your session's changes in the repository containing the deliverable. Each commit must contain only the session's intended changes. A session with no changes needs no commit.
+At session end, commit your session's changes in the repository containing the deliverable. A session with no changes needs no commit.
 
-- Step 1: Read the **Task ID** from the Studio brief. Engineer and Artist sessions for every PM ticket under that brief share the same task branch.
+- Step 1: Read the **Task ID** from the Studio brief.
 - Step 2: Find the branch using [task branch lookup](../Art.Engineering.Orchestrator/Task-Branch-Lookup.md).
 
   **If:** Existing match
-  - Check out the match. If already checked out in another worktree, commit in that worktree.
+  - Check out the match.
 
   **Else:**
   - Step 1: Recheck the branch list before creating it.
-  - Step 2: Create and check out `<task-id>-<short-title>` from the session's working base. Use a short hyphenated title.
-- Step 3: Follow [local changes and updates](../Art.Engineering.Orchestrator/Local-Changes-and-Updates.md) for any checkout or pull. On the task branch, stage your session's files or hunks and inspect the entire staged diff. Commit when the diff contains exactly your intended changes.
-- Step 4: Write the subject and body as separate paragraphs using the format below. Verify the branch, commit contents and message with `git log -1 --stat`.
-- Step 5: From the worktree containing the verified project commit, run the [Document Snapshot guide](../../Tools/DocumentSnapshot.md). Supply the [resolved document root](../../Tools/CommonParameters/DocumentRoot.md) initialized by Setup. Include the branch, project commit ID and snapshot outcome in your handoff.
-
-  **If:** Snapshot fails
-  - Report the failure with the successful project commit ID.
+  - Step 2: Create and check out `<task-id>-<short-title>`. Use a short hyphenated title.
+  - Step 3: Follow [local changes and updates](../Art.Engineering.Orchestrator/Local-Changes-and-Updates.md) for any checkout or pull. On the task branch, stage your session's files or hunks and inspect the entire staged diff. Commit when the diff contains exactly your intended changes.
+  - Step 4: Write the subject and body as separate paragraphs using the format below. Verify the branch, commit contents and message with `git log -1 --stat`.
+  - Step 5: Run the [Document Snapshot guide](../../Tools/DocumentSnapshot.md). Supply the [resolved document root](../../Tools/CommonParameters/DocumentRoot.md) as document-root. Include the branch, project commit ID and snapshot outcome in your handoff.
+    **If:** Snapshot fails
+    - Report the failure with the successful project commit ID.
 
 ```text
 <type>: <short summary>
