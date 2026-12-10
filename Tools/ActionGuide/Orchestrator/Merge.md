@@ -45,11 +45,11 @@ On the final required PASS, use the reviewer's verdict as the completion evidenc
   - Step 1: Verify that its first parent is the pre-merge `develop` tip and its second parent is the accepted task tip.
   - Step 2: Verify that `git log -1 --format=%s develop` matches the expected subject exactly.
 
-  From the verified `develop` worktree, run the [Document Snapshot guide](../../DocumentSnapshot.md) using the [resolved document root](../../CommonParameters/DocumentRoot.md). Run it for both new merges and already-integrated tips. Record the snapshot outcome alongside the integration result. Restore stashed work in its intended checkout using the shared checkout rules.
+  From the verified `develop`, run the [Document Snapshot guide](../../DocumentSnapshot.md) using the [resolved document root](../../CommonParameters/DocumentRoot.md). Run it for both new merges and already-integrated tips. Record the snapshot outcome alongside the integration result. Restore stashed work in its intended checkout using the shared checkout rules.
 - Step 6: Before cleanup, verify that each existing task-branch copy selected for deletion still points to the recorded task tip.
 
   **If:** Branch is checked out
-  - Switch that worktree away from the branch after preserving its work.
+  - Switch away from the branch after preserving its work.
 
   **If:** Worker or saved changes still need the branch
   - Keep it and report the blocker.

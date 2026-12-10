@@ -57,7 +57,7 @@ Run on explicit request or when an invoked Studio command needs initial setup. S
 
   **If:** Successful Git project finalization (including when no project commit was needed)
   - Step 1: Use the resolved document root. Verify it is distinct from the project root and does not contain the project. Run `git init` there unless it already has its own repository. On failure, report the blocker.
-  - Step 2: From the verified main project worktree, run the snapshot tool using the [Document Snapshot guide](Tools/DocumentSnapshot.md). Use the Setup commit or current HEAD when Setup had no eligible changes. Record the snapshot result or error.
+  - Step 2: From the verified main project, run the snapshot tool using the [Document Snapshot guide](Tools/DocumentSnapshot.md). Use the Setup commit or current HEAD when Setup had no eligible changes. Record the snapshot result or error.
 
   **Else if:** Non-Git project
   - Record document tracking as not applicable.

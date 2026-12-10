@@ -1,6 +1,6 @@
 # Document Snapshot
 
-- Step 1: From the verified project worktree, run with the [document root](CommonParameters/DocumentRoot.md) (its separate document Git repository).
+- Step 1: Run with the [document root](CommonParameters/DocumentRoot.md) (its separate document Git repository).
 
   ```powershell
   python -B "<studio-root>/Tools/document_snapshot.py" "<document-root>"
