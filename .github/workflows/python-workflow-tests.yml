@@ -1,14 +1,10 @@
 name: Python workflow tests
 on:
   push:
-    branches: ['feature/python-workflow-engine']
+    branches: [develop, master]
   pull_request:
-    paths:
-      - 'Tools/**'
-      - 'Roles/**'
-      - 'Workflows/**'
-      - 'Commands/**'
-      - '.github/workflows/python-workflow-tests.yml'
+    branches: [develop, master]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
