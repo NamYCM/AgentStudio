@@ -2,8 +2,14 @@
 
 ## Approval state
 
-This template confirms no visual direction. Discover existing approved direction;
-ask the owner about missing or uncertain points before dependent final creation.
+This template confirms no visual direction.
+
+- Discover existing approved direction.
+
+  **If:** Missing or uncertain points
+  - Ask the owner before dependent final creation.
+
+
 Existing assets alone do not establish approval.
 
 ## Confirmed reusable direction

@@ -13,6 +13,6 @@
 
 - Overall result: pass | reject | blocked pending evidence
 - Does rejection fail an attempt against an approved criterion? yes | no
-- Failure count before / after:
-- [User escalation](../Workflows/Independent-Review.md#review-failures-and-escalation) if due: decision requested / user direction
+- Recorded review history reference (if relevant; SubmitReview manages the count automatically):
+- User escalation if due: decision requested / user direction
 - Follow-up owner and action:

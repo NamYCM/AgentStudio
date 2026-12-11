@@ -36,7 +36,7 @@ def _boolean(value, label):
     return value
 
 
-def plan_dispatch(snapshot):
+def plan_dispatch(snapshot, *, include_after_batch=True):
     """Return an action and ordered batch without mutating the input."""
     snapshot = _object(snapshot, "snapshot")
     free = snapshot.get("hostFreeSlots")
@@ -49,14 +49,13 @@ def plan_dispatch(snapshot):
         active.append({
             "id": _string(worker.get("id"), "worker id"),
             "ticketId": _string(worker.get("ticketId"), "active ticketId"),
-            "resources": _strings(worker.get("resources"), "active resources"),
         })
     _unique([worker["id"] for worker in active], "Duplicate active worker ID")
     accepted = set(_strings(snapshot.get("acceptedTickets"), "acceptedTickets"))
     events = _strings(snapshot.get("pendingEvents"), "pendingEvents")
     local_work = _boolean(snapshot.get("controllerActionPending"), "controllerActionPending")
     owner = _boolean(snapshot.get("ownerQuestionPending"), "ownerQuestionPending")
-    uncertain = _boolean(snapshot.get("ownershipUncertain"), "ownershipUncertain")
+    host_failure = _boolean(snapshot.get("hostFailure"), "hostFailure")
     candidates = []
     for candidate in _array(snapshot.get("candidates"), "candidates"):
         candidate = _object(candidate, "candidate")
@@ -64,7 +63,6 @@ def plan_dispatch(snapshot):
             "id": _string(candidate.get("id"), "assignment id"),
             "ticketId": _string(candidate.get("ticketId"), "candidate ticketId"),
             "blockedBy": _strings(candidate.get("blockedBy"), "blockedBy"),
-            "resources": _strings(candidate.get("resources"), "candidate resources"),
             "authorized": _boolean(candidate.get("authorized"), "authorized"),
             "inputsReady": _boolean(candidate.get("inputsReady"), "inputsReady"),
         })
@@ -72,17 +70,9 @@ def plan_dispatch(snapshot):
     _unique([c["ticketId"] for c in candidates], "Supply only the current role per ticket")
 
     slots = max(0, min(3 - len(active), free))
-    if uncertain:
-        return {"action": "RECONCILE", "reason": "Explicit unresolved ownership or host failure",
+    if host_failure:
+        return {"action": "RECONCILE", "reason": "Explicit unresolved host failure",
                 "dispatch": [], "slots": slots}
-    occupied_resources = set()
-    for worker in active:
-        conflicts = occupied_resources.intersection(worker["resources"])
-        if conflicts:
-            reason = "Multiple active owners of " + ", ".join(sorted(conflicts))
-            return {"action": "RECONCILE", "reason": reason, "dispatch": [], "slots": slots}
-        occupied_resources.update(worker["resources"])
-
     if events or local_work:
         return {"action": "HANDLE_EVENT", "dispatch": [], "slots": slots, "events": events}
 
@@ -90,7 +80,6 @@ def plan_dispatch(snapshot):
     dispatch, deferred = [], []
     for candidate in candidates:
         ticket = candidate["ticketId"]
-        resources = candidate["resources"]
         reason = None
         if not candidate["authorized"]:
             reason = "not authorized"
@@ -102,8 +91,6 @@ def plan_dispatch(snapshot):
             reason = "unaccepted prerequisite"
         elif not candidate["inputsReady"]:
             reason = "role inputs unavailable"
-        elif occupied_resources.intersection(resources):
-            reason = "exclusive resource conflict"
         elif len(dispatch) >= slots:
             reason = "capacity"
         if reason:
@@ -111,10 +98,17 @@ def plan_dispatch(snapshot):
             continue
         dispatch.append(candidate["id"])
         occupied_tickets.add(ticket)
-        occupied_resources.update(resources)
 
-    after_batch = "ASK_OWNER" if owner else "YIELD" if active or dispatch else "STOP"
+    idle = snapshot.get("idleAction", "WAIT")
+    if idle not in ("WAIT", "END_TURN"):
+        raise ValueError("Invalid idleAction")
     if dispatch:
-        return {"action": "DISPATCH", "dispatch": dispatch, "afterBatch": after_batch,
-                "slots": slots, "deferred": deferred}
-    return {"action": after_batch, "dispatch": dispatch, "slots": slots, "deferred": deferred}
+        result = {"action": "DISPATCH", "dispatch": dispatch,
+                  "slots": slots, "deferred": deferred}
+        # Legacy standalone diagnostics retain their original output contract.
+        # Production replans after registration instead of predicting a continuation.
+        if include_after_batch:
+            result["afterBatch"] = "ASK_OWNER" if owner else idle
+        return result
+    action = "ASK_OWNER" if owner else idle if active else "STOP"
+    return {"action": action, "dispatch": dispatch, "slots": slots, "deferred": deferred}

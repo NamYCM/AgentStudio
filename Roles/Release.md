@@ -12,4 +12,5 @@ Approved release scope, verified build/artifacts, QA evidence, version/platform 
 
 ## Deliver and verify
 
-Before action, confirm required reviews, approvals, artifact identity and release evidence. Deliver the checklist, package, release notes, provenance, verification evidence and a report identifying what was released and where.
+- Step 1: Before action, confirm required reviews, approvals, artifact identity and release evidence.
+- Step 2: Deliver the checklist, package, release notes, provenance, verification evidence and a report identifying what was released and where.

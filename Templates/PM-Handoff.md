@@ -13,3 +13,5 @@
 - Pending decisions: <question, owner, affected tickets; none when ready>
 - Reconciliation: <changed spec/criteria, affected tickets, previous revision; or initial intake>
 - Next action: <Orchestrator dispatch or required correction>
+
+- Workflow record: [Request.json](<relative-or-absolute-path>), `/ticketIds`. Link each ticket document to its own `Ticket.json` (e.g. `/assignmentOrder`). The JSON records own operational state; do not duplicate changing worker/status records here.

@@ -1,0 +1,26 @@
+name: Python workflow tests
+on:
+  push:
+    branches: ['feature/python-workflow-engine']
+  pull_request:
+    paths:
+      - 'Tools/**'
+      - 'Roles/**'
+      - 'Workflows/**'
+      - 'Commands/**'
+      - '.github/workflows/python-workflow-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -B -m unittest discover -s Tools/Tests -p "test_*.py" -v
+      - run: python -B -m unittest discover -s Tools/Orchestration -p "test_*.py" -v

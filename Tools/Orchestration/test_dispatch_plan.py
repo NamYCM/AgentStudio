@@ -9,18 +9,18 @@ from dispatch_plan import plan_dispatch
 
 
 def candidate(id, **overrides):
-    return dict(id=id, ticketId=id, blockedBy=[], resources=[], authorized=True,
+    return dict(id=id, ticketId=id, blockedBy=[], authorized=True,
                 inputsReady=True) | overrides
 
 
 def active(id, **overrides):
-    return dict(id=id, ticketId=id, resources=[]) | overrides
+    return dict(id=id, ticketId=id) | overrides
 
 
 def snapshot(**overrides):
     return dict(hostFreeSlots=3, activeWorkers=[], acceptedTickets=[], pendingEvents=[],
                 controllerActionPending=False, ownerQuestionPending=False,
-                ownershipUncertain=False, candidates=[]) | overrides
+                hostFailure=False, candidates=[]) | overrides
 
 
 def plan(**overrides):
@@ -29,13 +29,28 @@ def plan(**overrides):
 
 class DispatchPlanTests(unittest.TestCase):
     def test_pm_only(self):
-        self.assertEqual(plan(candidates=[candidate("pm")])["afterBatch"], "YIELD")
+        self.assertEqual(plan(candidates=[candidate("pm")])["afterBatch"], "WAIT")
         self.assertEqual(plan(candidates=[candidate("pm")])["dispatch"], ["pm"])
+
+    def test_verified_idle_action(self):
+        self.assertEqual(plan(idleAction="END_TURN", candidates=[candidate("pm")])["afterBatch"], "END_TURN")
+        self.assertEqual(plan(idleAction="END_TURN", activeWorkers=[active("A")])["action"], "END_TURN")
+        with self.assertRaises(ValueError):
+            plan(idleAction="UNKNOWN", activeWorkers=[active("A")])
 
     def test_two_independent(self):
         result = plan(candidates=[candidate("A"), candidate("B")])
         self.assertEqual(result["dispatch"], ["A", "B"])
-        self.assertEqual(result["afterBatch"], "YIELD")
+        self.assertEqual(result["afterBatch"], "WAIT")
+
+    def test_production_omits_predicted_continuation(self):
+        result = plan_dispatch(snapshot(candidates=[candidate("A"), candidate("B")],
+                                        idleAction="END_TURN"), include_after_batch=False)
+        self.assertEqual(result["dispatch"], ["A", "B"])
+        self.assertNotIn("afterBatch", result)
+        result = plan_dispatch(snapshot(activeWorkers=[active("A"), active("B")],
+                                        idleAction="END_TURN"), include_after_batch=False)
+        self.assertEqual(result["action"], "END_TURN")
 
     def test_studio_cap(self):
         self.assertEqual(plan(candidates=[candidate(x) for x in "ABCD"])["dispatch"], list("ABC"))
@@ -47,34 +62,26 @@ class DispatchPlanTests(unittest.TestCase):
         self.assertEqual(plan(activeWorkers=[active("X")], candidates=[candidate(x) for x in "ABC"])["dispatch"], list("AB"))
 
     def test_wait_while_active(self):
-        self.assertEqual(plan(activeWorkers=[active("A")])["action"], "YIELD")
+        self.assertEqual(plan(activeWorkers=[active("A")])["action"], "WAIT")
 
     def test_prerequisites_not_accepted(self):
-        self.assertEqual(plan(activeWorkers=[active("A")], candidates=[candidate("B", blockedBy=["A"])])["action"], "YIELD")
+        self.assertEqual(plan(activeWorkers=[active("A")], candidates=[candidate("B", blockedBy=["A"])])["action"], "WAIT")
 
     def test_prerequisites_accepted(self):
         self.assertEqual(plan(acceptedTickets=["A"], candidates=[candidate("B", blockedBy=["A"])])["dispatch"], ["B"])
 
-    def test_resource_conflicts_between_new_workers(self):
-        result = plan(candidates=[candidate("A", resources=["editor"]), candidate("B", resources=["editor"]), candidate("C")])
-        self.assertEqual(result["dispatch"], ["A", "C"])
-        self.assertEqual(result["deferred"], [{"id": "B", "reason": "exclusive resource conflict"}])
+    def test_unrelated_tickets_dispatch_without_resource_checks(self):
+        result = plan(activeWorkers=[active("X")], candidates=[candidate("A"), candidate("B")])
+        self.assertEqual(result["dispatch"], ["A", "B"])
+        self.assertEqual(result["deferred"], [])
 
-    def test_conflicting_active_leases_require_reconciliation(self):
-        for resource in ("editor", "shared-file"):
-            workers = [active("A", resources=[resource]), active("B", resources=[resource])]
-            for candidates in ([], [candidate("C")]):
-                with self.subTest(resource=resource, candidates=candidates):
-                    result = plan(activeWorkers=workers, candidates=candidates)
-                    self.assertEqual(result["action"], "RECONCILE")
-                    self.assertEqual(result["dispatch"], [])
-                    self.assertIn(resource, result["reason"])
-
-    def test_resource_held_by_active_worker(self):
-        self.assertEqual(plan(activeWorkers=[active("A", resources=["editor"])], candidates=[candidate("B", resources=["editor"])])["action"], "YIELD")
+    def test_host_failure_blocks_dispatch(self):
+        result = plan(hostFailure=True, candidates=[candidate("A")])
+        self.assertEqual(result["action"], "RECONCILE")
+        self.assertEqual(result["dispatch"], [])
 
     def test_one_worker_per_ticket(self):
-        self.assertEqual(plan(activeWorkers=[active("A")], candidates=[candidate("B", ticketId="A")])["action"], "YIELD")
+        self.assertEqual(plan(activeWorkers=[active("A")], candidates=[candidate("B", ticketId="A")])["action"], "WAIT")
 
     def test_pending_event_before_dispatch(self):
         self.assertEqual(plan(pendingEvents=["handoff"], candidates=[candidate("B")])["action"], "HANDLE_EVENT")
@@ -88,8 +95,8 @@ class DispatchPlanTests(unittest.TestCase):
     def test_owner_question_without_dispatch(self):
         self.assertEqual(plan(ownerQuestionPending=True)["action"], "ASK_OWNER")
 
-    def test_ownership_uncertainty(self):
-        self.assertEqual(plan(ownershipUncertain=True, activeWorkers=[active("A")])["action"], "RECONCILE")
+    def test_host_failure(self):
+        self.assertEqual(plan(hostFailure=True, activeWorkers=[active("A")])["action"], "RECONCILE")
 
     def test_no_workers_no_ready_work(self):
         self.assertEqual(plan(hostFreeSlots=0, candidates=[candidate("A")])["action"], "STOP")

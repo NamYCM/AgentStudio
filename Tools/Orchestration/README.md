@@ -1,16 +1,14 @@
 # Dispatch planner
 
-Python 3.10+, standard library only. `plan.py` computes a dispatch batch and next controller action from a JSON snapshot.
-
-For production dispatch or rescheduling, follow [Invoke the dispatch planner](Invoke-Plan.md). The guide owns the snapshot, invocation and result contract.
+For production, follow [GetNextAction](../Orchestrator/GetNextAction.md). For standalone diagnostics, use [Invoke-Plan](Invoke-Plan.md).
 
 ## Test
 
-From the Studio root:
+- Step 1: Run from the Studio root:
 
-```powershell
-python -m unittest discover -s Tools/Orchestration -p test_dispatch_plan.py
-python -B Tools/Orchestration/plan.py Tools/Orchestration/example.json
-```
+  ```powershell
+  python -m unittest discover -s Tools/Orchestration -p test_dispatch_plan.py
+  python -B Tools/Orchestration/plan.py Tools/Orchestration/example.json
+  ```
 
-The example must select ENGINE-A and ENGINE-B, defer INTEGRATE, and return YIELD as afterBatch.
+- Step 2: Verify the example selects ENGINE-A and ENGINE-B, defer INTEGRATE, and return WAIT as afterBatch.

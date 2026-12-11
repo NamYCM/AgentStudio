@@ -131,7 +131,7 @@ def category_name(requested, registries):
 
 
 def atomic_write(path, data):
-    """Single writer precondition; replace only after complete JSON is durable."""
+    """Replace only after complete JSON is durable."""
     encoded = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None

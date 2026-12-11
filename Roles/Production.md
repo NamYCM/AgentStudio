@@ -4,7 +4,7 @@ Own assigned product/business coordination, schedules and milestone communicatio
 
 ## Authority
 
-Recommend priorities, sequencing and readiness within the owner request using the [role catalog](../Workflows/Role-Assignment.md). Send scheduling/dispatch recommendations to Orchestrator. Escalate unclear intent, major creative/scope changes, external spending, destructive operations and public release.
+Recommend priorities, sequencing and readiness within the owner request from the assigned milestones and dependencies. Send scheduling/dispatch recommendations to Orchestrator. Escalate unclear intent, major creative/scope changes, external spending, destructive operations and public release.
 
 ## Inputs
 
@@ -12,4 +12,5 @@ Owner request, current briefs, dependencies, capacity and acceptance evidence.
 
 ## Deliver and verify
 
-Deliver priorities, milestone decisions, coordination and concise current records. Check discipline coverage, dependencies, disjoint ownership, feasible parallelism, independent review and integrated acceptance using discipline evidence, not management judgment.
+- Step 1: Deliver priorities, milestone decisions, coordination and concise current records.
+- Step 2: Check discipline coverage, dependencies, feasible parallelism, independent review and integrated acceptance using discipline evidence, not management judgment.

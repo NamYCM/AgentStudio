@@ -1,0 +1,156 @@
+{
+  "create_message": {
+    "guide": "Tools/AllWorker/CreateMessage.md",
+    "script": "Tools/AllWorker/create_message.py"
+  },
+  "get_assignment": {
+    "guide": "Tools/AllWorker/GetAssignment.md",
+    "script": "Tools/AllWorker/get_assignment.py"
+  },
+  "get_message": {
+    "guide": "Tools/AllRole/GetMessage.md",
+    "script": "Tools/AllRole/get_message.py"
+  },
+  "report_blocker": {
+    "guide": "Tools/AllWorker/ReportBlocker.md",
+    "script": "Tools/AllWorker/report_blocker.py"
+  },
+  "request_assignment_change": {
+    "guide": "Tools/AllWorker/RequestAssignmentChange.md",
+    "script": "Tools/AllWorker/request_assignment_change.py"
+  },
+  "save_checkpoint": {
+    "guide": "Tools/AllWorker/SaveCheckpoint.md",
+    "script": "Tools/AllWorker/save_checkpoint.py"
+  },
+  "submit_result": {
+    "guide": "Tools/AllWorker/SubmitResult.md",
+    "script": "Tools/AllWorker/submit_result.py"
+  },
+  "submit_review": {
+    "guide": "Tools/AllWorker/SubmitReview.md",
+    "script": "Tools/AllWorker/submit_review.py"
+  },
+  "art_registry": {
+    "guide": "Tools/Art/README.md",
+    "script": "Tools/Art/art_registry.py",
+    "pinned": true
+  },
+  "plan": {
+    "guide": "Tools/Orchestration/Invoke-Plan.md",
+    "script": "Tools/Orchestration/plan.py",
+    "pinned": true
+  },
+  "record_intake": {
+    "guide": "Tools/Orchestrator/RecordIntake.md",
+    "script": "Tools/Orchestrator/record_intake.py"
+  },
+  "accept_ticket": {
+    "guide": "Tools/Orchestrator/AcceptTicket.md",
+    "script": "Tools/Orchestrator/accept_ticket.py"
+  },
+  "accept_work_plan": {
+    "guide": "Tools/Orchestrator/AcceptWorkPlan.md",
+    "script": "Tools/Orchestrator/accept_work_plan.py"
+  },
+  "build_final_report": {
+    "guide": "Tools/Orchestrator/BuildFinalReport.md",
+    "script": "Tools/Orchestrator/build_final_report.py"
+  },
+  "create_helper_assignment": {
+    "guide": "Tools/Orchestrator/CreateHelperAssignment.md",
+    "script": "Tools/Orchestrator/create_helper_assignment.py"
+  },
+  "get_next_action": {
+    "guide": "Tools/Orchestrator/GetNextAction.md",
+    "script": "Tools/Orchestrator/get_next_action.py"
+  },
+  "get_reply_message": {
+    "guide": "Tools/Orchestrator/GetReplyMessage.md",
+    "script": "Tools/Orchestrator/get_reply_message.py"
+  },
+  "get_spawn_sub_agent_message": {
+    "guide": "Tools/Orchestrator/GetSpawnSubAgentMessage.md",
+    "script": "Tools/Orchestrator/get_spawn_sub_agent_message.py"
+  },
+  "record_merge": {
+    "guide": "Tools/Orchestrator/RecordMerge.md",
+    "script": "Tools/Orchestrator/record_merge.py"
+  },
+  "recover_assignment": {
+    "guide": "Tools/Orchestrator/RecoverAssignment.md",
+    "script": "Tools/Orchestrator/recover_assignment.py"
+  },
+  "register_agent": {
+    "guide": "Tools/Orchestrator/RegisterAgent.md",
+    "script": "Tools/Orchestrator/register_agent.py"
+  },
+  "schedule_revision": {
+    "guide": "Tools/Orchestrator/ScheduleRevision.md",
+    "script": "Tools/Orchestrator/schedule_revision.py"
+  },
+  "set_workflow_state": {
+    "guide": "Tools/Orchestrator/SetWorkflowState.md",
+    "script": "Tools/Orchestrator/set_workflow_state.py"
+  },
+  "start_request": {
+    "guide": "Tools/Orchestrator/StartRequest.md",
+    "script": "Tools/Orchestrator/start_request.py"
+  },
+  "insert_assignment": {
+    "guide": "Tools/Project-Manager/InsertAssignment.md",
+    "script": "Tools/Project-Manager/insert_assignment.py"
+  },
+  "remove_assignment": {
+    "guide": "Tools/Project-Manager/RemoveAssignment.md",
+    "script": "Tools/Project-Manager/remove_assignment.py"
+  },
+  "submit_work_plan": {
+    "guide": "Tools/Project-Manager/SubmitWorkPlan.md",
+    "script": "Tools/Project-Manager/submit_work_plan.py"
+  },
+  "update_assignment": {
+    "guide": "Tools/Project-Manager/UpdateAssignment.md",
+    "script": "Tools/Project-Manager/update_assignment.py"
+  },
+  "update_ticket": {
+    "guide": "Tools/Project-Manager/UpdateTicket.md",
+    "script": "Tools/Project-Manager/update_ticket.py"
+  },
+  "update_ticket_dependencies": {
+    "guide": "Tools/Project-Manager/UpdateTicketDependencies.md",
+    "script": "Tools/Project-Manager/update_ticket_dependencies.py"
+  },
+  "document_snapshot": {
+    "guide": "Tools/DocumentSnapshot.md",
+    "script": "Tools/document_snapshot.py",
+    "pinned": true
+  },
+  "get_setup_guide_if_necessary": {
+    "guide": "Tools/GetSetupGuideIfNecessary.md",
+    "script": "Tools/get_setup_guide_if_necessary.py",
+    "pinned": true
+  },
+  "get_status": {
+    "guide": "Tools/GetStatus.md",
+    "script": "Tools/get_status.py",
+    "pinned": true
+  },
+  "list_locks": {
+    "guide": "Tools/ListLocks.md",
+    "script": "Tools/list_locks.py"
+  },
+  "relocate_tools": {
+    "guide": "Tools/RelocateTools.md",
+    "script": "Tools/relocate_tools.py",
+    "pinned": true
+  },
+  "save_setup": {
+    "guide": "Tools/SaveSetup.md",
+    "script": "Tools/save_setup.py"
+  },
+  "get_assignment_recovery": {
+    "guide": "Tools/Orchestrator/GetAssignmentRecovery.md",
+    "script": "Tools/Orchestrator/get_assignment_recovery.py"
+  }
+}

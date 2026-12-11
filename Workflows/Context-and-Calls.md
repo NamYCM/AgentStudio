@@ -1,7 +1,0 @@
-# Context and calls
-
-1. Orchestrator/PM use [Role assignment](Role-Assignment.md) without reading all cards. Workers read their own original role, exact-name local supplement if eligible, assignment and relevant sources. Reuse unchanged sources still in context; reread changed/missing sections. A remembered hash is not source content.
-2. Every Implement request [starts a fresh PM agent/context](spawn_sub_agent.md). Supply only the current request, required instructions and source references; exclude prior conversation and inherited summaries. PM reads referenced sources itself. If isolation is unavailable, follow [Missing capabilities](Missing-Capabilities.md) rather than inherit the controller conversation.
-3. [Dispatch delivery](spawn_sub_agent.md) with compact fresh context: ticket link, assigned role, roots, configured tier/setup revision and any dispatch-specific delta. Use bounded handoffs and delta follow-ups. Default Medium; exceptions follow [Role contracts](Role-Contracts.md).
-4. Batch independent reads and bound output. Keep diagnostics in the authorized document root. After dispatch, the Orchestrator follows the [worker wait and handoff rules](spawn_sub_agent.md#after-orchestrator-dispatch).
-5. Save progress at meaningful boundaries. Replace unavailable workers, unreliable context or changed ownership under [Recovery](Recovery-and-Handoffs.md); no automatic work-counter threshold applies. Preserve owner permissions for actual spending/services.
