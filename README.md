@@ -8,11 +8,13 @@
 [![Workflow tests](https://github.com/NamYCM/AgentStudio/actions/workflows/python-workflow-tests.yml/badge.svg?branch=develop)](https://github.com/NamYCM/AgentStudio/actions/workflows/python-workflow-tests.yml)
 [![GitHub stars](https://img.shields.io/github/stars/NamYCM/AgentStudio?style=flat)](https://github.com/NamYCM/AgentStudio/stargazers)
 
-[Why AgentStudio](#why-agentstudio) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Commands](#commands) · [Architecture](#architecture)
+[Why AgentStudio](#why-agentstudio) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Commands](#commands) · [Architecture](#architecture) · [Roadmap](#roadmap)
 
 Give AgentStudio a feature request. A Project Manager clarifies what you want, breaks it into tickets and assigns the right specialists. An Orchestrator coordinates their work, respects dependencies, routes questions, and collects results and independent reviews.
 
 You make the product decisions. Your agents handle the work. A lightweight Python engine controls the workflow.
+
+**Designed for all AI coding agents, with Codex as the current focus.** AgentStudio aims to be provider-independent; today, execution requires a compatible host with native subagent controls. Cross-provider agent invocation is on the roadmap.
 
 > **Let AI decide what to build and how to build it. Let code decide what happens next.**
 
@@ -158,6 +160,14 @@ The Orchestrator is a controller, not an engineer or designer. It reads coordina
 AgentStudio is not limited to Unity, but includes dedicated [Unity setup](Extensions/UnityProject/FurtherSetupForUnity.md), [engineering](Extensions/UnityProject/UnityEngineer.md) and [QA](Extensions/UnityProject/UnityQA.md) guides.
 
 For features, the Unity engineering workflow freezes the code contract before handing it to separate test and implementation authors. A coordinator integrates their outputs, verifies the tests, and hands the result to independent QA. This is designed to reduce implementation bias and improve regression coverage.
+
+## Roadmap
+
+- [x] **Convert all predictable workflow actions into code logic.** Move deterministic orchestration decisions into the Python workflow engine, leaving reasoning and creative work to AI agents.
+- [ ] **Worktree subscription management.** Build a tool that assigns and manages a separate Git worktree for each task, allowing tasks to run in isolated workspaces without interfering with one another.
+- [ ] **Cross-provider agent invocation.** Build a tool to invoke agents from other AI providers, allowing a single workflow to delegate work across different agent ecosystems.
+
+The long-term goal is a provider-independent workflow where the best-suited agent can handle each assignment without changing the orchestration logic.
 
 ## Verification and current status
 
