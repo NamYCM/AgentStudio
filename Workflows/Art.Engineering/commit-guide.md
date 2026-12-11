@@ -11,7 +11,7 @@ At session end, commit your session's changes in the repository containing the d
   **Else:**
   - Step 1: Recheck the branch list before creating it.
   - Step 2: Create and check out `<task-id>-<short-title>`. Use a short hyphenated title.
-  - Step 3: Follow [local changes and updates](../Art.Engineering.Orchestrator/Local-Changes-and-Updates.md) for any checkout or pull. On the task branch, stage your session's files or hunks and inspect the entire staged diff. Commit when the diff contains exactly your intended changes.
+  - Step 3: Follow [local changes and updates](../Art.Engineering.Orchestrator/Local-Changes-and-Updates.md) for any checkout or pull. On the task branch, stage your session's files or hunks and inspect the entire staged diff. Just commit your changes, don't need to stop or ask if there's any other file in local changes.
   - Step 4: Write the subject and body as separate paragraphs using the format below. Verify the branch, commit contents and message with `git log -1 --stat`.
   - Step 5: Run the [Document Snapshot guide](../../Tools/DocumentSnapshot.md). Supply the [resolved document root](../../Tools/CommonParameters/DocumentRoot.md) as document-root. Include the branch, project commit ID and snapshot outcome in your handoff.
     **If:** Snapshot fails
