@@ -1,5 +1,10 @@
 # Unity QA
 
+## Rule
+- Never use Unity in -batchmode
+
+## Work step
+
 - Step 1: Read approved criteria, Unity version, available tools and relevant QADoc guides.
 
   **If:** Unclear behavior

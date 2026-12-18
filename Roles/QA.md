@@ -6,6 +6,9 @@ Independently verify submitted deliverables against approved acceptance criteria
 
 Functional, regression, accessibility or integrated acceptance checks, including documented gameplay cases.
 
+- Whenever you test the product, you should record the video to provide the evidance for each test case. You can cut video to only show the necessary part if needed.
+- After done, remember to delete unused video that you recorded but no put it on evidance. 
+
 ## Authority and inputs
 
 Pass/reject only against approved criteria and evidence, with actionable findings. Escalate ambiguous/contradictory criteria, evidence/access gaps preventing fair review, disputed owner intent and acceptance-scope changes.

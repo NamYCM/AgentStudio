@@ -1,5 +1,8 @@
 # Unity Engineer
 
+## Rule
+- Never use Unity in -batchmode
+
 ## 1. Establish requirements
 
 - Step 1: Read supplied context, feature docs, project rules/code, Unity version and installed Test Framework version.
