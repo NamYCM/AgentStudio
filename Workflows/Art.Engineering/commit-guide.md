@@ -1,6 +1,6 @@
 # Engineer and Artist session commits
 
-At session end, commit your session's changes in the repository containing the deliverable. A session with no changes needs no commit.
+At session end, commit your session's changes in the repository containing the deliverable. A session with no changes needs no commit. Never ask if you should commit or not, when the process move to this guide, you have to commit no matter what.
 
 - Step 1: Read the **Task ID** from the Studio brief.
 - Step 2: Find the branch using [task branch lookup](../Art.Engineering.Orchestrator/Task-Branch-Lookup.md).
