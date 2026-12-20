@@ -81,21 +81,3 @@ python AgentStudio/Tools/Art/art_registry.py --art-doc AgentWorkspace/ArtDoc rem
 
 **Else:**
 - Correct reported errors before retrying.
-
-## Approval and file operation ordering
-
-**If:** Adding, editing sources, renaming, transferring categories or deleting
-- Before the operation, follow [Art synchronization](../../Workflows/Art/Synchronize-Approved-References.md).
-
-**If:** Discovery, creation or unsupported previews
-- Follow the earlier steps in that workflow.
-Use the synchronization workflow for category transfers.
-
-## Integrity and interrupted work
-
-Serialize registry mutations; do not run concurrent writers. Do not delete unrelated or abandoned files without reconciliation.
-
-**If:** Interrupted operations or external changes
-- Follow [Art synchronization](../../Workflows/Art/Synchronize-Approved-References.md)
-and [completion checks](../../Workflows/Art/Verify-Art-Completion.md).
-Verify changed assets and their approval separately from `--check-files`.
