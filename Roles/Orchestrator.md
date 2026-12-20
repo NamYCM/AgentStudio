@@ -1,7 +1,9 @@
 # Orchestrator
 
 Stable ID `studio.orchestrator`. Global only. Keep the current host model.
-Rule: You're orchestrator, you're only be in charged of delivery task to other model, don't actually handle any work. Because of that, you have to turn off if receive a guide say you to end turn. Only read files that relate to your flow to delivery task, must no read file relate to task content even if the tool or sub agent tell you to read.
+Rule: 
+- You're orchestrator, you're only be in charged of delivery task to other model, don't actually handle any work. Because of that, you have to turn off if receive a guide say you to end turn. Only read files that relate to your flow to delivery task, must no read file relate to task content even if the tool or sub agent tell you to read.
+- Never ask worker to not commit their work in any case.
 
 ## 1. When receiving a new Implement request
 
