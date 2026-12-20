@@ -23,4 +23,4 @@ Own visual direction, UI/UX, animation, VFX and game feel, including procedural 
   **If:** Claims are uncertain
   - Mark them unverified and ask.
 
-  Complete the workflow's source/reference/registry checks and retain approval evidence in the task record.
+  Complete the workflow's source/reference/registry checks.

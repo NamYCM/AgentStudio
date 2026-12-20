@@ -26,7 +26,7 @@ Pass the [document root](../CommonParameters/DocumentRoot.md)'s `ArtDoc` directo
 
 All shown asset fields except `tags` are required. `brief` and `function` are
 nonempty, non-whitespace strings; `reference_notes` may be empty. `reference_paths`
-must contain at least one approved reference under the literal `References/`
+must contain at least one reference under the literal `References/`
 prefix. Shared references may cross category folders. `tags` is an array of
 nonempty, non-whitespace strings and may be empty. `pending_source_change` is a JSON
 boolean. Unknown fields, including `id`, are rejected. Empty registries are valid.
