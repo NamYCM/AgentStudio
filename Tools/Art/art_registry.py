@@ -66,7 +66,7 @@ def check_asset(asset):
     relative_path(asset["source_path"], "source_path")
     string_list(asset["reference_paths"], "reference_paths", paths=True)
     if not asset["reference_paths"]:
-        raise RegistryError("reference_paths must contain at least one approved reference")
+        raise RegistryError("reference_paths must contain at least one reference")
     if any(not path.startswith("References/") for path in asset["reference_paths"]):
         raise RegistryError("reference_paths must be under References/")
     string(asset["reference_notes"], "reference_notes", allow_empty=True)
