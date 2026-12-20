@@ -4,7 +4,7 @@ Guide to use aseprite to create pixel art
 
 ## When request to create pixel art
 
-Launch aseprite and use appropriate `/aseprite:...` skill to create request asset
+Launch aseprite and use appropriate `/aseprite:...` skill to create asset
 
 ## Resource folder
 
