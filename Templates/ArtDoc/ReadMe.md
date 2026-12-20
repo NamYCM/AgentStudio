@@ -19,10 +19,3 @@ Add categories only as needed; reuse a suitable existing category first.
 
 | Category | Purpose / read when | Registry path |
 |---|---|---|
-
-## Confirmed project context and approval sources
-
-This template asserts no project-specific context. Add confirmed guidance and
-links to authoritative decisions or approval records. Store reusable direction in
-`ArtStyle.md`, asset-specific guidance in registry entries, and task-only choices
-and exact approval evidence in task records.

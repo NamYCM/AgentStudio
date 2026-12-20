@@ -1,6 +1,6 @@
 # Art registry CLI
 
-Use the project asset as the authoritative source. Register only assets or batches explicitly approved by the human. Verify approval again after source edits. Follow the Art synchronization workflow for file operations.
+Use to interact with resource storage
 
 ## Layout and schema
 
@@ -12,7 +12,7 @@ Pass the [document root](../CommonParameters/DocumentRoot.md)'s `ArtDoc` directo
   "schema_version": 1,
   "assets": [
     {
-      "brief": "Approved blue shield",
+      "brief": "Blue shield",
       "function": "Inventory equipment icon",
       "source_path": "Assets/UI/shield.png",
       "reference_paths": ["References/equipment/shield.png"],
@@ -57,8 +57,7 @@ python AgentStudio/Tools/Art/art_registry.py --art-doc AgentWorkspace/ArtDoc rem
 - `add` requires category, source path, brief, function, reference notes and at
   least one `--reference-path`.
   Repeat `--reference-path` and `--tag` for multiple values. Omitted tags remain
-  absent. Pending defaults to `false`; callers
-  remain responsible for human approval before adding.
+  absent. Pending defaults to `false`;
 - `update` requires the existing source path and at least one change. It accepts
   `--brief`, `--function`, `--reference-notes`, `--new-source-path`,
   `--pending-source-change true|false`, repeatable `--reference-path` and `--tag`.

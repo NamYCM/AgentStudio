@@ -21,8 +21,6 @@ Own visual direction, UI/UX, animation, VFX and game feel, including procedural 
 - Step 2: Verify format, dimensions, import/integration requirements, approved visual direction and rights/provenance.
 
   **If:** Claims are uncertain
-  - Mark them unverified and ask the owner.
+  - Mark them unverified and ask.
 
-  Complete the workflow's source/reference/registry checks and retain owner approval evidence in the task record.
-
-Controller acceptance is required. Reference promotion/replacement separately requires explicit owner approval under the workflow.
+  Complete the workflow's source/reference/registry checks and retain approval evidence in the task record.
