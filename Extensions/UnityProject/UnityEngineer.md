@@ -30,7 +30,7 @@
   - Apply the Studio independent-review stopping rule.
 
 **Else if:** Feature
-- Follow steps 2–10. Freeze the contract before assigning separate implementation and test authors.
+- Follow steps 2–9. Freeze the contract before assigning separate implementation and test authors.
 
 ## 2. Freeze the code contract
 
@@ -57,34 +57,21 @@ Organize as `UnitTest/<Mode>/<Feature>/<Subfeature>/<Name>Tests.cs`: `EditorMode
 
 Verify mode with `Application.isPlaying`, account for domain reloads, create runtime instances after entering PlayMode, and clean up objects, subscriptions and state. If neither approach works, report BLOCKED; do not silently change assemblies or upgrade packages. Track required standalone/device checks separately: Editor-only tests do not establish player-build correctness.
 
-## 4. Hand off to the authors
+## 4. Spawn sub agent
 
-**If:** AgentStudio ticket
-- Step 1: The coordinator hands the frozen contract to the Orchestrator.
-- Step 2: Using the recorded assignment order, the Orchestrator dispatches the test and implementation authors one at a time in the ticket’s handoff order. Each author gets the same spec, frozen contract, project context and criteria.
-- Step 3: The Orchestrator returns the ticket to the coordinator for integration.
-
-| Agent | Responsibility |
-|---|---|
-| Test agent | Test scripts |
-| Implementation agent | Production implementation |
-| Coordinator | Assembly configuration, contract changes, final factory wiring |
-
-Agents must stay within their assigned responsibilities and must not recursively spawn this workflow. The test agent must not inspect new implementation, implementation-agent messages or diffs. During initial development, the implementation agent must not read new tests. If subagents are unavailable, report BLOCKED; do not claim independent authorship.
-
-## 5. Require independent outputs
+Spawn two sub agent:
 
 **Test agent:** write deterministic, independent, bounded NUnit tests compatible with Unity Test Runner and CLI; use `UnityTest` for yielding. Derive expectations from requirements/contracts, covering applicable normal, boundary, invalid-input, failure, state, lifecycle and cancellation cases. Map acceptance IDs to test names, script paths, intended modes and actual runner routes. Use a factory such as `CreateInstance()` returning the designed type; stub only unavailable construction/wiring with `throw new NotImplementedException()`. Double external dependencies, not the feature under test.
 
 **Implementation agent:** implement agreed behavior using project conventions and frozen signatures/contracts. If a contract change is needed, stop affected work and report the reason to the coordinator; never change it unilaterally.
 
-## 6. Integrate
+## 5. Integrate
 
-- Step 1: After both author handoffs are recorded, review tests against requirements before assessing implementation.
+- Step 1: After both sub agent completed their job, review tests against requirements before assessing implementation.
 - Step 2: Replace factory placeholders with the real implementation/dependencies, using Unity object construction where required. Change wiring only; preserve expected results.
 - Step 3: Remove accidental duplicate scripts/types/fixtures, temporary copies and unfinished feature/factory stubs. Retain intentional abstract declarations and distinct mode-specific fixtures.
 
-## 7. Verify
+## 6. Verify
 
 - Step 1: Compile changed assemblies; run all required feature tests and relevant existing regressions.
 - Step 2: Verify Test Runner discovery. Retain reproducible CLI commands with installed Unity executable, project path, supported mode/filter arguments, XML results and logs. Use `-runTests -testPlatform EditMode` for Editor-discovered transition tests; also run the supported PlayMode route when using native PlayMode discovery.
@@ -92,12 +79,12 @@ Agents must stay within their assigned responsibilities and must not recursively
 - Step 4: Review every acceptance criterion and perform applicable runtime/integration/build checks; tests are the minimum gate.
 
 **If:** All required checks pass
-- Continue to step 10.
+- Continue to step 9.
 
 **Else:**
-- Continue to step 8.
+- Continue to step 7.
 
-## 8. Classify failures
+## 7. Classify failures
 
 Apply the first matching branch:
 
@@ -118,7 +105,7 @@ Apply the first matching branch:
 
 Never delete, skip, weaken or change a valid assertion merely to pass.
 
-## 9. Repair within budget
+## 8. Repair within budget
 
 **If:** `repairRound >= 3`
 - Stop with FAILED: unresolved tests/checks, requirement IDs, expected/actual results, logs, attempted repairs and remaining issue.
@@ -131,7 +118,7 @@ Never delete, skip, weaken or change a valid assertion merely to pass.
 
 - Step 2: Return to step 6, rerun the complete required feature suite and affected regressions, and repeat applicable acceptance checks.
 
-## 10. Document and deliver
+## 9. Document and deliver
 
 **If:** Feature documentation exists
 - Add only unit-test script paths, or a containing folder covering all relevant scripts. Keep results, verification evidence, commands and detailed test mappings out of feature docs; do not create docs solely to list tests.
